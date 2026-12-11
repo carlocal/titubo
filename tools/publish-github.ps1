@@ -5,7 +5,9 @@
 #  4. attiva GitHub Pages e lancia la pubblicazione.
 # Uso: powershell -ExecutionPolicy Bypass -File tools\publish-github.ps1 [-Repo titubo]
 param([string]$Repo = "titubo")
-$ErrorActionPreference = "Stop"
+# "Continue": in PowerShell 5.1 i messaggi di errore attesi dei comandi (es. "repository non trovato")
+# sarebbero fatali con "Stop". Gli errori veri li controlla Check() con il codice di uscita.
+$ErrorActionPreference = "Continue"
 $tt = Join-Path $env:LOCALAPPDATA "tubo-tools"
 $env:PATH = "$tt\git\cmd;$tt\gh\bin;$env:PATH"
 $root = Split-Path -Parent $PSScriptRoot
