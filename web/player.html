@@ -72,8 +72,7 @@
         videoId: videoId,
         playerVars: {
           autoplay: 1, controls: 1, rel: 0, playsinline: 1, fs: 0, iv_load_policy: 3,
-          // Tastiera attiva: serve solo quando Titubo passa il telecomando a YouTube (esperimento "Salta").
-          disablekb: 0, start: start, origin: location.origin, enablejsapi: 1, hl: ccLang,
+          disablekb: 1, start: start, origin: location.origin, enablejsapi: 1, hl: ccLang,
           cc_load_policy: ccOn ? 1 : 0, cc_lang_pref: ccLang
         },
         events: {
@@ -91,15 +90,7 @@
         seek: function (d) { yt.seekTo(Math.max(0, yt.getCurrentTime() + d), true); },
         pause: function () { yt.pauseVideo(); },
         captions: function (on) { ccOn = on; applyCaptions(); },
-        speed: function (rate) { yt.setPlaybackRate(rate); },
-        // Esperimento: il focus va dentro il lettore di YouTube, così i tasti arrivano a lui.
-        focus: function () {
-          try {
-            var f = yt.getIframe();
-            f.focus();
-            if (f.contentWindow) f.contentWindow.focus();
-          } catch (e) { /* lettore non ancora pronto */ }
-        }
+        speed: function (rate) { yt.setPlaybackRate(rate); }
       };
       function applyCaptions() {
         try {
@@ -130,7 +121,6 @@
     else if (e.data.cmd === "pause") api.pause();
     else if (e.data.cmd === "captions") api.captions(!!e.data.on);
     else if (e.data.cmd === "speed") api.speed(Number(e.data.rate) || 1);
-    else if (e.data.cmd === "focusYouTube" && api.focus) api.focus();
   });
 
   if (!/^[\w-]{6,40}$/.test(videoId)) send({ type: "error", code: "bad-id" });
