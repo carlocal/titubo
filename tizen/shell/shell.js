@@ -36,10 +36,17 @@
     try { frame.focus(); if (frame.contentWindow) frame.contentWindow.focus(); } catch (e) { /* nulla */ }
   }
 
-  // Tasti multimediali del telecomando (play/pausa, avanti, indietro...).
+  // Tasti del telecomando: chiediamo alla TV di passarci tutti quelli disponibili (multimediali,
+  // numeri, colori, canale...), tranne quelli che la TV deve continuare a gestire da sé.
+  var KEEP_FOR_TV = /^(VolumeUp|VolumeDown|VolumeMute|Exit|Source|PowerOff|Power|Menu|Home|Tools)$/;
   if (window.tizen && tizen.tvinputdevice) {
-    ["MediaPlayPause", "MediaPlay", "MediaPause", "MediaStop", "MediaFastForward", "MediaRewind"].forEach(function (k) {
-      try { tizen.tvinputdevice.registerKey(k); } catch (e) { /* tasto non presente */ }
+    var keys = [];
+    try { keys = tizen.tvinputdevice.getSupportedKeys().map(function (k) { return k.name; }); } catch (e) {
+      keys = ["MediaPlayPause", "MediaPlay", "MediaPause", "MediaStop", "MediaFastForward", "MediaRewind"];
+    }
+    keys.forEach(function (k) {
+      if (KEEP_FOR_TV.test(k)) return;
+      try { tizen.tvinputdevice.registerKey(k); } catch (e) { /* tasto non registrabile */ }
     });
   }
 
