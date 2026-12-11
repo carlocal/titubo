@@ -34,14 +34,19 @@ jobs:
           TV_ID: ${{ vars.TITUBO_TV_CLIENT_ID }}
           TV_SECRET: ${{ secrets.TITUBO_TV_CLIENT_SECRET }}
         run: |
+          BUILD="${GITHUB_SHA::7}"
           cat > web/common/config.js <<EOF
           window.TUBO_CONFIG = {
             google: { webClientId: "${WEB_ID}", tvClientId: "${TV_ID}", tvClientSecret: "${TV_SECRET}" },
             playerUrl: "",
+            build: "${BUILD}",
             catalogRefreshMinutes: 180,
             configPollSeconds: 60
           };
           EOF
+          # Versione nei link a codice e stile: a ogni pubblicazione TV e telefono li riscaricano
+          # invece di usare quelli vecchi in memoria (GitHub Pages li fa conservare ~10 minuti).
+          sed -i "s/__BUILD__/${BUILD}/g" web/tv/index.html web/genitore/index.html
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
