@@ -39,8 +39,9 @@ if (-not $Full) {
         else { throw "Indica l'indirizzo dell'app con -AppUrl (es. https://utente.github.io/titubo/)." }
     }
     if (-not $AppUrl.EndsWith("/")) { $AppUrl += "/" }
-    $shell = [IO.File]::ReadAllText((Join-Path $root "tizen\shell\index.html")).Replace("__APP_URL__", $AppUrl)
-    [IO.File]::WriteAllText((Join-Path $build "index.html"), $shell, $utf8)
+    Copy-Item (Join-Path $root "tizen\shell\*") $build
+    $cfgPath = Join-Path $build "shell-config.js"
+    [IO.File]::WriteAllText($cfgPath, [IO.File]::ReadAllText($cfgPath).Replace("__APP_URL__", $AppUrl), $utf8)
     Write-Output "Guscio che apre: ${AppUrl}tv/"
 } else {
     # --- 1b. App completa dentro il pacchetto --- #

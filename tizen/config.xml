@@ -13,6 +13,8 @@
     <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
     <!-- Internet: l'app su GitHub Pages, Google Drive, YouTube -->
     <access origin="*" subdomains="true"/>
+    <!-- Regole di sicurezza esplicite: file locali per codice e stile, l'app in un riquadro HTTPS. -->
+    <tizen:content-security-policy>default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-src https:; child-src https:; connect-src https:</tizen:content-security-policy>
     <tizen:allow-navigation>*</tizen:allow-navigation>
     <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable"
                    encryption="disable" install-location="auto" hwkey-event="enable"/>
