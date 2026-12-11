@@ -65,6 +65,14 @@
     }
   }
 
+  /**
+   * Aperta dentro il "guscio" di un'app TV (Samsung o Google TV) che la carica da GitHub Pages?
+   * Il guscio aggiunge ?shell=... all'indirizzo e si occupa di tasti speciali e chiusura.
+   */
+  function inShell() {
+    return window.parent !== window && /[?&]shell=/.test(window.location.search);
+  }
+
   /** Solo in questi due casi la TV deve rifare il collegamento (non per un errore qualsiasi di Drive). */
   function mustRepair(e) {
     return e && (e.reason === "unpaired" || e.reason === "revoked");
@@ -698,6 +706,7 @@
   TvApp.prototype.exitApp = function () {
     this.saveActivity();
     if (window.tizen && tizen.application) tizen.application.getCurrentApplication().exit();
+    else if (inShell()) window.parent.postMessage({ titubo: "exit" }, "*"); // il guscio chiude l'app
   };
 
   TvApp.prototype.onKey = function (e) {
@@ -717,6 +726,22 @@
       return;
     }
     if (k === "left" || k === "right" || k === "up" || k === "down") this.nav.move(k);
+  };
+
+  /**
+   * Messaggi dal guscio: un tasto arrivato a lui invece che a noi, oppure l'app va in secondo piano.
+   * Per i tasti: keyCode (Samsung) oppure name ("back", Google TV).
+   */
+  TvApp.prototype.onShellMessage = function (m) {
+    if (m.titubo === "key") {
+      var fake = { keyCode: m.keyCode || 0, key: m.key || "", ctrlKey: false, altKey: false, preventDefault: function () {} };
+      if (m.name === "back") fake.keyCode = 10009;
+      return this.onKey(fake);
+    }
+    if (m.titubo === "hidden") {
+      if (this.player) this.sendPlayer({ cmd: "pause" });
+      this.saveActivity();
+    }
   };
 
   TvApp.prototype.goBack = function () {
@@ -769,7 +794,12 @@
     window.addEventListener("resize", scaleToScreen);
     registerRemoteKeys();
     document.addEventListener("keydown", function (e) { app.onKey(e); });
-    window.addEventListener("message", function (e) { app.onPlayerMessage(e); });
+    window.addEventListener("message", function (e) {
+      if (inShell() && e.source === window.parent && e.data && e.data.titubo) return app.onShellMessage(e.data);
+      app.onPlayerMessage(e);
+    });
+    window.tuboShellKey = function (name) { app.onShellMessage({ titubo: "key", name: name }); }; // per il guscio Android
+    if (inShell()) window.parent.postMessage({ titubo: "ready" }, "*");
     // Mouse (prove sul computer): clic = focus + OK.
     document.addEventListener("click", function (e) {
       var t = e.target;

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Titubo</title>
+<!--
+  Titubo per Samsung TV: "guscio" leggero.
+  L'app vera sta su GitHub Pages e si apre qui dentro: quando il sito si aggiorna, la TV si
+  aggiorna da sola alla prossima accensione, senza reinstallare. Il guscio fa solo ciò che la
+  pagina web non può fare da sé: registrare i tasti multimediali e chiudere l'app.
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #fff6e9; overflow: hidden; font-family: sans-serif; }
+  #app { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+  #offline { display: none; position: absolute; top: 0; left: 0; right: 0; bottom: 0; text-align: center;
+             padding-top: 30vh; color: #2a2440; font-size: 2.2vw; }
+  #offline img { width: 14vw; display: block; margin: 0 auto 3vh; }
+</style>
+</head>
+<body>
+<iframe id="app" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div id="offline"><img src="icon.png" alt=""><span id="offline-msg"></span></div>
+<script>
+(function () {
+  "use strict";
+  // Indirizzo dell'app (lo scrive tools\build-tizen.ps1). Deve finire con "/".
+  var APP_URL = "__APP_URL__";
+  var READY_TIMEOUT_MS = 25000;
+  var frame = document.getElementById("app");
+  var ready = false, timer = null;
+
+  function lang() { return (navigator.language || "it").slice(0, 2) === "it" ? "it" : "en"; }
+  var MSG = {
+    it: "Non riesco a collegarmi a Internet. Riprovo da solo tra poco…",
+    en: "I can't reach the Internet. I'll try again shortly…"
+  };
+
+  function load() {
+    ready = false;
+    document.getElementById("offline").style.display = "none";
+    frame.style.display = "block";
+    frame.src = APP_URL + "tv/?shell=tizen&t=" + Date.now();
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!ready) showOffline(); }, READY_TIMEOUT_MS);
+  }
+
+  function showOffline() {
+    frame.style.display = "none";
+    document.getElementById("offline-msg").textContent = MSG[lang()];
+    document.getElementById("offline").style.display = "block";
+    setTimeout(load, 15000);
+  }
+
+  function focusApp() {
+    try { frame.focus(); if (frame.contentWindow) frame.contentWindow.focus(); } catch (e) { /* nulla */ }
+  }
+
+  // Tasti multimediali del telecomando (play/pausa, avanti, indietro...).
+  if (window.tizen && tizen.tvinputdevice) {
+    ["MediaPlayPause", "MediaPlay", "MediaPause", "MediaStop", "MediaFastForward", "MediaRewind"].forEach(function (k) {
+      try { tizen.tvinputdevice.registerKey(k); } catch (e) { /* tasto non presente */ }
+    });
+  }
+
+  // Messaggi dall'app: pronta, oppure "chiudi".
+  window.addEventListener("message", function (e) {
+    if (e.source !== frame.contentWindow || !e.data || !e.data.titubo) return;
+    if (e.data.titubo === "ready") { ready = true; clearTimeout(timer); focusApp(); }
+    if (e.data.titubo === "exit" && window.tizen && tizen.application) tizen.application.getCurrentApplication().exit();
+  });
+
+  // Se un tasto arriva qui invece che all'app (focus perso), lo inoltriamo e ridiamo il focus all'app.
+  document.addEventListener("keydown", function (e) {
+    if (!ready || !frame.contentWindow) return;
+    e.preventDefault();
+    frame.contentWindow.postMessage({ titubo: "key", keyCode: e.keyCode, key: e.key }, "*");
+    focusApp();
+  });
+
+  frame.addEventListener("load", focusApp);
+  document.addEventListener("visibilitychange", function () {
+    if (frame.contentWindow) frame.contentWindow.postMessage({ titubo: document.hidden ? "hidden" : "visible" }, "*");
+    if (!document.hidden) focusApp();
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

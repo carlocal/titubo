@@ -1,10 +1,18 @@
-﻿# Tubo - crea il pacchetto per la TV (Tubo.wgt) e, se indichi l'IP, lo installa e lo avvia.
+﻿# Titubo - crea il pacchetto per Samsung TV (Titubo.wgt) e, se indichi l'IP, lo installa e lo avvia.
+#
+# Di base crea il "guscio": una pagina minima che apre Titubo da GitHub Pages. Così la TV si
+# aggiorna da sola quando il sito cambia; il guscio va reinstallato solo se cambia lui.
+# Con -Full crea invece il pacchetto con tutta l'app dentro (serve tizen\config.tv.js).
+#
 # Uso:
-#   powershell -ExecutionPolicy Bypass -File tools\build-tizen.ps1                       (solo pacchetto)
-#   powershell -ExecutionPolicy Bypass -File tools\build-tizen.ps1 -TvIp 192.168.1.50    (pacchetto + installazione)
-# Serve Tizen Studio con "Samsung Certificate Extension" e un profilo certificato (guida, passo 6).
+#   powershell -ExecutionPolicy Bypass -File tools\build-tizen.ps1 -TvIp 192.168.1.50
+#   powershell -ExecutionPolicy Bypass -File tools\build-tizen.ps1 -AppUrl https://utente.github.io/titubo/ -TvIp ...
+#   powershell -ExecutionPolicy Bypass -File tools\build-tizen.ps1 -Full -TvIp ...
+# Serve Tizen Studio con "Samsung Certificate Extension" e un profilo certificato (vedi README).
 param(
     [string]$TvIp = "",
+    [string]$AppUrl = "",
+    [switch]$Full,
     [string]$CertProfile = "Tubo",
     [string]$TizenHome = "C:\tizen-studio"
 )
@@ -13,40 +21,51 @@ $root = Split-Path -Parent $PSScriptRoot
 $build = Join-Path $root "tizen\build"
 $tizen = Join-Path $TizenHome "tools\ide\bin\tizen.bat"
 $sdb = Join-Path $TizenHome "tools\sdb.exe"
+$utf8 = New-Object Text.UTF8Encoding $false
 
-# --- 1. Copia i file dell'app TV --- #
 if (Test-Path $build) { Remove-Item -Recurse -Force $build }
-New-Item -ItemType Directory -Force (Join-Path $build "common") | Out-Null
-Copy-Item (Join-Path $root "web\tv\*") $build
-Get-ChildItem (Join-Path $root "web\common") -File | Where-Object { $_.Name -ne "config.example.js" } |
-    Copy-Item -Destination (Join-Path $build "common")
-Copy-Item (Join-Path $root "web\player.html") $build   # serve solo in modalità prova
+New-Item -ItemType Directory -Force $build | Out-Null
 Copy-Item (Join-Path $root "tizen\config.xml") $build
 Copy-Item (Join-Path $root "tizen\icon.png") $build
 
-# Una chiave YouTube diversa per la TV (facoltativa): tizen\config.tv.js sostituisce config.js.
-$tvConfig = Join-Path $root "tizen\config.tv.js"
-if (Test-Path $tvConfig) { Copy-Item $tvConfig (Join-Path $build "common\config.js") -Force }
-
-# Nel pacchetto "common" sta accanto a index.html, non una cartella sopra.
-foreach ($f in @("index.html", "style.css")) {
-    $p = Join-Path $build $f
-    $text = [IO.File]::ReadAllText($p).Replace("../common/", "common/")
-    [IO.File]::WriteAllText($p, $text, (New-Object Text.UTF8Encoding $false))
-}
-$appJs = Join-Path $build "app.js"
-[IO.File]::WriteAllText($appJs, [IO.File]::ReadAllText($appJs).Replace('"../player.html"', '"player.html"'), (New-Object Text.UTF8Encoding $false))
-
-$cfg = [IO.File]::ReadAllText((Join-Path $build "common\config.js"))
-if ($cfg -notmatch 'tvClientId:\s*"[^"]+"') {
-    Write-Warning "config.tv.js senza client Google per la TV: la TV funzionerà solo in modalità prova (dati finti)."
-}
-if ($cfg -notmatch 'playerUrl:\s*"https://[^"]+"') {
-    Write-Warning "config.tv.js senza playerUrl HTTPS: i video veri di YouTube daranno errore 153."
+if (-not $Full) {
+    # --- 1a. Guscio --- #
+    if (-not $AppUrl) {
+        # Dal repository GitHub collegato: https://github.com/<utente>/<repo> -> https://<utente>.github.io/<repo>/
+        $git = Join-Path $env:LOCALAPPDATA "tubo-tools\git\cmd\git.exe"
+        if (-not (Test-Path $git)) { $git = "git" }
+        $remote = & $git -C $root remote get-url origin 2>$null
+        if ($remote -match "github\.com[:/]([^/]+)/([^/.]+)") { $AppUrl = "https://$($Matches[1].ToLower()).github.io/$($Matches[2])/" }
+        else { throw "Indica l'indirizzo dell'app con -AppUrl (es. https://utente.github.io/titubo/)." }
+    }
+    if (-not $AppUrl.EndsWith("/")) { $AppUrl += "/" }
+    $shell = [IO.File]::ReadAllText((Join-Path $root "tizen\shell\index.html")).Replace("__APP_URL__", $AppUrl)
+    [IO.File]::WriteAllText((Join-Path $build "index.html"), $shell, $utf8)
+    Write-Output "Guscio che apre: ${AppUrl}tv/"
+} else {
+    # --- 1b. App completa dentro il pacchetto --- #
+    New-Item -ItemType Directory -Force (Join-Path $build "common") | Out-Null
+    Copy-Item (Join-Path $root "web\tv\*") $build
+    Get-ChildItem (Join-Path $root "web\common") -File | Where-Object { $_.Name -ne "config.example.js" } |
+        Copy-Item -Destination (Join-Path $build "common")
+    Copy-Item (Join-Path $root "web\player.html") $build   # serve solo in modalità prova
+    $tvConfig = Join-Path $root "tizen\config.tv.js"
+    if (-not (Test-Path $tvConfig)) { throw "Con -Full serve tizen\config.tv.js (vedi web\common\config.example.js)." }
+    Copy-Item $tvConfig (Join-Path $build "common\config.js") -Force
+    # Nel pacchetto "common" sta accanto a index.html, non una cartella sopra.
+    foreach ($f in @("index.html", "style.css")) {
+        $p = Join-Path $build $f
+        [IO.File]::WriteAllText($p, [IO.File]::ReadAllText($p).Replace("../common/", "common/"), $utf8)
+    }
+    $appJs = Join-Path $build "app.js"
+    [IO.File]::WriteAllText($appJs, [IO.File]::ReadAllText($appJs).Replace('"../player.html"', '"player.html"'), $utf8)
+    $cfg = [IO.File]::ReadAllText((Join-Path $build "common\config.js"))
+    if ($cfg -notmatch 'tvClientId:\s*"[^"]+"') { Write-Warning "config.tv.js senza client Google per la TV: solo modalità prova." }
+    if ($cfg -notmatch 'playerUrl:\s*"https://[^"]+"') { Write-Warning "config.tv.js senza playerUrl HTTPS: i video daranno errore 153." }
 }
 
 # --- 2. Pacchetto firmato --- #
-if (-not (Test-Path $tizen)) { throw "Non trovo Tizen Studio in $TizenHome (vedi guida, passo 6)." }
+if (-not (Test-Path $tizen)) { throw "Non trovo Tizen Studio in $TizenHome (vedi README)." }
 & $tizen package -t wgt -s $CertProfile -- $build
 if ($LASTEXITCODE -ne 0) { throw "Creazione del pacchetto fallita (profilo certificato '$CertProfile' esiste?)." }
 $wgt = Get-ChildItem $build -Filter *.wgt | Select-Object -First 1
@@ -59,5 +78,5 @@ if ($TvIp) {
     & $tizen install -n $wgt.Name -s $serial -- $build
     if ($LASTEXITCODE -ne 0) { throw "Installazione fallita: la TV è accesa, in modalità sviluppatore e con l'IP del PC giusto?" }
     & $tizen run -p "TuboKids01.Tubo" -s $serial
-    Write-Output "Tubo installata e avviata sulla TV $TvIp"
+    Write-Output "Titubo installata e avviata sulla TV $TvIp"
 }
