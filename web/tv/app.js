@@ -599,7 +599,7 @@
    * Mentre YouTube ha il telecomando Titubo non riceve nessun tasto (nemmeno Indietro),
    * quindi se lo riprende da solo dopo YT_REMOTE_MS.
    */
-  var YT_REMOTE_MS = 30000;
+  var YT_REMOTE_MS = 15000;
   TvApp.prototype.giveRemoteToYouTube = function () {
     var self = this, frame = $("player-frame");
     this.hideOverlay();
