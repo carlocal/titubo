@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<!-- Il lettore deve stare in una pagina HTTPS con un "Referer" valido, altrimenti YouTube dà l'errore 153. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titubo</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: sans-serif; color: #fff; }
+  #player, #player iframe { position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; border: 0; }
+  #demo { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: none; align-items: center; justify-content: center; flex-direction: column; background: linear-gradient(135deg,#1e5bff,#8a1fb0); }
+  #demo .big { font-size: 9vw; }
+  #demo .bar { width: 60%; height: 14px; background: rgba(255,255,255,.3); border-radius: 7px; margin-top: 3vh; overflow: hidden; }
+  #demo .fill { height: 100%; width: 0; background: #fff; }
+</style>
+</head>
+<body>
+<div id="player"></div>
+<div id="demo"><div class="big">▶ Video di prova</div><div id="demo-title"></div><div class="bar"><div class="fill" id="demo-fill"></div></div><div id="demo-state"></div></div>
+<script>
+(function () {
+  "use strict";
+  var params = new URLSearchParams(location.search);
+  var videoId = params.get("v") || "";
+  var start = Math.floor(Number(params.get("start") || 0));
+  var ccOn = params.get("cc") === "1";       // sottotitoli scelti dal telecomando
+  var ccLang = params.get("hl") || "it";
+  var DEMO_LENGTH = 20; // i video finti durano 20 secondi, per provare la fine del video
+
+  function send(msg) {
+    msg.tubo = true;
+    window.parent.postMessage(msg, "*"); // l'app TV gira da file:// (origine "null"), quindi "*"
+  }
+
+  var api = null; // { toggle(), seek(delta), time(), duration(), state }
+
+  // --- Lettore finto per i video di prova --- //
+  function startDemo() {
+    var box = document.getElementById("demo");
+    box.style.display = "flex";
+    document.getElementById("demo-title").textContent = videoId;
+    var t = Math.min(start, DEMO_LENGTH - 1), playing = true;
+    var state = document.getElementById("demo-state");
+    api = {
+      toggle: function () { playing = !playing; send({ type: "state", state: playing ? "playing" : "paused", time: t, duration: DEMO_LENGTH }); },
+      seek: function (d) { t = Math.max(0, Math.min(DEMO_LENGTH, t + d)); },
+      pause: function () { playing = false; send({ type: "state", state: "paused", time: t, duration: DEMO_LENGTH }); },
+      captions: function (on) { ccOn = on; state.title = on ? "CC" : ""; },
+      speed: function () {}
+    };
+    send({ type: "state", state: "playing", time: t, duration: DEMO_LENGTH });
+    var timer = setInterval(function () {
+      if (playing) t += 1;
+      document.getElementById("demo-fill").style.width = (100 * t / DEMO_LENGTH) + "%";
+      state.textContent = (playing ? "▶ " : "⏸ ") + t + " / " + DEMO_LENGTH + " s";
+      if (t >= DEMO_LENGTH) {
+        clearInterval(timer);
+        send({ type: "state", state: "ended", time: t, duration: DEMO_LENGTH });
+      } else {
+        send({ type: "time", state: playing ? "playing" : "paused", time: t, duration: DEMO_LENGTH });
+      }
+    }, 1000);
+  }
+
+  // --- Lettore ufficiale YouTube --- //
+  var STATES = { "-1": "unstarted", 0: "ended", 1: "playing", 2: "paused", 3: "buffering", 5: "cued" };
+
+  function startYouTube() {
+    window.onYouTubeIframeAPIReady = function () {
+      var yt = new YT.Player("player", {
+        videoId: videoId,
+        playerVars: {
+          autoplay: 1, controls: 1, rel: 0, playsinline: 1, fs: 0, iv_load_policy: 3,
+          disablekb: 1, start: start, origin: location.origin, enablejsapi: 1, hl: ccLang,
+          cc_load_policy: ccOn ? 1 : 0, cc_lang_pref: ccLang
+        },
+        events: {
+          onReady: function () { yt.playVideo(); send({ type: "ready" }); },
+          onStateChange: function (e) {
+            // YouTube a volte riaccende i sottotitoli da solo: riapplichiamo la scelta a ogni avvio.
+            if (e.data === 1) applyCaptions();
+            send({ type: "state", state: STATES[e.data] || String(e.data), time: yt.getCurrentTime(), duration: yt.getDuration() });
+          },
+          onError: function (e) { send({ type: "error", code: e.data }); }
+        }
+      });
+      api = {
+        toggle: function () { if (yt.getPlayerState() === 1) yt.pauseVideo(); else yt.playVideo(); },
+        seek: function (d) { yt.seekTo(Math.max(0, yt.getCurrentTime() + d), true); },
+        pause: function () { yt.pauseVideo(); },
+        captions: function (on) { ccOn = on; applyCaptions(); },
+        speed: function (rate) { yt.setPlaybackRate(rate); }
+      };
+      function applyCaptions() {
+        try {
+          if (ccOn) {
+            yt.loadModule("captions");
+            yt.setOption("captions", "track", { languageCode: ccLang });
+          } else {
+            yt.setOption("captions", "track", {});
+            yt.unloadModule("captions");
+          }
+        } catch (err) { /* lettore non ancora pronto: si riprova al prossimo "playing" */ }
+      }
+      setInterval(function () {
+        if (!yt.getPlayerState) return;
+        send({ type: "time", state: STATES[yt.getPlayerState()] || "", time: yt.getCurrentTime(), duration: yt.getDuration() });
+      }, 2000);
+    };
+    var s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(s);
+  }
+
+  // Comandi dal telecomando, solo dalla pagina che ci contiene.
+  window.addEventListener("message", function (e) {
+    if (e.source !== window.parent || !e.data || !e.data.tubo || !api) return;
+    if (e.data.cmd === "toggle") api.toggle();
+    else if (e.data.cmd === "seek") api.seek(Number(e.data.delta) || 0);
+    else if (e.data.cmd === "pause") api.pause();
+    else if (e.data.cmd === "captions") api.captions(!!e.data.on);
+    else if (e.data.cmd === "speed") api.speed(Number(e.data.rate) || 1);
+  });
+
+  if (!/^[\w-]{6,40}$/.test(videoId)) send({ type: "error", code: "bad-id" });
+  else if (videoId.indexOf("demo-") === 0) startDemo();
+  else startYouTube();
+})();
+</script>
+</body>
+</html>

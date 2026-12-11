@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Tubo - test</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; }
+  .ok { color: #198038; } .ko { color: #c00; font-weight: bold; }
+  #summary { font-size: 1.4rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<h1>Test automatici di Tubo</h1>
+<div id="summary">In corso…</div>
+<ol id="out"></ol>
+<script>window.TUBO_CONFIG = { youtubeApiKey: "", firebase: {} };</script>
+<script src="../common/i18n.js"></script>
+<script src="../common/rules.js"></script>
+<script src="../common/youtube.js"></script>
+<script src="../common/catalog.js"></script>
+<script src="../common/store.js"></script>
+<script src="../genitore/keysetup.js"></script>
+<script src="tests.js"></script>
+</body>
+</html>

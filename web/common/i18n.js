@@ -1,0 +1,478 @@
+/*
+ * Titubo - lingue. Tutte le scritte di TV e telefono passano da qui.
+ * Per aggiungere una lingua: un nuovo blocco in DICT con le stesse chiavi e una voce in LANGS.
+ * Le chiavi mancanti ricadono sull'italiano.
+ */
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "titubo-lang";
+  var LANGS = [
+    { code: "it", name: "Italiano", locale: "it-IT" },
+    { code: "en", name: "English", locale: "en-GB" }
+  ];
+
+  var DICT = {
+    it: {
+      "app.name": "Titubo",
+      "lang.title": "Scegli la lingua",
+      "lang.label": "Lingua",
+
+      // --- TV --- //
+      "tv.loading": "Preparo i video…",
+      "tv.loadingFor": "Preparo i video di {name}…",
+      "tv.offline": "Non riesco a collegarmi a Internet. Riprovo tra poco…",
+      "tv.pairTitle": "Collega la TV",
+      "tv.pairGo": "Dal telefono vai su",
+      "tv.pairType": "oppure inquadra il codice QR, e scrivi questo codice:",
+      "tv.repair": "La TV è stata scollegata da Google o dal telefono: collegala di nuovo con il codice.",
+      "tv.driveError": "Problema con Google Drive ({msg}). Riprovo tra poco…",
+      "tv.pairSameAccount": "Usa lo stesso account Google con cui usi Titubo sul telefono.",
+      "tv.pairDenied": "Accesso rifiutato. Riprova con lo stesso codice o aspetta quello nuovo.",
+      "tv.waitPhone": "Quasi fatto! Finisci la preparazione di Titubo sul telefono…",
+      "tv.scanQr": "Inquadra con la fotocamera del telefono",
+      "tv.pairPreparing": "Preparo il codice…",
+      "tv.pairError": "Errore: {msg} — riprovo tra 10 secondi",
+      "tv.pairWaiting": "In attesa del telefono…",
+      "tv.paired": "Collegata! 🎉",
+      "tv.pairNet": "Problema di rete, riprovo… ({msg})",
+      "tv.whoWatches": "Chi guarda?",
+      "tv.noProfiles": "Nessun profilo: aggiungilo dal telefono.",
+      "tv.oneProfile": "C'è un solo profilo",
+      "tv.search": "🔍 Cerca",
+      "tv.backHint": "⬅ Indietro per tornare",
+      "tv.searchPlaceholder": "Scrivi con le lettere…",
+      "tv.noResults": "Nessun video trovato 🙈",
+      "tv.yourChannels": "I tuoi canali",
+      "tv.empty": "Non ci sono ancora video. Chiedi a mamma o papà di sceglierli dal telefono! 📱",
+      "tv.continue": "Continua a guardare",
+      "tv.favorites": "♥ Preferiti",
+      "tv.picked": "Video scelti per te",
+      "tv.cantPlay": "Questo video non si può guardare qui 😕",
+      "tv.minutesLeft": "Ancora {n} minuti di TV ⏰",
+      "tv.favOn": "♥ Nei preferiti",
+      "tv.favOff": "♡ Preferito",
+      "tv.favAdded": "Aggiunto ai preferiti ♥",
+      "tv.favRemoved": "Tolto dai preferiti",
+      "tv.playPause": "⏯ Pausa / Play",
+      "tv.exit": "✕ Esci",
+      "tv.cc": "💬 Sottotitoli: {v}",
+      "tv.ccOn": "Sottotitoli accesi",
+      "tv.ccOff": "Sottotitoli spenti",
+      "tv.yes": "sì",
+      "tv.no": "no",
+      "tv.speed": "Velocità: {v}",
+      "tv.speedNormal": "normale",
+      "tv.speedSlow": "più lenta",
+      "tv.speedFast": "più veloce",
+      "tv.playerHint": "OK = pausa · ◀ ▶ = indietro/avanti 10 s · ▲ ▼ = menu (sottotitoli, velocità) · Indietro = esci",
+      "tv.restTitle": "Adesso la TV riposa",
+      "tv.opensAt": "Si riaccende alle {t}.",
+      "tv.seeYou": "Ci vediamo domani!",
+      "tv.enoughTitle": "Per oggi basta TV!",
+      "tv.enoughMsg": "Hai finito il tempo di oggi. Ci vediamo domani!",
+
+      // --- Telefono --- //
+      "p.title": "Titubo Genitori",
+      "p.area": "Area genitori",
+      "p.demo": "modalità prova",
+      "p.loginHelp": "Titubo salva le tue scelte nel tuo Google Drive, nella cartella \"Titubo\" (non cancellarla). Vede solo i file che crea lei, non gli altri tuoi file.",
+      "p.googleSignin": "Accedi con Google",
+      "p.tabChannels": "Canali",
+      "p.tabRules": "Regole",
+      "p.tabHistory": "Cronologia",
+      "p.tabTv": "TV",
+      "p.saved": "Salvato ✓ La TV si aggiorna entro un minuto",
+      "p.notSaved": "Non salvato: {msg}",
+      "p.hidden": "Video nascosto sulla TV",
+      "p.visible": "Video di nuovo visibile",
+      "p.addChild": "＋ Bambino",
+      "p.defaultChild": "Bambino",
+      "p.childName": "Nome del bambino o della bambina:",
+      "p.profileCreated": "Profilo creato ✓",
+      "p.searchPh": "Nome, @nome o link del canale",
+      "p.searching": "Cerco…",
+      "p.search": "Cerca",
+      "p.noChannels": "Nessun canale. Cercane uno qui sopra (es. Geopop, Kodami).",
+      "p.channelStats": "{s} serie · {v} video singoli",
+      "p.channelsOf": "Canali di {name}",
+      "p.addChannel": "Aggiungi un canale",
+      "p.searchTip": "Consiglio: scrivi il @nome del canale (es. @geopop). La ricerca per nome consuma più quota YouTube.",
+      "p.noneFound": "Nessun canale trovato.",
+      "p.added": "aggiunto ✓",
+      "p.approve": "Approva",
+      "p.channelApproved": "Canale approvato. Ora scegli le serie da mostrare",
+      "p.loadingSeries": "Carico le serie…",
+      "p.allChannels": "‹ Tutti i canali",
+      "p.series": "Serie (playlist)",
+      "p.seriesHelp": "All'inizio è tutto spento. Accendi le serie da mostrare: i nuovi episodi arriveranno da soli. Tocca una serie per nascondere singoli episodi.",
+      "p.singles": "Video singoli",
+      "p.singlesHelp": "Per i canali senza serie adatte: approva solo i video che vuoi.",
+      "p.pickUploads": "Scegli tra gli ultimi video del canale",
+      "p.removeChannel": "Rimuovi il canale",
+      "p.noSeries": "Questo canale non ha serie. Usa i video singoli qui sotto.",
+      "p.seriesCount": "{n} video · tocca per vederli",
+      "p.seriesOn": "\"{t}\" visibile sulla TV",
+      "p.seriesOff": "\"{t}\" tolta dalla TV",
+      "p.loadingEpisodes": "Carico gli episodi…",
+      "p.firstN": "Mostro i primi {n}.",
+      "p.shortTag": "Short: non mostrato",
+      "p.hiddenBtn": "Nascosto",
+      "p.hideBtn": "Nascondi",
+      "p.videoApproved": "Video approvato",
+      "p.videoRemoved": "Video tolto",
+      "p.noSingles": "Nessun video singolo approvato.",
+      "p.removeBtn": "Togli",
+      "p.loadingUploads": "Carico gli ultimi video…",
+      "p.confirmRemoveChannel": "Togliere \"{t}\" dalla TV di {name}?",
+      "p.channelRemoved": "Canale rimosso",
+      "p.noBlocked": "Nessun video nascosto.",
+      "p.showBtn": "Mostra",
+      "p.rulesOf": "Regole di {name}",
+      "p.name": "Nome",
+      "p.picture": "Immagine",
+      "p.limits": "Limiti di tempo",
+      "p.limitsOn": "Limiti attivi",
+      "p.limitsOff": "Limiti spenti",
+      "p.minutesDay": "Minuti al giorno",
+      "p.weekdays": "Orari da lunedì a venerdì",
+      "p.weekend": "Orari sabato e domenica",
+      "p.limitsHelp": "Fuori orario o a tempo finito la TV mostra un messaggio e non fa partire i video.",
+      "p.shorts": "Filtro Shorts",
+      "p.shortsField": "Nascondi i video che durano fino a (secondi)",
+      "p.shortsHelp": "È un filtro approssimativo basato sulla durata. 0 = mostra tutto.",
+      "p.blockedTitle": "Video nascosti",
+      "p.deleteProfile": "Elimina il profilo di {name}",
+      "p.confirmDeleteProfile": "Eliminare il profilo di {name}? I canali scelti andranno persi.",
+      "p.profileDeleted": "Profilo eliminato",
+      "p.historyOf": "Cronologia di {name}",
+      "p.loading": "Carico…",
+      "p.today": "Oggi: {n} minuti",
+      "p.noHistory": "Ancora nessun video guardato.",
+      "p.noTv": "Nessuna TV collegata.",
+      "p.tvSeen": "vista l'ultima volta: {when}",
+      "p.demoApprove": "Approva la TV di prova",
+      "p.pairStep1": "Apri Titubo sulla TV: comparirà un codice.",
+      "p.pairStep2a": "Su questo telefono vai su ",
+      "p.pairStep2b": " e scrivi il codice.",
+      "p.pairStep3": "Scegli lo stesso account Google ({email}) e consenti l'accesso. Fatto!",
+      "p.ytKey": "Chiave YouTube",
+      "p.ytKeyInfo": "Titubo usa la chiave YouTube della tua famiglia, creata nel tuo account Google.",
+      "p.ytKeyChange": "Cambia chiave",
+      "p.confirmUnpair": "Scollegare questa TV? Mostrerà di nuovo un codice.",
+      "p.tvUnpaired": "TV scollegata",
+      "p.unpair": "Scollega",
+      "p.pairTitle": "Collega la TV",
+      "p.tvPaired": "TV collegata! 🎉",
+      "p.tvList": "TV collegate",
+      "p.account": "Account",
+      "p.demoInfo": "Modalità prova: i dati restano solo in questo browser. Inserisci i client Google in config.js per usare Google Drive.",
+      "p.signedInAs": "Accesso come {email}",
+      "p.signout": "Esci",
+
+      // --- Preparazione della chiave YouTube --- //
+      "setup.title": "Prepara YouTube",
+      "setup.why": "Ogni famiglia usa la propria chiave YouTube gratuita, nel proprio account Google. Titubo la crea per te in pochi secondi:",
+      "setup.step1": "crea un progetto \"Titubo\" in Google Cloud",
+      "setup.step2": "attiva YouTube Data API",
+      "setup.step3": "crea la chiave, limitata a YouTube",
+      "setup.step4": "controlla che funzioni",
+      "setup.permission": "Google ti chiederà un permesso su Google Cloud: Titubo lo usa solo adesso, non lo salva e scade da solo entro un'ora. Se vuoi toglierlo del tutto: myaccount.google.com → Sicurezza → App di terze parti (ma poi la TV va ricollegata).",
+      "setup.done": "Chiave creata ✓",
+      "setup.auto": "Crea la mia chiave",
+      "setup.manual": "Preferisco farlo da solo",
+      "setup.m1": "Vai su <a href=\"https://console.cloud.google.com/projectcreate\" target=\"_blank\" rel=\"noopener\">console.cloud.google.com</a> e crea un progetto.",
+      "setup.m2": "API e servizi → Libreria → \"YouTube Data API v3\" → Abilita.",
+      "setup.m3": "Credenziali → Crea credenziali → Chiave API. Limitala a \"YouTube Data API v3\".",
+      "setup.m4": "Copia la chiave e incollala qui sotto.",
+      "setup.keyPh": "La tua chiave (inizia con AIza…)",
+      "setup.check": "Verifica e salva",
+      "setup.keyEmpty": "Incolla prima la chiave.",
+      "setup.checking": "Controllo la chiave…",
+      "setup.badKey": "La chiave non funziona: {msg}",
+      "setup.tos": "Prima devi accettare i termini di Google Cloud (una volta sola): apri la pagina, premi \"Accetta\", poi torna qui e premi di nuovo \"Crea la mia chiave\".",
+      "setup.tosLink": "Apri Google Cloud",
+      "setup.apiDisabled": "Titubo non è ancora pronto su Google: {msg}",
+      "setup.projectQuota": "Il tuo account ha raggiunto il numero massimo di progetti Google Cloud. Eliminane uno che non usi oppure usa la strada manuale.",
+      "setup.failed": "Non ci sono riuscito: {msg}",
+
+      // --- Messaggi dell'archivio --- //
+      "s.gisError": "Non riesco a caricare l'accesso Google. Controlla la connessione.",
+      "s.loginFailed": "Accesso non riuscito: {msg}",
+      "s.needDrive": "Serve il permesso per i file di Titubo nel tuo Drive: riprova e lascia la casella spuntata.",
+      "s.needCloud": "Serve il permesso su Google Cloud per creare la chiave: riprova e lascia la casella spuntata.",
+      "s.sessionExpired": "L'accesso è scaduto: tocca \"Accedi con Google\".",
+      "s.deviceError": "Errore di Google: {msg}",
+      "s.notReady": "Titubo non è ancora preparato sul telefono.",
+      "s.unpaired": "Questa TV è stata scollegata."
+    },
+
+    en: {
+      "app.name": "Titubo",
+      "lang.title": "Choose your language",
+      "lang.label": "Language",
+
+      "tv.loading": "Getting the videos ready…",
+      "tv.loadingFor": "Getting {name}'s videos ready…",
+      "tv.offline": "I can't reach the Internet. Trying again soon…",
+      "tv.pairTitle": "Connect the TV",
+      "tv.pairGo": "On your phone go to",
+      "tv.pairType": "or scan the QR code, and type this code:",
+      "tv.repair": "This TV was disconnected by Google or by the phone: connect it again with the code.",
+      "tv.driveError": "Problem with Google Drive ({msg}). Trying again soon…",
+      "tv.pairSameAccount": "Use the same Google account you use for Titubo on the phone.",
+      "tv.pairDenied": "Access denied. Try again with the same code or wait for a new one.",
+      "tv.waitPhone": "Almost there! Finish setting up Titubo on the phone…",
+      "tv.scanQr": "Point your phone's camera here",
+      "tv.pairPreparing": "Getting the code ready…",
+      "tv.pairError": "Error: {msg} — trying again in 10 seconds",
+      "tv.pairWaiting": "Waiting for the phone…",
+      "tv.paired": "Connected! 🎉",
+      "tv.pairNet": "Network problem, trying again… ({msg})",
+      "tv.whoWatches": "Who's watching?",
+      "tv.noProfiles": "No profiles yet: add one from the phone.",
+      "tv.oneProfile": "There is only one profile",
+      "tv.search": "🔍 Search",
+      "tv.backHint": "⬅ Back to return",
+      "tv.searchPlaceholder": "Type with the letters…",
+      "tv.noResults": "No videos found 🙈",
+      "tv.yourChannels": "Your channels",
+      "tv.empty": "No videos yet. Ask mum or dad to pick some from the phone! 📱",
+      "tv.continue": "Keep watching",
+      "tv.favorites": "♥ Favourites",
+      "tv.picked": "Picked for you",
+      "tv.cantPlay": "This video can't be watched here 😕",
+      "tv.minutesLeft": "{n} more minutes of TV ⏰",
+      "tv.favOn": "♥ In favourites",
+      "tv.favOff": "♡ Favourite",
+      "tv.favAdded": "Added to favourites ♥",
+      "tv.favRemoved": "Removed from favourites",
+      "tv.playPause": "⏯ Pause / Play",
+      "tv.exit": "✕ Exit",
+      "tv.cc": "💬 Subtitles: {v}",
+      "tv.ccOn": "Subtitles on",
+      "tv.ccOff": "Subtitles off",
+      "tv.yes": "on",
+      "tv.no": "off",
+      "tv.speed": "Speed: {v}",
+      "tv.speedNormal": "normal",
+      "tv.speedSlow": "slower",
+      "tv.speedFast": "faster",
+      "tv.playerHint": "OK = pause · ◀ ▶ = back/forward 10 s · ▲ ▼ = menu (subtitles, speed) · Back = exit",
+      "tv.restTitle": "The TV is resting now",
+      "tv.opensAt": "It wakes up at {t}.",
+      "tv.seeYou": "See you tomorrow!",
+      "tv.enoughTitle": "That's enough TV for today!",
+      "tv.enoughMsg": "You've used up today's time. See you tomorrow!",
+
+      "p.title": "Titubo Parents",
+      "p.area": "Parents' area",
+      "p.demo": "demo mode",
+      "p.loginHelp": "Titubo keeps your choices in your Google Drive, in the \"Titubo\" folder (don't delete it). It only sees the files it creates, not your other files.",
+      "p.googleSignin": "Sign in with Google",
+      "p.tabChannels": "Channels",
+      "p.tabRules": "Rules",
+      "p.tabHistory": "History",
+      "p.tabTv": "TV",
+      "p.saved": "Saved ✓ The TV updates within a minute",
+      "p.notSaved": "Not saved: {msg}",
+      "p.hidden": "Video hidden on the TV",
+      "p.visible": "Video visible again",
+      "p.addChild": "＋ Child",
+      "p.defaultChild": "Child",
+      "p.childName": "Child's name:",
+      "p.profileCreated": "Profile created ✓",
+      "p.searchPh": "Name, @handle or channel link",
+      "p.searching": "Searching…",
+      "p.search": "Search",
+      "p.noChannels": "No channels yet. Search for one above.",
+      "p.channelStats": "{s} series · {v} single videos",
+      "p.channelsOf": "{name}'s channels",
+      "p.addChannel": "Add a channel",
+      "p.searchTip": "Tip: type the channel's @handle. Searching by name uses more YouTube quota.",
+      "p.noneFound": "No channels found.",
+      "p.added": "added ✓",
+      "p.approve": "Approve",
+      "p.channelApproved": "Channel approved. Now pick the series to show",
+      "p.loadingSeries": "Loading series…",
+      "p.allChannels": "‹ All channels",
+      "p.series": "Series (playlists)",
+      "p.seriesHelp": "Everything starts switched off. Turn on the series to show: new episodes will arrive on their own. Tap a series to hide single episodes.",
+      "p.singles": "Single videos",
+      "p.singlesHelp": "For channels without suitable series: approve only the videos you want.",
+      "p.pickUploads": "Pick from the channel's latest videos",
+      "p.removeChannel": "Remove channel",
+      "p.noSeries": "This channel has no series. Use single videos below.",
+      "p.seriesCount": "{n} videos · tap to see them",
+      "p.seriesOn": "\"{t}\" visible on the TV",
+      "p.seriesOff": "\"{t}\" removed from the TV",
+      "p.loadingEpisodes": "Loading episodes…",
+      "p.firstN": "Showing the first {n}.",
+      "p.shortTag": "Short: not shown",
+      "p.hiddenBtn": "Hidden",
+      "p.hideBtn": "Hide",
+      "p.videoApproved": "Video approved",
+      "p.videoRemoved": "Video removed",
+      "p.noSingles": "No single videos approved.",
+      "p.removeBtn": "Remove",
+      "p.loadingUploads": "Loading latest videos…",
+      "p.confirmRemoveChannel": "Remove \"{t}\" from {name}'s TV?",
+      "p.channelRemoved": "Channel removed",
+      "p.noBlocked": "No hidden videos.",
+      "p.showBtn": "Show",
+      "p.rulesOf": "{name}'s rules",
+      "p.name": "Name",
+      "p.picture": "Picture",
+      "p.limits": "Time limits",
+      "p.limitsOn": "Limits on",
+      "p.limitsOff": "Limits off",
+      "p.minutesDay": "Minutes per day",
+      "p.weekdays": "Hours Monday to Friday",
+      "p.weekend": "Hours Saturday and Sunday",
+      "p.limitsHelp": "Outside these hours, or when time is up, the TV shows a message and won't start videos.",
+      "p.shorts": "Shorts filter",
+      "p.shortsField": "Hide videos up to this length (seconds)",
+      "p.shortsHelp": "A rough filter based on length. 0 = show everything.",
+      "p.blockedTitle": "Hidden videos",
+      "p.deleteProfile": "Delete {name}'s profile",
+      "p.confirmDeleteProfile": "Delete {name}'s profile? The chosen channels will be lost.",
+      "p.profileDeleted": "Profile deleted",
+      "p.historyOf": "{name}'s history",
+      "p.loading": "Loading…",
+      "p.today": "Today: {n} minutes",
+      "p.noHistory": "No videos watched yet.",
+      "p.noTv": "No TV connected.",
+      "p.tvSeen": "last seen: {when}",
+      "p.demoApprove": "Approve the demo TV",
+      "p.pairStep1": "Open Titubo on the TV: a code will appear.",
+      "p.pairStep2a": "On this phone go to ",
+      "p.pairStep2b": " and type the code.",
+      "p.pairStep3": "Pick the same Google account ({email}) and allow access. Done!",
+      "p.ytKey": "YouTube key",
+      "p.ytKeyInfo": "Titubo uses your family's YouTube key, created in your Google account.",
+      "p.ytKeyChange": "Change key",
+      "p.confirmUnpair": "Disconnect this TV? It will show a code again.",
+      "p.tvUnpaired": "TV disconnected",
+      "p.unpair": "Disconnect",
+      "p.pairTitle": "Connect the TV",
+      "p.tvPaired": "TV connected! 🎉",
+      "p.tvList": "Connected TVs",
+      "p.account": "Account",
+      "p.demoInfo": "Demo mode: data stays only in this browser. Put the Google clients in config.js to use Google Drive.",
+      "p.signedInAs": "Signed in as {email}",
+      "p.signout": "Sign out",
+
+      "setup.title": "Set up YouTube",
+      "setup.why": "Every family uses its own free YouTube key, in its own Google account. Titubo creates it for you in a few seconds:",
+      "setup.step1": "creates a \"Titubo\" project in Google Cloud",
+      "setup.step2": "turns on YouTube Data API",
+      "setup.step3": "creates the key, limited to YouTube",
+      "setup.step4": "checks that it works",
+      "setup.permission": "Google will ask for a Google Cloud permission: Titubo only uses it now, doesn't store it, and it expires on its own within an hour. To remove it completely: myaccount.google.com → Security → Third-party apps (the TV will then need reconnecting).",
+      "setup.done": "Key created ✓",
+      "setup.auto": "Create my key",
+      "setup.manual": "I'd rather do it myself",
+      "setup.m1": "Go to <a href=\"https://console.cloud.google.com/projectcreate\" target=\"_blank\" rel=\"noopener\">console.cloud.google.com</a> and create a project.",
+      "setup.m2": "APIs & Services → Library → \"YouTube Data API v3\" → Enable.",
+      "setup.m3": "Credentials → Create credentials → API key. Restrict it to \"YouTube Data API v3\".",
+      "setup.m4": "Copy the key and paste it below.",
+      "setup.keyPh": "Your key (starts with AIza…)",
+      "setup.check": "Check and save",
+      "setup.keyEmpty": "Paste the key first.",
+      "setup.checking": "Checking the key…",
+      "setup.badKey": "The key doesn't work: {msg}",
+      "setup.tos": "First you need to accept the Google Cloud terms (only once): open the page, press \"Agree\", then come back and press \"Create my key\" again.",
+      "setup.tosLink": "Open Google Cloud",
+      "setup.apiDisabled": "Titubo isn't ready on Google yet: {msg}",
+      "setup.projectQuota": "Your account has reached the maximum number of Google Cloud projects. Delete one you don't use or do it yourself.",
+      "setup.failed": "It didn't work: {msg}",
+
+      "s.gisError": "I can't load Google sign-in. Check your connection.",
+      "s.loginFailed": "Sign-in failed: {msg}",
+      "s.needDrive": "Titubo needs permission for its files in your Drive: try again and leave the box ticked.",
+      "s.needCloud": "Titubo needs Google Cloud permission to create the key: try again and leave the box ticked.",
+      "s.sessionExpired": "Your sign-in has expired: tap \"Sign in with Google\".",
+      "s.deviceError": "Google error: {msg}",
+      "s.notReady": "Titubo isn't set up on the phone yet.",
+      "s.unpaired": "This TV has been disconnected."
+    }
+  };
+
+  var current = null;
+
+  function storage() {
+    try { return window.localStorage; } catch (e) { return null; }
+  }
+
+  function known(code) {
+    return LANGS.some(function (l) { return l.code === code; });
+  }
+
+  /** La lingua scelta, oppure null se non è ancora stata scelta. */
+  function chosen() {
+    var s = storage();
+    var v = null;
+    try { v = s ? s.getItem(STORAGE_KEY) : null; } catch (e) { v = null; }
+    return known(v) ? v : null;
+  }
+
+  /** Lingua del dispositivo, usata come proposta finché non si sceglie. */
+  function guess() {
+    var nav = (navigator.language || "it").slice(0, 2).toLowerCase();
+    return known(nav) ? nav : "it";
+  }
+
+  function lang() {
+    if (!current) current = chosen() || guess();
+    return current;
+  }
+
+  function setLang(code) {
+    if (!known(code)) return;
+    current = code;
+    var s = storage();
+    try { if (s) s.setItem(STORAGE_KEY, code); } catch (e) { /* vale solo per questa volta */ }
+    document.documentElement.lang = code;
+  }
+
+  function locale() {
+    var l = lang();
+    for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === l) return LANGS[i].locale;
+    return "it-IT";
+  }
+
+  /** Traduce una chiave; {nome} viene sostituito con vars.nome. */
+  function t(key, vars) {
+    var d = DICT[lang()] || DICT.it;
+    var s = d[key];
+    if (s === undefined) s = DICT.it[key];
+    if (s === undefined) s = key;
+    if (vars) {
+      s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? String(vars[k]) : m; });
+    }
+    return s;
+  }
+
+  /** Riempie gli elementi con data-i18n (testo), data-i18n-html (HTML fidato) e data-i18n-ph (placeholder). */
+  function apply(root) {
+    root = root || document;
+    var i, list = root.querySelectorAll("[data-i18n]");
+    for (i = 0; i < list.length; i++) list[i].textContent = t(list[i].getAttribute("data-i18n"));
+    list = root.querySelectorAll("[data-i18n-html]");
+    for (i = 0; i < list.length; i++) list[i].innerHTML = t(list[i].getAttribute("data-i18n-html"));
+    list = root.querySelectorAll("[data-i18n-ph]");
+    for (i = 0; i < list.length; i++) list[i].setAttribute("placeholder", t(list[i].getAttribute("data-i18n-ph")));
+    document.documentElement.lang = lang();
+  }
+
+  window.TuboI18n = {
+    LANGS: LANGS,
+    DICT: DICT,
+    chosen: chosen,
+    lang: lang,
+    setLang: setLang,
+    locale: locale,
+    t: t,
+    apply: apply
+  };
+})();

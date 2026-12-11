@@ -1,0 +1,14 @@
+# Chiavi e configurazioni personali: mai in un repository
+web/common/config.js
+tizen/config.tv.js
+android/local.properties
+android/config.android.js
+# File generati
+tizen/build/
+android/build/
+.firebase/
+*.wgt
+*.apk
+*.jks
+*.keystore
+firebase-cli/

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Titubo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg-logo"></div>
+
+<!-- Scelta della lingua (al primo avvio, poi dal tasto 🌐) -->
+<section class="screen" id="s-lang">
+  <div class="center-box">
+    <img class="logo-big" src="../common/logo.svg" alt="">
+    <h1>Lingua · Language</h1>
+    <div class="profiles" id="langs"></div>
+  </div>
+</section>
+
+<!-- Caricamento -->
+<section class="screen" id="s-loading">
+  <div class="center-box">
+    <img class="logo-big" src="../common/logo.svg" alt="">
+    <div class="msg" id="loading-msg"></div>
+    <div class="qr-box" id="loading-qr"></div>
+  </div>
+</section>
+
+<!-- Collegamento con il telefono (una volta sola) -->
+<section class="screen" id="s-pair">
+  <div class="center-box">
+    <img class="logo-big" src="../common/logo.svg" alt="">
+    <h1 data-i18n="tv.pairTitle"></h1>
+    <p class="msg"><span data-i18n="tv.pairGo"></span> <b class="pair-url" id="pair-url">google.com/device</b> <span data-i18n="tv.pairType"></span></p>
+    <div class="qr-row">
+      <div class="pair-code" id="pair-code">····-····</div>
+      <div class="qr-box" id="pair-qr"></div>
+    </div>
+    <p class="msg small" data-i18n="tv.pairSameAccount"></p>
+    <p class="small" id="pair-status"></p>
+  </div>
+</section>
+
+<!-- Scelta del bambino -->
+<section class="screen" id="s-profiles">
+  <div class="center-box">
+    <h1 data-i18n="tv.whoWatches"></h1>
+    <div class="profiles" id="profiles"></div>
+  </div>
+</section>
+
+<!-- Home: canali, continua a guardare, preferiti -->
+<section class="screen" id="s-home">
+  <header class="topbar">
+    <img class="logo-small" src="../common/logo.svg" alt=""><span class="brand" data-i18n="app.name"></span>
+    <div class="spacer"></div>
+    <div class="chip focusable" id="btn-search" data-key="btn:search" data-i18n="tv.search"></div>
+    <div class="chip focusable" id="btn-lang" data-key="btn:lang">🌐</div>
+    <div class="chip focusable" id="btn-profile" data-key="btn:profile"></div>
+  </header>
+  <div class="screen-body vscroll" id="home-body"></div>
+</section>
+
+<!-- Un canale: le sue serie approvate -->
+<section class="screen" id="s-channel">
+  <header class="topbar">
+    <img class="channel-avatar" id="channel-avatar" src="" alt="">
+    <span class="brand" id="channel-title"></span>
+    <div class="spacer"></div>
+    <span class="hint" data-i18n="tv.backHint"></span>
+  </header>
+  <div class="screen-body vscroll" id="channel-body"></div>
+</section>
+
+<!-- Ricerca tra i video approvati -->
+<section class="screen" id="s-search">
+  <header class="topbar">
+    <span class="brand">🔍</span>
+    <div class="query" id="search-query"></div>
+  </header>
+  <div class="search-layout">
+    <div class="keyboard" id="keyboard"></div>
+    <div class="results vscroll" id="search-results"></div>
+  </div>
+</section>
+
+<!-- Lettore -->
+<section class="screen" id="s-player">
+  <iframe id="player-frame" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <div class="player-overlay" id="player-overlay">
+    <div class="player-title" id="player-title"></div>
+    <div class="player-progress"><div class="fill" id="player-fill"></div></div>
+    <div class="player-buttons">
+      <div class="pbtn focusable" data-key="p:toggle" data-action="toggle" data-i18n="tv.playPause"></div>
+      <div class="pbtn focusable" data-key="p:fav" data-action="fav" id="btn-fav"></div>
+      <div class="pbtn focusable" data-key="p:cc" data-action="cc" id="btn-cc"></div>
+      <div class="pbtn focusable" data-key="p:speed" data-action="speed" id="btn-speed"></div>
+      <div class="pbtn focusable" data-key="p:exit" data-action="exit" data-i18n="tv.exit"></div>
+    </div>
+    <div class="hint" data-i18n="tv.playerHint"></div>
+  </div>
+  <div class="player-toast" id="player-toast"></div>
+</section>
+
+<!-- Tempo finito / fuori orario -->
+<section class="screen" id="s-stop">
+  <div class="center-box">
+    <div class="stop-emoji" id="stop-emoji">🌙</div>
+    <h1 id="stop-title"></h1>
+    <p class="msg" id="stop-msg"></p>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<!-- Codici QR: libreria qrcode-generator (licenza MIT), dentro l'app così non serve un sito esterno. -->
+<script src="../common/qrcode.min.js"></script>
+<script src="../common/config.js"></script>
+<script src="../common/i18n.js"></script>
+<script src="../common/rules.js"></script>
+<script src="../common/youtube.js"></script>
+<script src="../common/catalog.js"></script>
+<script src="../common/store.js"></script>
+<script src="nav.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

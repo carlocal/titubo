@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff0033">
+<title>Titubo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../common/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Scelta della lingua (al primo avvio) -->
+  <section id="v-lang" class="view">
+    <div class="login-box">
+      <img src="../common/logo.svg" class="login-logo" alt="">
+      <h1>Titubo</h1>
+      <p class="muted">Lingua · Language</p>
+      <div id="lang-list"></div>
+    </div>
+  </section>
+
+  <!-- Accesso -->
+  <section id="v-login" class="view">
+    <div class="login-box">
+      <img src="../common/logo.svg" class="login-logo" alt="">
+      <h1 data-i18n="app.name"></h1>
+      <p class="muted" data-i18n="p.area"></p>
+      <p class="small" data-i18n="p.loginHelp"></p>
+      <div id="lang-actions">
+        <button type="button" class="btn primary" id="btn-login" data-i18n="p.googleSignin"></button>
+      </div>
+      <p class="error" id="login-error"></p>
+    </div>
+  </section>
+
+  <!-- Primo avvio: la chiave YouTube della famiglia (obbligatoria) -->
+  <section id="v-setup" class="view">
+    <div class="login-box setup">
+      <img src="../common/logo.svg" class="login-logo" alt="">
+      <h1 data-i18n="setup.title"></h1>
+      <p class="small" data-i18n="setup.why"></p>
+      <ol class="steps" id="setup-steps">
+        <li data-i18n="setup.step1"></li>
+        <li data-i18n="setup.step2"></li>
+        <li data-i18n="setup.step3"></li>
+        <li data-i18n="setup.step4"></li>
+      </ol>
+      <p class="small muted" data-i18n="setup.permission"></p>
+      <button type="button" class="btn primary" id="btn-setup-auto" data-i18n="setup.auto"></button>
+      <div id="setup-msg"></div>
+      <details class="manual">
+        <summary data-i18n="setup.manual"></summary>
+        <ol class="small">
+          <li data-i18n-html="setup.m1"></li>
+          <li data-i18n="setup.m2"></li>
+          <li data-i18n="setup.m3"></li>
+          <li data-i18n="setup.m4"></li>
+        </ol>
+        <input id="setup-key" data-i18n-ph="setup.keyPh" autocomplete="off" spellcheck="false">
+        <button type="button" class="btn" id="btn-setup-manual" data-i18n="setup.check"></button>
+      </details>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section id="v-main" class="view">
+    <header class="top">
+      <img src="../common/logo.svg" class="top-logo" alt=""><span class="top-title" data-i18n="app.name"></span>
+      <span class="demo-badge" id="demo-badge" data-i18n="p.demo"></span>
+    </header>
+    <nav class="profiles-bar" id="profiles-bar"></nav>
+    <main id="main"></main>
+    <nav class="tabs">
+      <button data-tab="channels" class="tab">📺<span data-i18n="p.tabChannels"></span></button>
+      <button data-tab="profile" class="tab">⏰<span data-i18n="p.tabRules"></span></button>
+      <button data-tab="history" class="tab">🕘<span data-i18n="p.tabHistory"></span></button>
+      <button data-tab="tv" class="tab">🔗<span data-i18n="p.tabTv"></span></button>
+    </nav>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../common/config.js"></script>
+<script src="../common/i18n.js"></script>
+<script src="../common/rules.js"></script>
+<script src="../common/youtube.js"></script>
+<script src="../common/store.js"></script>
+<script src="keysetup.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
