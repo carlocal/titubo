@@ -108,7 +108,7 @@ h1 { font-size: 4.5rem; margin: 1rem 0; }
 .player-progress { height: .8rem; background: rgba(255,255,255,.3); border-radius: .4rem; overflow: hidden; }
 .player-progress .fill { height: 100%; width: 0; background: var(--red); }
 .player-buttons { display: none; margin-top: 1.5rem; }
-.player-overlay.menu .player-buttons { display: flex; flex-wrap: wrap; row-gap: 1rem; }
+.player-overlay.menu .player-buttons { display: flex; }
 .pbtn { font-size: 1.8rem; padding: .8rem 1.6rem; margin-right: 1.2rem; white-space: nowrap; background: rgba(255,255,255,.15); border-radius: 2rem; border: .35rem solid transparent; }
 .pbtn.focused { background: #fff; color: var(--ink); }
 .player-overlay .hint { color: #ddd; margin-top: 1rem; }
