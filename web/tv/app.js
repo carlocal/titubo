@@ -592,6 +592,26 @@
     $("btn-speed").textContent = (sp < 1 ? "🐢" : sp > 1 ? "🐇" : "▶") + " " + T("tv.speed", { v: T(SPEED_LABELS[sp]) });
   };
 
+  /**
+   * Esperimento: per qualche secondo i tasti del telecomando vanno al lettore di YouTube invece che
+   * a Titubo, così OK può premere "Salta" quando YouTube lo mette in primo piano.
+   * Mentre YouTube ha il telecomando Titubo non riceve nessun tasto (nemmeno Indietro),
+   * quindi se lo riprende da solo dopo YT_REMOTE_MS.
+   */
+  var YT_REMOTE_MS = 15000;
+  TvApp.prototype.giveRemoteToYouTube = function () {
+    var self = this, frame = $("player-frame");
+    this.hideOverlay();
+    this.toast(T("tv.ytRemoteOn", { n: YT_REMOTE_MS / 1000 }), YT_REMOTE_MS);
+    try { frame.focus(); if (frame.contentWindow) frame.contentWindow.focus(); } catch (e) { /* nulla */ }
+    this.sendPlayer({ cmd: "focusYouTube" });
+    clearTimeout(this.ytRemoteTimer);
+    this.ytRemoteTimer = setTimeout(function () {
+      try { window.focus(); document.body.focus(); } catch (e) { /* nulla */ }
+      if (self.screen === "player") self.toast(T("tv.ytRemoteOff"), 3000);
+    }, YT_REMOTE_MS);
+  };
+
   TvApp.prototype.showOverlay = function (menu, ms) {
     var ov = $("player-overlay"), self = this;
     ov.classList.add("visible");
@@ -625,6 +645,7 @@
       if (action === "fav") this.toggleFavorite();
       if (action === "cc") this.toggleCaptions();
       if (action === "speed") this.nextSpeed();
+      if (action === "yt") return this.giveRemoteToYouTube();
       if (action === "toggle") this.sendPlayer({ cmd: "toggle" });
       return this.showOverlay(true);
     }
