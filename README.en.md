@@ -13,9 +13,9 @@
 
 ## Why TuboTV
 
-YouTube and YouTube Kids choose what to show children with an algorithm built for one precise goal: keeping them in front of the screen as long as possible, because every minute watched is advertising sold. Video thumbnails, the choice of colours and shapes, autoplay: they are all techniques designed to maximise the numbers, not to offer chosen content. Any form of control in a system like this is short-lived: creators with "kid-bait" content will always be rewarded.
+YouTube and YouTube Kids choose what to show children with an algorithm built for one precise goal: keeping them in front of the screen as long as possible, maximising views. Video thumbnails, the choice of colours and shapes, autoplay: they are all techniques designed to push the numbers up, not to offer chosen content. Any form of control in a system like this is short-lived: creators with kid-bait content will always be rewarded (and with AI-generated content, increasingly so).
 
-**TuboTV is the mindful alternative.** No algorithm, no recommended videos, no autoplay: we parents choose, calmly and without the kids around, and then we watch together with them. Only by removing these techniques can we make mindful choices and give time in front of the TV back its real reasons: **fun and curiosity**.
+**TuboTV aims to be a mindful alternative.** No algorithm, no recommended videos, no autoplay: we parents choose the channels on their TV, calmly and without them around, and then we watch together. Breaking the cycle of suggestions and the race for views is necessary to make mindful choices and give the time spent in front of the TV, which we hope will keep shrinking, nobler reasons: **fun and curiosity**.
 
 ---
 
