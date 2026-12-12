@@ -93,7 +93,8 @@ Dal telefono:
 - **La TV chiede di nuovo il codice** → succede se togli l'accesso a Titubo dal tuo account Google o se scolleghi la TV dal telefono: inquadra il QR e rifai il codice.
 - **Cosa vede Titubo del mio Drive?** Solo i file che crea lui nella cartella "Titubo". Non vede nient'altro.
 - **Costa qualcosa?** No. La chiave YouTube è tua e gratuita (10.000 unità al giorno, più che sufficienti).
-- **Privacy:** Titubo non ha server: telefono e TV parlano direttamente con Google (Drive e YouTube).
+- **Nel mio Google Cloud c'è un progetto "Titubo": cos'è?** L'ha creato Titubo per la **tua chiave YouTube**. **Non cancellarlo**, altrimenti i video smettono di caricarsi (in quel caso: sul telefono → scheda **TV** → **Cambia chiave**).
+- **Privacy:** Titubo non ha server: telefono e TV parlano direttamente con Google (Drive e YouTube). Dettagli nell'[informativa privacy](https://carlocal.github.io/titubo/privacy.html).
 
 ---
 
@@ -108,29 +109,49 @@ Dal telefono:
 | `web/` | L'app: `genitore/` (telefono), `tv/` (TV), `player.html` (lettore YouTube), `common/` (codice comune), `tests/` (test automatici) |
 | `tizen/` | Samsung: `config.xml` e `shell/` (il "guscio" che apre l'app da GitHub Pages) |
 | `android/` | Android TV / Google TV: app Java minima con WebView e puntatore |
-| `tools/` | Script PowerShell per installare gli strumenti, costruire e pubblicare |
-| `.github/workflows/pages.yml` | Pubblica `web/` su GitHub Pages a ogni modifica |
+| `tools/` | Script PowerShell (vedi sotto) |
+| `.github/workflows/pages.yml` | Pubblica `web/` su GitHub Pages a ogni modifica di `main` |
+
+**Come funziona:** l'app vera è una pagina web su GitHub Pages. Le app TV (Samsung e Android) sono "gusci" leggeri che la aprono: ogni modifica pubblicata arriva sulle TV alla prossima accensione, senza reinstallare. I dati di ogni famiglia stanno nel **suo** Google Drive (cartella "Titubo", permesso `drive.file`); ogni famiglia crea al primo avvio la **sua** chiave YouTube nel **suo** Google Cloud.
+
+### Script in `tools/`
+| Script | A cosa serve |
+|---|---|
+| `install-git.ps1` | Git e GitHub CLI portatili (poi `tools\gh.cmd auth login`) |
+| `publish-github.ps1` | Prima pubblicazione: crea il repository, salva gli identificativi Google nelle impostazioni, attiva Pages |
+| `install-tizen.ps1`, `tizen-pkg.ps1` | Tizen Studio ed estensioni Samsung |
+| `build-tizen.ps1` | Pacchetto Samsung (guscio) e installazione sulla TV |
+| `install-android.ps1` | Java 17 e Android SDK portatili (`-Emulator` per l'emulatore Google TV, `-Uninstall` per toglierli) |
+| `build-android.ps1` | APK Android TV firmato (`-AllowHttp` solo per prove con un server locale) |
+| `run-emulator.ps1` | Avvia l'emulatore Google TV |
+| `make-icons.ps1` | Icone e banner dal logo (`web/common/logo.svg`) |
 
 ### Pubblicare la propria copia
 1. Fai un **fork** del repository e attiva **GitHub Pages** (Settings → Pages → *GitHub Actions*).
 2. Crea un progetto su **Google Cloud** e attiva: Google Drive API, Cloud Resource Manager API, Service Usage API, API Keys API.
-3. **Google Auth Platform**: schermata di consenso (Esterno), utenti di prova, e due client OAuth:
-   - *Applicazione web* con origine `https://<utente>.github.io` (e `http://localhost:8080` per le prove);
-   - *TV e dispositivi con input limitato*.
+3. **Google Auth Platform**:
+   - schermata di consenso: pubblico *Esterno*, pagina iniziale `https://<utente>.github.io/<repo>/`, informativa `…/privacy.html`;
+   - due client OAuth: *Applicazione web* con origine `https://<utente>.github.io` (e `http://localhost:8080` per le prove) e *TV e dispositivi con input limitato*;
+   - **Pubblico → Pubblica app** ("In produzione"): senza questo l'accesso della TV scade ogni 7 giorni.
 4. Nel repository → Settings → Secrets and variables → Actions:
-   variabili `TITUBO_WEB_CLIENT_ID`, `TITUBO_TV_CLIENT_ID`; segreto `TITUBO_TV_CLIENT_SECRET`.
+   variabili `TITUBO_WEB_CLIENT_ID`, `TITUBO_TV_CLIENT_ID`; segreto `TITUBO_TV_CLIENT_SECRET`
+   (oppure lancia `tools\publish-github.ps1`, che li prende da `tizen\config.tv.js`).
 5. Ogni push su `main` pubblica l'app su `https://<utente>.github.io/<repo>/`.
+
+Gli identificativi Google **non** sono nel codice: `web/common/config.js` e `tizen/config.tv.js` sono esclusi da git (modello: `web/common/config.example.js`).
 
 ### Samsung TV
 1. TV: app **App** → digita `12345` → **Developer mode On** → IP del PC → riavvia la TV.
 2. PC: `tools\install-tizen.ps1`, poi `tools\tizen-pkg.ps1 install --accept-license TV-SAMSUNG-Public-WebAppDevelopment,cert-add-on`.
 3. Certificate Manager: profilo **Samsung → TV** chiamato `Tubo` (con il DUID della TV).
 4. `powershell -ExecutionPolicy Bypass -File tools\build-tizen.ps1 -TvIp <IP della TV>`
+   Crea il **guscio** che apre l'app da GitHub Pages (indirizzo preso dal repository collegato, oppure `-AppUrl`). Con `-Full` mette invece tutta l'app nel pacchetto.
 
-### Android TV
+### Android TV / Google TV
 1. `tools\install-android.ps1` (Java 17 + Android SDK portatili; accetta la licenza Android SDK).
-2. `tools\build-android.ps1` → `android\build\titubo-androidtv-<versione>.apk`.
+2. `tools\build-android.ps1` → `android\build\titubo-androidtv-<versione>.apk` (versione in `android\version.txt`).
    La prima volta crea la chiave di firma in `android\signing\` (esclusa da git: **conservala**, serve per gli aggiornamenti).
+3. Pubblica l'APK nelle **Releases** con il nome fisso `titubo-androidtv.apk`: l'app controlla da sola se c'è una versione nuova.
 
 ### Prove sul computer
 `python -m http.server 8080 --directory web` → http://localhost:8080/tv/ , /genitore/ , /tests/
