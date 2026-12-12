@@ -5,7 +5,7 @@
 
 <img src="web/common/logo.svg" width="140" alt="Logo Titubo">
 
-- Sul **telefono** scegli canali e serie, limiti di tempo e orari.
+- Sul **telefono** scegli canali e filtri dai canali i video che vuoi autorizzare.
 - Sulla **TV** i bambini vedono solo quello, con il telecomando. Niente ricerca libera, niente video consigliati, niente riproduzione automatica.
 - Funziona su **Samsung TV (Tizen)** e su **Android TV / Google TV** (Sony, Philips, TCL, Chromecast con Google TV…).
 - È **gratis**: i dati stanno nel **tuo** Google Drive e usi la **tua** quota YouTube. Nessun abbonamento, nessun server di qualcun altro.
