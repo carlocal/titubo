@@ -114,7 +114,8 @@ public class MainActivity extends Activity {
 
     private void loadApp() {
         offline.setVisibility(View.GONE);
-        web.loadUrl(appUrl() + "tv/?shell=android");
+        // "t=" sempre diverso: la pagina si riscarica a ogni avvio, così gli aggiornamenti arrivano subito.
+        web.loadUrl(appUrl() + "tv/?shell=android&t=" + System.currentTimeMillis());
         web.requestFocus();
     }
 
