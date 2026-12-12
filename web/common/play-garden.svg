@@ -7,6 +7,8 @@
     .sun-rays { transform-origin: 1400px 120px; animation: spin 18s linear infinite; }
     .cloud1 { animation: drift 14s ease-in-out infinite alternate; }
     .cloud2 { animation: drift 18s ease-in-out infinite alternate-reverse; }
+    .wave { transform-origin: 746px 185px; animation: wave .45s ease-in-out infinite alternate; }
+    @keyframes wave { from { transform: rotate(-25deg); } to { transform: rotate(20deg); } }
     @keyframes swing { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
     @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-150px); } }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -42,12 +44,50 @@
     <g class="swing">
       <path d="M318 232 L318 420 M382 232 L382 420" fill="none" stroke-width="5"/>
       <rect x="300" y="418" width="100" height="20" rx="8" fill="#ff9f1c"/>
+      <!-- bimba sull'altalena -->
+      <path d="M337 420 L324 468 M363 420 L376 468" fill="none" stroke-width="15"/>
+      <path d="M337 420 L324 468 M363 420 L376 468" fill="none" stroke="#ffd9b8" stroke-width="7"/>
+      <ellipse cx="321" cy="472" rx="12" ry="7" fill="#e8423f" stroke-width="4"/>
+      <ellipse cx="379" cy="472" rx="12" ry="7" fill="#e8423f" stroke-width="4"/>
+      <path d="M327 350 L373 350 L390 422 L310 422 Z" fill="#9a6fc0"/>
+      <path d="M332 362 L318 330 M368 362 L382 330" fill="none" stroke-width="14"/>
+      <path d="M332 362 L318 330 M368 362 L382 330" fill="none" stroke="#ffd9b8" stroke-width="6"/>
+      <circle cx="312" cy="306" r="13" fill="#e0902a"/>
+      <circle cx="388" cy="306" r="13" fill="#e0902a"/>
+      <circle cx="350" cy="312" r="31" fill="#ffd9b8"/>
+      <path d="M319 306 Q318 276 350 276 Q382 276 381 306 Q366 292 350 293 Q334 292 319 306 Z" fill="#e0902a"/>
+      <circle cx="339" cy="311" r="3.5" fill="#33333f" stroke="none"/>
+      <circle cx="361" cy="311" r="3.5" fill="#33333f" stroke="none"/>
+      <path d="M340 324 Q350 333 360 324" fill="none" stroke-width="4"/>
+      <circle cx="331" cy="321" r="4.5" fill="#ff9db0" stroke="none"/>
+      <circle cx="369" cy="321" r="4.5" fill="#ff9db0" stroke="none"/>
     </g>
     <!-- scivolo -->
     <path d="M640 545 L668 300 M705 545 L733 300 M652 470 L716 470 M658 410 L722 410 M664 355 L728 355" fill="none" stroke-width="8"/>
     <path d="M660 300 L780 300" fill="none" stroke-width="10"/>
     <path d="M770 300 Q850 330 885 470 Q900 535 975 540" fill="none" stroke="#33333f" stroke-width="30"/>
     <path d="M770 300 Q850 330 885 470 Q900 535 975 540" fill="none" stroke="#2f80ed" stroke-width="20"/>
+    <!-- bimbo in cima allo scivolo che saluta -->
+    <path d="M708 252 L708 294 M732 252 L732 294" fill="none" stroke-width="15"/>
+    <path d="M708 252 L708 294 M732 252 L732 294" fill="none" stroke="#ffd9b8" stroke-width="7"/>
+    <ellipse cx="705" cy="296" rx="13" ry="7" fill="#33333f"/>
+    <ellipse cx="735" cy="296" rx="13" ry="7" fill="#33333f"/>
+    <rect x="696" y="228" width="48" height="28" rx="8" fill="#2f80ed"/>
+    <rect x="692" y="173" width="56" height="62" rx="14" fill="#3fb34f"/>
+    <path d="M694 185 L672 228" fill="none" stroke-width="14"/>
+    <path d="M694 185 L672 228" fill="none" stroke="#ffd9b8" stroke-width="6"/>
+    <g class="wave">
+      <path d="M746 185 L776 140" fill="none" stroke-width="14"/>
+      <path d="M746 185 L776 140" fill="none" stroke="#ffd9b8" stroke-width="6"/>
+      <circle cx="778" cy="136" r="9" fill="#ffd9b8" stroke-width="4"/>
+    </g>
+    <circle cx="720" cy="140" r="31" fill="#ffd9b8"/>
+    <path d="M689 137 Q687 106 720 106 Q753 106 751 137 Q738 122 720 124 Q702 120 689 137 Z" fill="#6b4a2b"/>
+    <circle cx="709" cy="141" r="3.5" fill="#33333f" stroke="none"/>
+    <circle cx="731" cy="141" r="3.5" fill="#33333f" stroke="none"/>
+    <path d="M709 153 Q720 163 731 153" fill="none" stroke-width="4"/>
+    <circle cx="701" cy="150" r="4.5" fill="#ff9db0" stroke="none"/>
+    <circle cx="739" cy="150" r="4.5" fill="#ff9db0" stroke="none"/>
     <!-- bambola di pezza -->
     <path d="M498 640 L475 690 M542 640 L565 690" fill="none" stroke-width="7"/>
     <path d="M490 600 L455 625 M550 600 L585 625" fill="none" stroke-width="7"/>

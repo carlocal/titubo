@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700">
+  <title>Si colora</title>
+  <!-- Fine video, terza scena: un bimbo e una bimba al tavolo colorano, incollano e usano le matite. -->
+  <style>
+    .draw { transform-origin: 622px 372px; animation: draw .32s ease-in-out infinite alternate; }
+    .scribble { stroke-dasharray: 100; animation: scribble 4s linear infinite; }
+    .glue { animation: glue .45s ease-in-out infinite alternate; }
+    .pop { transform-box: fill-box; transform-origin: center; animation: pop 4.5s ease-out infinite; }
+    .pop2 { animation-delay: 1.5s; }
+    .pop3 { animation-delay: 3s; }
+    .garland { transform-origin: 800px 0; animation: sway 3s ease-in-out infinite alternate; }
+    @keyframes draw { from { transform: rotate(-6deg); } to { transform: rotate(7deg); } }
+    @keyframes scribble { 0% { stroke-dashoffset: 100; } 75%, 100% { stroke-dashoffset: 0; } }
+    @keyframes glue { from { transform: translateY(0); } to { transform: translateY(10px); } }
+    @keyframes pop { 0%, 8% { transform: scale(0); } 18% { transform: scale(1.25); } 26%, 100% { transform: scale(1); } }
+    @keyframes sway { from { transform: rotate(-.6deg); } to { transform: rotate(.6deg); } }
+  </style>
+  <defs><clipPath id="card"><rect width="1600" height="700" rx="60"/></clipPath></defs>
+  <g clip-path="url(#card)" stroke="#33333f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- parete e pavimento -->
+    <rect width="1600" height="700" fill="#e4f1ff" stroke="none"/>
+    <rect x="-10" y="560" width="1620" height="150" fill="#f0c993"/>
+    <path d="M0 630 L1600 630 M400 560 L400 630 M1000 560 L1000 630" fill="none" stroke="#d9a86c" stroke-width="4"/>
+    <!-- festone -->
+    <g class="garland">
+      <path d="M0 40 Q800 140 1600 40" fill="none" stroke-width="4"/>
+      <path d="M210 66 L270 72 L236 122 Z" fill="#3fb34f" stroke-width="4"/>
+      <path d="M370 78 L430 84 L396 134 Z" fill="#ff9f1c" stroke-width="4"/>
+      <path d="M530 86 L590 90 L556 142 Z" fill="#e8423f" stroke-width="4"/>
+      <path d="M690 89 L750 90 L718 144 Z" fill="#ffd23f" stroke-width="4"/>
+      <path d="M850 90 L910 89 L882 144 Z" fill="#2f80ed" stroke-width="4"/>
+      <path d="M1010 90 L1070 86 L1044 142 Z" fill="#9a6fc0" stroke-width="4"/>
+      <path d="M1170 84 L1230 78 L1204 134 Z" fill="#3fb34f" stroke-width="4"/>
+      <path d="M1330 72 L1390 66 L1364 122 Z" fill="#ff9f1c" stroke-width="4"/>
+    </g>
+    <!-- disegni appesi al muro -->
+    <g transform="rotate(-5 210 260)">
+      <rect x="120" y="190" width="180" height="140" rx="6" fill="#fff"/>
+      <path d="M150 300 L150 255 L180 230 L210 255 L210 300 Z" fill="#ffb3c1" stroke="#e8423f" stroke-width="4"/>
+      <circle cx="260" cy="225" r="17" fill="#ffd23f" stroke="#f5b800" stroke-width="4"/>
+      <path d="M195 180 L225 180" fill="none" stroke="#cfd6e0" stroke-width="12"/>
+    </g>
+    <g transform="rotate(4 1390 270)">
+      <rect x="1300" y="200" width="180" height="140" rx="6" fill="#fff"/>
+      <path d="M1330 320 Q1390 220 1450 320" fill="none" stroke="#e8423f" stroke-width="8"/>
+      <path d="M1345 320 Q1390 245 1435 320" fill="none" stroke="#ffd23f" stroke-width="8"/>
+      <path d="M1360 320 Q1390 270 1420 320" fill="none" stroke="#2f80ed" stroke-width="8"/>
+      <path d="M1375 190 L1405 190" fill="none" stroke="#cfd6e0" stroke-width="12"/>
+    </g>
+    <!-- bimbo (a sinistra) -->
+    <rect x="554" y="348" width="72" height="110" rx="18" fill="#2f80ed"/>
+    <path d="M558 372 L530 440 L566 452" fill="none" stroke-width="14"/>
+    <path d="M558 372 L530 440 L566 452" fill="none" stroke="#ffd9b8" stroke-width="6"/>
+    <circle cx="590" cy="312" r="36" fill="#ffd9b8"/>
+    <path d="M554 309 Q552 272 590 272 Q628 272 626 309 Q611 292 590 294 Q569 290 554 309 Z" fill="#6b4a2b"/>
+    <circle cx="578" cy="318" r="4" fill="#33333f" stroke="none"/>
+    <circle cx="602" cy="318" r="4" fill="#33333f" stroke="none"/>
+    <path d="M580 332 Q590 340 600 332" fill="none" stroke-width="4"/>
+    <circle cx="568" cy="328" r="5" fill="#ff9db0" stroke="none"/>
+    <circle cx="612" cy="328" r="5" fill="#ff9db0" stroke="none"/>
+    <!-- bimba (a destra) -->
+    <circle cx="968" cy="306" r="15" fill="#a0653a"/>
+    <circle cx="1052" cy="306" r="15" fill="#a0653a"/>
+    <path d="M976 348 L1044 348 L1056 458 L964 458 Z" fill="#3fb34f"/>
+    <path d="M1040 372 L1066 440 L1030 452" fill="none" stroke-width="14"/>
+    <path d="M1040 372 L1066 440 L1030 452" fill="none" stroke="#ffd9b8" stroke-width="6"/>
+    <circle cx="1010" cy="312" r="36" fill="#ffd9b8"/>
+    <path d="M974 309 Q972 272 1010 272 Q1048 272 1046 309 Q1031 292 1010 294 Q989 290 974 309 Z" fill="#a0653a"/>
+    <circle cx="998" cy="318" r="4" fill="#33333f" stroke="none"/>
+    <circle cx="1022" cy="318" r="4" fill="#33333f" stroke="none"/>
+    <path d="M1000 332 Q1010 340 1020 332" fill="none" stroke-width="4"/>
+    <circle cx="988" cy="328" r="5" fill="#ff9db0" stroke="none"/>
+    <circle cx="1032" cy="328" r="5" fill="#ff9db0" stroke="none"/>
+    <!-- tavolo -->
+    <path d="M320 548 L300 690 M1280 548 L1300 690" fill="none" stroke-width="22"/>
+    <path d="M320 548 L300 690 M1280 548 L1300 690" fill="none" stroke="#c97a2b" stroke-width="12"/>
+    <path d="M340 430 L1260 430 L1330 520 L270 520 Z" fill="#ff9f1c"/>
+    <rect x="270" y="518" width="1060" height="32" rx="8" fill="#e0862a"/>
+    <!-- foglio del bimbo, con lo scarabocchio che si disegna -->
+    <path d="M480 446 L700 446 L716 506 L464 506 Z" fill="#fff"/>
+    <path class="scribble" pathLength="100" d="M500 494 Q530 452 560 486 T620 478 Q650 456 668 490" fill="none" stroke="#e8423f" stroke-width="6"/>
+    <!-- matite nel barattolo, colla -->
+    <path d="M778 352 L788 420 M800 344 L802 420 M822 352 L814 420" fill="none" stroke-width="12"/>
+    <path d="M778 352 L788 420" fill="none" stroke="#e8423f" stroke-width="6"/>
+    <path d="M800 344 L802 420" fill="none" stroke="#2f80ed" stroke-width="6"/>
+    <path d="M822 352 L814 420" fill="none" stroke="#ffd23f" stroke-width="6"/>
+    <rect x="770" y="395" width="62" height="66" rx="10" fill="#9a6fc0"/>
+    <rect x="852" y="408" width="40" height="54" rx="10" fill="#fff"/>
+    <rect x="860" y="390" width="24" height="20" rx="5" fill="#ff9f1c"/>
+    <!-- foglio colorato della bimba, con le figure che incolla una alla volta -->
+    <path d="M900 446 L1120 446 L1136 506 L884 506 Z" fill="#ffe08a"/>
+    <path class="pop" d="M960 462 L966 476 L981 477 L969 486 L973 501 L960 492 L947 501 L951 486 L939 477 L954 476 Z" fill="#e8423f" stroke-width="4"/>
+    <path class="pop pop2" d="M1030 470 Q1030 458 1042 460 Q1050 462 1050 472 Q1050 462 1058 460 Q1070 458 1070 470 Q1068 486 1050 496 Q1032 486 1030 470 Z" fill="#ff6fa0" stroke-width="4"/>
+    <circle class="pop pop3" cx="1100" cy="482" r="14" fill="#2f80ed" stroke-width="4"/>
+    <!-- matite sparse -->
+    <path d="M380 470 L450 452" fill="none" stroke-width="14"/>
+    <path d="M380 470 L450 452" fill="none" stroke="#3fb34f" stroke-width="7"/>
+    <path d="M1180 466 L1240 486" fill="none" stroke-width="14"/>
+    <path d="M1180 466 L1240 486" fill="none" stroke="#e8423f" stroke-width="7"/>
+    <!-- braccio del bimbo che colora -->
+    <g class="draw">
+      <path d="M622 372 L656 446" fill="none" stroke-width="14"/>
+      <path d="M622 372 L656 446" fill="none" stroke="#ffd9b8" stroke-width="6"/>
+      <path d="M672 420 L650 478" fill="none" stroke-width="14"/>
+      <path d="M672 420 L650 478" fill="none" stroke="#e8423f" stroke-width="7"/>
+      <circle cx="660" cy="448" r="10" fill="#ffd9b8" stroke-width="4"/>
+    </g>
+    <!-- braccio della bimba con la colla -->
+    <g class="glue">
+      <path d="M980 372 L952 440" fill="none" stroke-width="14"/>
+      <path d="M980 372 L952 440" fill="none" stroke="#ffd9b8" stroke-width="6"/>
+      <rect x="938" y="410" width="22" height="48" rx="5" fill="#fff" stroke-width="4"/>
+      <rect x="938" y="400" width="22" height="14" rx="4" fill="#9a6fc0" stroke-width="4"/>
+      <circle cx="950" cy="440" r="10" fill="#ffd9b8" stroke-width="4"/>
+    </g>
+  </g>
+  <rect width="1600" height="700" rx="60" fill="none" stroke="#33333f" stroke-width="8"/>
+</svg>

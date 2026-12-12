@@ -145,9 +145,19 @@ body.is-end #bg-logo { display: none; }
 /* Dopo la TV spenta: il giardino dei giochi ("ora vai a giocare"), poco testo e tante immagini. */
 .end-stage { transition: opacity .7s, transform .7s; }
 #s-end.garden .end-stage { opacity: 0; transform: translate(-50%, -50%) scale(.7); }
-.end-garden { position: absolute; left: 50%; top: 16%; width: 76%; transform: translateX(-50%) scale(.92);
-  opacity: 0; transition: opacity 1s .3s, transform 1s .3s; border-radius: 3rem; box-shadow: 0 .8rem 0 #e8d9c4; }
-#s-end.garden .end-garden { opacity: 1; transform: translateX(-50%) scale(1); }
+/* Le tre scene si alternano ogni 6 secondi, in dissolvenza, finché si resta su questa schermata. */
+.end-garden { position: absolute; left: 50%; top: 16%; width: 76%; transform: translateX(-50%) scale(.94);
+  opacity: 0; border-radius: 3rem; box-shadow: 0 .8rem 0 #e8d9c4; }
+#s-end.garden .end-garden { animation: end-scenes 18s ease-in-out infinite both; }
+#s-end.garden .end-garden.s2 { animation-delay: 6s; }
+#s-end.garden .end-garden.s3 { animation-delay: 12s; }
+@keyframes end-scenes {
+  0%     { opacity: 0; transform: translateX(-50%) scale(.94); }
+  5%     { opacity: 1; transform: translateX(-50%) scale(1); }
+  33.3%  { opacity: 1; transform: translateX(-50%) scale(1.02); }
+  38%    { opacity: 0; transform: translateX(-50%) scale(1.03); }
+  100%   { opacity: 0; transform: translateX(-50%) scale(.94); }
+}
 .end-play { position: absolute; left: 0; right: 0; top: 4.5%; text-align: center; font-size: 4rem; font-weight: 700;
   color: var(--red); opacity: 0; transition: opacity 1s .6s; }
 #s-end.garden .end-play { opacity: 1; }
