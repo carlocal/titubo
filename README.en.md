@@ -1,11 +1,11 @@
 # TuboTV
 
-**YouTube for kids, with only the channels mum and dad choose.**
+**YouTube for kids, with only the channels chosen by parents.**
 🇮🇹 [Guida in italiano](README.md)
 
 <img src="web/common/logo.svg" width="140" alt="TuboTV logo">
 
-- On the **phone** you choose channels and series, time limits and hours.
+- On the **phone** you choose channels and, within each channel, filter the videos you want to allow.
 - On the **TV** kids see only that, with the remote. No free search, no recommended videos, no autoplay.
 - Works on **Samsung TV (Tizen)** and **Android TV / Google TV** (Sony, Philips, TCL, Chromecast with Google TV…).
 - It's **free**: data lives in **your** Google Drive and uses **your** YouTube quota. No subscription, nobody else's server.
