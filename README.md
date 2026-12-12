@@ -7,7 +7,7 @@
 
 <img src="web/common/logo.svg" width="140" alt="Logo TuboTV">
 
-- 📱 Sul **telefono** scegli quali canali e video vedere, e quali no.
+- 📱 Sul tuo **smartphone** scegli quali canali e video vedere, e quali no.
 - 📺 Sulla **TV** (Samsung, Android TV, Google TV) i bambini vedono solo quello, **senza suggerimenti inaspettati**: niente ricerca libera, niente video consigliati, niente riproduzione automatica.
 - 🔒 **Gratis e senza server**: i dati stanno nel **tuo** Google Drive e usi la **tua** quota YouTube. Nessun abbonamento, nessun server di qualcun altro.
 
