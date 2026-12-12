@@ -15,7 +15,7 @@
 
 YouTube and YouTube Kids choose what to show children with an algorithm built for one precise goal: keeping them in front of the screen as long as possible, maximising views. Video thumbnails, the choice of colours and shapes, autoplay: they are all techniques designed to push the numbers up, not to offer chosen content. Any form of control in a system like this is short-lived: creators with kid-bait content will always be rewarded (and with AI-generated content, increasingly so).
 
-**TuboTV aims to be a mindful alternative.** No algorithm, no recommended videos, no autoplay: we parents choose the channels on their TV, calmly and without them around, and then we watch together. Breaking the cycle of suggestions and the race for views is necessary to make mindful choices and give the time spent in front of the TV, which we hope will keep shrinking, nobler reasons: **fun and curiosity**.
+**TuboTV aims to be a mindful alternative.** No recommended videos without an upstream selection, no autoplay: we parents choose the channels on their TV, calmly and without them around, and then we watch together. Breaking the cycle of suggestions and the race for views is necessary to make mindful choices and give the time spent in front of the TV, which we hope will keep shrinking, nobler reasons: **fun and curiosity**.
 
 ---
 

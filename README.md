@@ -15,7 +15,7 @@
 
 YouTube e YouTube Kids scelgono cosa mostrare ai bambini con un algoritmo costruito per un obiettivo preciso: tenerli davanti allo schermo il più a lungo possibile, massimizzando le visualizzazioni. Le anteprime dei video, la scelta dei colori e delle forme, la riproduzione automatica: sono tutte tecniche pensate per far crescere i numeri, non per offrire contenuti scelti. Qualsiasi forma di controllo in un sistema del genere è effimera: gli youtuber con contenuti acchiappa-bambini saranno sempre premiati (e con i contenuti generati con l'AI lo saranno sempre di più).
 
-**TuboTV vuole essere un'alternativa consapevole.** Niente algoritmo, niente video consigliati, niente riproduzione automatica: siamo noi genitori a scegliere i canali della loro TV, con calma e senza di loro, e poi li guardiamo insieme. Rompere il meccanismo dei suggerimenti e della corsa alle visualizzazioni è necessario per fare scelte consapevoli e restituire al tempo passato davanti alla TV, che speriamo sia sempre meno, ragioni più nobili: **svago e curiosità**.
+**TuboTV vuole essere un'alternativa consapevole.** Niente video consigliati senza criteri di selezione a monte, niente riproduzione automatica: siamo noi genitori a scegliere i canali della loro TV, con calma e senza di loro, e poi li guardiamo insieme. Rompere il meccanismo dei suggerimenti e della corsa alle visualizzazioni è necessario per fare scelte consapevoli e restituire al tempo passato davanti alla TV, che speriamo sia sempre meno, ragioni più nobili: **svago e curiosità**.
 
 ---
 
