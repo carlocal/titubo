@@ -1,9 +1,9 @@
-# Titubo
+# TuboTV
 
 **YouTube per bambini, solo con i canali scelti dai genitori.**
 🇬🇧 [English guide](README.en.md)
 
-<img src="web/common/logo.svg" width="140" alt="Logo Titubo">
+<img src="web/common/logo.svg" width="140" alt="Logo TuboTV">
 
 - Sul **telefono** scegli canali e filtri dai canali i video che vuoi autorizzare.
 - Sulla **TV** i bambini vedono solo quello, con il telecomando. Niente ricerca libera, niente video consigliati, niente riproduzione automatica.
@@ -17,26 +17,26 @@
 - Un **account Google** (Gmail).
 - Un **telefono** Android o iPhone.
 - Una **TV**: Android TV / Google TV, oppure Samsung (sulla Samsung l'installazione è più tecnica, vedi sotto).
-- **Titubo non è ancora verificato da Google**: Google mostrerà un avviso (si supera con **Continua**, vedi sotto) e per ora accetta al massimo 100 famiglie.
+- **TuboTV non è ancora verificato da Google**: Google mostrerà un avviso (si supera con **Continua**, vedi sotto) e per ora accetta al massimo 100 famiglie.
 
 ---
 
 ## 1. Sul telefono (5 minuti)
 
-1. Apri **https://carlocal.github.io/titubo/genitore/**
+1. Apri **https://carlocal.github.io/tubotv/genitore/**
 2. Installa la pagina come app:
    - **Android (Chrome):** menu ⋮ → **Installa app** (o *Aggiungi a schermata Home*).
    - **iPhone (Safari):** pulsante Condividi → **Aggiungi alla schermata Home**.
 3. Scegli la **lingua**.
 4. Premi **Accedi con Google** e scegli il tuo account.
-   > ⚠️ Google mostrerà **"Google non ha verificato questa app"**. È normale finché Google non ha verificato Titubo: premi **Continua** (oppure **Avanzate** → **Vai a Titubo**). Poi **lascia spuntati i permessi** e premi **Continua**.
+   > ⚠️ Google mostrerà **"Google non ha verificato questa app"**. È normale finché Google non ha verificato TuboTV: premi **Continua** (oppure **Avanzate** → **Vai a TuboTV**). Poi **lascia spuntati i permessi** e premi **Continua**.
 5. **Prepara YouTube** → premi **Crea la mia chiave**.
    - Google chiede un permesso su Google Cloud: di nuovo **Continua** e lascia spuntato.
-   - Se compare *"accetta i termini di Google Cloud"*: apri il link, premi **Accetta**, torna su Titubo e premi di nuovo **Crea la mia chiave**.
-   - In pochi secondi Titubo crea una chiave YouTube **tua**, gratuita.
+   - Se compare *"accetta i termini di Google Cloud"*: apri il link, premi **Accetta**, torna su TuboTV e premi di nuovo **Crea la mia chiave**.
+   - In pochi secondi TuboTV crea una chiave YouTube **tua**, gratuita.
 6. Aggiungi i canali: scrivi il **@nome** del canale (es. `@geopop`) → **Approva** → **accendi le serie** che vuoi mostrare.
 
-Fatto! Titubo ha creato nel tuo Google Drive una cartella **"Titubo"**: **non cancellarla**, contiene le tue scelte.
+Fatto! TuboTV ha creato nel tuo Google Drive una cartella **"TuboTV"**: **non cancellarla**, contiene le tue scelte.
 
 ---
 
@@ -49,18 +49,18 @@ Fatto! Titubo ha creato nel tuo Google Drive una cartella **"Titubo"**: **non ca
 2. Dal Play Store della TV installa l'app **Downloader** (di AFTVnews).
 3. Impostazioni → App → Sicurezza e limitazioni → **Origini sconosciute** → attiva per **Downloader**.
 4. Apri Downloader e scrivi questo indirizzo:
-   **`https://github.com/carlocal/titubo/releases/latest/download/titubo-androidtv.apk`**
+   **`https://github.com/carlocal/tubotv/releases/latest/download/tubotv-androidtv.apk`**
    → scarica → **Installa** → **Apri**.
 5. Sulla TV compare un **codice** con un **QR**. Dal telefono **inquadra il QR** (oppure vai su **google.com/device**) e scrivi il codice.
    Scegli **lo stesso account Google** del telefono.
    > ⚠️ Anche qui Google dirà che l'app non è verificata: premi **Continua** e consenti.
-6. Titubo è pronto. Lo trovi tra le app della TV.
+6. TuboTV è pronto. Lo trovi tra le app della TV.
 
-Quando esce una versione nuova, Titubo te lo chiede da solo: premi **Installa**.
+Quando esce una versione nuova, TuboTV te lo chiede da solo: premi **Installa**.
 
 ### Samsung TV (Tizen)
 
-Samsung non permette di installare app fuori dal suo negozio senza un computer: serve la **modalità sviluppatore** e **Tizen Studio** su un PC Windows. È una procedura per persone pratiche: vedi la [guida tecnica](#guida-tecnica-per-chi-installa-da-sé) qui sotto. Una volta installato, Titubo si aggiorna da solo.
+Samsung non permette di installare app fuori dal suo negozio senza un computer: serve la **modalità sviluppatore** e **Tizen Studio** su un PC Windows. È una procedura per persone pratiche: vedi la [guida tecnica](#guida-tecnica-per-chi-installa-da-sé) qui sotto. Una volta installato, TuboTV si aggiorna da solo.
 
 ---
 
@@ -74,7 +74,7 @@ Samsung non permette di installare app fuori dal suo negozio senza un computer: 
 
 Nel **menu del video** (▲ ▼): pausa, ♥ preferito, **sottotitoli**, **velocità**, esci.
 
-**Pubblicità.** Titubo usa il lettore ufficiale di YouTube, quindi la pubblicità può comparire (non la aggiriamo: sono le regole di YouTube).
+**Pubblicità.** TuboTV usa il lettore ufficiale di YouTube, quindi la pubblicità può comparire (non la aggiriamo: sono le regole di YouTube).
 - **Android TV / Google TV:** quando compare **"Salta"**, apri il menu del video → **🖱 Puntatore** → sposta la freccia con le frecce del telecomando → **OK** per toccare *Salta*. **Indietro** chiude il puntatore.
 - **Samsung:** collega un **mouse** (USB o Bluetooth) alla TV e clicca *Salta*.
 
@@ -89,12 +89,12 @@ Dal telefono:
 
 ## Domande frequenti
 
-- **"Google non ha verificato questa app"** → premi **Continua** (o *Avanzate* → *Vai a Titubo*). Titubo è gratuito e Google non lo ha ancora verificato.
-- **La TV chiede di nuovo il codice** → succede se togli l'accesso a Titubo dal tuo account Google o se scolleghi la TV dal telefono: inquadra il QR e rifai il codice.
-- **Cosa vede Titubo del mio Drive?** Solo i file che crea lui nella cartella "Titubo". Non vede nient'altro.
+- **"Google non ha verificato questa app"** → premi **Continua** (o *Avanzate* → *Vai a TuboTV*). TuboTV è gratuito e Google non lo ha ancora verificato.
+- **La TV chiede di nuovo il codice** → succede se togli l'accesso a TuboTV dal tuo account Google o se scolleghi la TV dal telefono: inquadra il QR e rifai il codice.
+- **Cosa vede TuboTV del mio Drive?** Solo i file che crea lui nella cartella "TuboTV". Non vede nient'altro.
 - **Costa qualcosa?** No. La chiave YouTube è tua e gratuita (10.000 unità al giorno, più che sufficienti).
-- **Nel mio Google Cloud c'è un progetto "Titubo": cos'è?** L'ha creato Titubo per la **tua chiave YouTube**. **Non cancellarlo**, altrimenti i video smettono di caricarsi (in quel caso: sul telefono → scheda **TV** → **Cambia chiave**).
-- **Privacy:** Titubo non ha server: telefono e TV parlano direttamente con Google (Drive e YouTube). Dettagli nell'[informativa privacy](https://carlocal.github.io/titubo/privacy.html).
+- **Nel mio Google Cloud c'è un progetto "TuboTV": cos'è?** L'ha creato TuboTV per la **tua chiave YouTube**. **Non cancellarlo**, altrimenti i video smettono di caricarsi (in quel caso: sul telefono → scheda **TV** → **Cambia chiave**).
+- **Privacy:** TuboTV non ha server: telefono e TV parlano direttamente con Google (Drive e YouTube). Dettagli nell'[informativa privacy](https://carlocal.github.io/tubotv/privacy.html).
 
 ---
 
@@ -112,7 +112,7 @@ Dal telefono:
 | `tools/` | Script PowerShell (vedi sotto) |
 | `.github/workflows/pages.yml` | Pubblica `web/` su GitHub Pages a ogni modifica di `main` |
 
-**Come funziona:** l'app vera è una pagina web su GitHub Pages. Le app TV (Samsung e Android) sono "gusci" leggeri che la aprono: ogni modifica pubblicata arriva sulle TV alla prossima accensione, senza reinstallare. I dati di ogni famiglia stanno nel **suo** Google Drive (cartella "Titubo", permesso `drive.file`); ogni famiglia crea al primo avvio la **sua** chiave YouTube nel **suo** Google Cloud.
+**Come funziona:** l'app vera è una pagina web su GitHub Pages. Le app TV (Samsung e Android) sono "gusci" leggeri che la aprono: ogni modifica pubblicata arriva sulle TV alla prossima accensione, senza reinstallare. I dati di ogni famiglia stanno nel **suo** Google Drive (cartella "TuboTV", permesso `drive.file`); ogni famiglia crea al primo avvio la **sua** chiave YouTube nel **suo** Google Cloud.
 
 ### Script in `tools/`
 | Script | A cosa serve |
@@ -149,9 +149,9 @@ Gli identificativi Google **non** sono nel codice: `web/common/config.js` e `tiz
 
 ### Android TV / Google TV
 1. `tools\install-android.ps1` (Java 17 + Android SDK portatili; accetta la licenza Android SDK).
-2. `tools\build-android.ps1` → `android\build\titubo-androidtv-<versione>.apk` (versione in `android\version.txt`).
+2. `tools\build-android.ps1` → `android\build\tubotv-androidtv-<versione>.apk` (versione in `android\version.txt`).
    La prima volta crea la chiave di firma in `android\signing\` (esclusa da git: **conservala**, serve per gli aggiornamenti).
-3. Pubblica l'APK nelle **Releases** con il nome fisso `titubo-androidtv.apk`: l'app controlla da sola se c'è una versione nuova.
+3. Pubblica l'APK nelle **Releases** con il nome fisso `tubotv-androidtv.apk`: l'app controlla da sola se c'è una versione nuova.
 
 ### Prove sul computer
 `python -m http.server 8080 --directory web` → http://localhost:8080/tv/ , /genitore/ , /tests/

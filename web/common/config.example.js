@@ -1,9 +1,9 @@
 /*
- * Titubo - configurazione dell'app (uguale per tutte le famiglie).
+ * TuboTV - configurazione dell'app (uguale per tutte le famiglie).
  * Copia questo file in `config.js` (e in `tizen/config.tv.js` per la TV) e riempi i valori.
  *
  * Qui NON ci sono chiavi YouTube: ogni famiglia crea la sua al primo avvio, nel proprio account.
- * Ci sono solo gli identificativi dei client OAuth del progetto Google di Titubo: sono pubblici
+ * Ci sono solo gli identificativi dei client OAuth del progetto Google di TuboTV: sono pubblici
  * per natura (finiscono comunque nelle pagine web). Il "segreto" del client TV, per quel tipo di
  * client, secondo Google non è un vero segreto.
  *

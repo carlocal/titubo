@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Titubo - descrizione dell'app per Samsung TV (Tizen). Il pacchetto si crea con tools\build-tizen.ps1 -->
+<!-- TuboTV - descrizione dell'app per Samsung TV (Tizen). Il pacchetto si crea con tools\build-tizen.ps1 -->
 <widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
         id="http://tubo.famiglia/tubo" version="2.0.0" viewmodes="maximized">
     <tizen:application id="TuboKids01.Tubo" package="TuboKids01" required_version="3.0"/>
     <content src="index.html"/>
     <icon src="icon.png"/>
-    <name>Titubo</name>
+    <name>TuboTV</name>
     <description>YouTube solo con i canali scelti dai genitori.</description>
     <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
     <tizen:profile name="tv-samsung"/>

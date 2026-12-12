@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Titubo</string>
+    <string name="app_name">TuboTV</string>
     <string name="offline">I can\'t reach the Internet. I\'ll try again shortly…</string>
-    <string name="update_title">New version of Titubo</string>
+    <string name="update_title">New version of TuboTV</string>
     <string name="update_msg">Version %1$s is available. Install it now?</string>
     <string name="update_yes">Install</string>
     <string name="update_no">Later</string>

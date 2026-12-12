@@ -1,5 +1,5 @@
 /*
- * Tubo - costruzione del catalogo della TV.
+ * TuboTV - costruzione del catalogo della TV.
  * Dal profilo (canali + serie approvate + video singoli + bloccati) ricava l'elenco dei
  * video visibili. Gli episodi nuovi di una serie approvata entrano da soli al prossimo
  * aggiornamento, perché si rilegge la playlist. Una cache locale limita le chiamate a YouTube.

@@ -1,6 +1,6 @@
-﻿# Titubo - crea il pacchetto per Samsung TV (Titubo.wgt) e, se indichi l'IP, lo installa e lo avvia.
+# TuboTV - crea il pacchetto per Samsung TV (TuboTV.wgt) e, se indichi l'IP, lo installa e lo avvia.
 #
-# Di base crea il "guscio": una pagina minima che apre Titubo da GitHub Pages. Così la TV si
+# Di base crea il "guscio": una pagina minima che apre TuboTV da GitHub Pages. Così la TV si
 # aggiorna da sola quando il sito cambia; il guscio va reinstallato solo se cambia lui.
 # Con -Full crea invece il pacchetto con tutta l'app dentro (serve tizen\config.tv.js).
 #
@@ -79,5 +79,5 @@ if ($TvIp) {
     & $tizen install -n $wgt.Name -s $serial -- $build
     if ($LASTEXITCODE -ne 0) { throw "Installazione fallita: la TV è accesa, in modalità sviluppatore e con l'IP del PC giusto?" }
     & $tizen run -p "TuboKids01.Tubo" -s $serial
-    Write-Output "Titubo installata e avviata sulla TV $TvIp"
+    Write-Output "TuboTV installata e avviata sulla TV $TvIp"
 }

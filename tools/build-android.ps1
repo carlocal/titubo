@@ -1,4 +1,4 @@
-# Titubo - costruisce l'app per Android TV / Google TV (android\build\titubo-androidtv-<versione>.apk).
+# TuboTV - costruisce l'app per Android TV / Google TV (android\build\tubotv-androidtv-<versione>.apk).
 # Senza Gradle: usa direttamente gli strumenti dell'Android SDK (aapt2, javac, d8, zipalign, apksigner).
 # Prima: powershell -ExecutionPolicy Bypass -File tools\install-android.ps1
 # Uso:   powershell -ExecutionPolicy Bypass -File tools\build-android.ps1 [-AppUrl https://utente.github.io/titubo/]
@@ -43,7 +43,7 @@ if (-not $AppUrl.EndsWith("/")) { $AppUrl += "/" }
 $version = ([IO.File]::ReadAllText((Join-Path $src "version.txt"))).Trim()
 $parts = $version.Split(".") | ForEach-Object { [int]$_ }
 $versionCode = $parts[0] * 10000 + $parts[1] * 100 + $parts[2]
-Write-Output "Titubo Android TV $version (codice $versionCode) - apre $AppUrl"
+Write-Output "TuboTV Android TV $version (codice $versionCode) - apre $AppUrl"
 
 # --- 1. Risorse --- #
 if (Test-Path $build) { Remove-Item -Recurse -Force $build }
@@ -84,12 +84,12 @@ if (-not (Test-Path $ks)) {
     [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
     $pass = [Convert]::ToBase64String($bytes) -replace '[+/=]', 'x'
     Run "$jdk\bin\keytool.exe" @("-genkeypair", "-keystore", $ks, "-alias", "titubo", "-keyalg", "RSA", "-keysize", "3072",
-        "-validity", "10000", "-storepass", $pass, "-keypass", $pass, "-dname", "CN=Titubo")
+        "-validity", "10000", "-storepass", $pass, "-keypass", $pass, "-dname", "CN=TuboTV")
     [IO.File]::WriteAllText($props, "password=$pass`n", $utf8)
     Write-Output "Creata la chiave di firma in $signDir (tienila da parte, non va su GitHub)."
 }
 if ([IO.File]::ReadAllText($props) -match '(?m)^password=(\S+)') { $pass = $Matches[1] } else { throw "Password mancante in $props" }
-$out = Join-Path $build "titubo-androidtv-$version.apk"
+$out = Join-Path $build "tubotv-androidtv-$version.apk"
 Run "$bt\apksigner.bat" @("sign", "--ks", $ks, "--ks-key-alias", "titubo", "--ks-pass", "pass:$pass", "--key-pass", "pass:$pass",
     "--out", $out, "$build\aligned.apk")
 Run "$bt\apksigner.bat" @("verify", $out)

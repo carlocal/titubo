@@ -1,10 +1,10 @@
-# Titubo - prima pubblicazione su GitHub (dopo: tools\gh.cmd auth login).
+# TuboTV - prima pubblicazione su GitHub (dopo: tools\gh.cmd auth login).
 #  1. firma i commit con l'email anonima di GitHub (non quella personale);
 #  2. crea il repository pubblico e carica il codice;
 #  3. salva gli identificativi Google nelle impostazioni del repository (non nel codice);
 #  4. attiva GitHub Pages e lancia la pubblicazione.
-# Uso: powershell -ExecutionPolicy Bypass -File tools\publish-github.ps1 [-Repo titubo]
-param([string]$Repo = "titubo")
+# Uso: powershell -ExecutionPolicy Bypass -File tools\publish-github.ps1 [-Repo tubotv]
+param([string]$Repo = "tubotv")
 # "Continue": in PowerShell 5.1 i messaggi di errore attesi dei comandi (es. "repository non trovato")
 # sarebbero fatali con "Stop". Gli errori veri li controlla Check() con il codice di uscita.
 $ErrorActionPreference = "Continue"
@@ -28,13 +28,13 @@ git add -A
 $leak = git grep --cached -n -I -E "AIza[0-9A-Za-z_-]{20,}|GOCSPX-|apps\.googleusercontent\.com" -- . ":(exclude)tools/publish-github.ps1"
 if ($leak) { $leak; throw "Trovati identificativi o chiavi nei file da caricare: fermo tutto." }
 $pending = git status --porcelain
-if ($pending) { git commit -q -m "Titubo: app per bambini con i canali YouTube scelti dai genitori"; Check "Commit" }
+if ($pending) { git commit -q -m "TuboTV: app per bambini con i canali YouTube scelti dai genitori"; Check "Commit" }
 
 # 2. Repository pubblico
 gh repo view "$login/$Repo" 2>$null | Out-Null
 if ($LASTEXITCODE -ne 0) {
     gh repo create $Repo --public --source . --remote origin --push `
-        --description "Titubo: YouTube per bambini con solo i canali scelti dai genitori (Samsung Tizen, Google TV, telefono)"
+        --description "TuboTV: YouTube per bambini con solo i canali scelti dai genitori (Samsung Tizen, Google TV, telefono)"
     Check "Creazione repository"
 } else {
     if (-not (git remote | Select-String -SimpleMatch origin)) { git remote add origin "https://github.com/$login/$Repo.git" }

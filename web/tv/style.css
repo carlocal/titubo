@@ -1,4 +1,4 @@
-/* Tubo TV - disegnata per 1920x1080; 1rem = 16 px sul televisore (vedi scaleToScreen in app.js). */
+/* TuboTV - disegnata per 1920x1080; 1rem = 16 px sul televisore (vedi scaleToScreen in app.js). */
 :root {
   --bg: #fff6e9;
   --ink: #2a2440;

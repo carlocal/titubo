@@ -1,5 +1,5 @@
 /*
- * Tubo TV - l'app dei bambini. Nessun PIN e nessuna gestione dei canali:
+ * TuboTV - l'app dei bambini. Nessun PIN e nessuna gestione dei canali:
  * mostra solo quello che il genitore ha approvato dal telefono.
  */
 (function () {

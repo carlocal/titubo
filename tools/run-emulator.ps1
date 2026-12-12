@@ -1,4 +1,4 @@
-# Titubo - avvia l'emulatore Google TV "titubo-tv" (creato da tools\install-android.ps1 -Emulator).
+# TuboTV - avvia l'emulatore Google TV "titubo-tv" (creato da tools\install-android.ps1 -Emulator).
 # Uso: powershell -ExecutionPolicy Bypass -File tools\run-emulator.ps1
 $tt = Join-Path $env:LOCALAPPDATA "tubo-tools"
 $env:JAVA_HOME = Join-Path $tt "jdk17"

@@ -1,5 +1,5 @@
 /*
- * Titubo - lingue. Tutte le scritte di TV e telefono passano da qui.
+ * TuboTV - lingue. Tutte le scritte di TV e telefono passano da qui.
  * Per aggiungere una lingua: un nuovo blocco in DICT con le stesse chiavi e una voce in LANGS.
  * Le chiavi mancanti ricadono sull'italiano.
  */
@@ -14,7 +14,7 @@
 
   var DICT = {
     it: {
-      "app.name": "Titubo",
+      "app.name": "TuboTV",
       "lang.title": "Scegli la lingua",
       "lang.label": "Lingua",
 
@@ -27,9 +27,9 @@
       "tv.pairType": "oppure inquadra il codice QR, e scrivi questo codice:",
       "tv.repair": "La TV è stata scollegata da Google o dal telefono: collegala di nuovo con il codice.",
       "tv.driveError": "Problema con Google Drive ({msg}). Riprovo tra poco…",
-      "tv.pairSameAccount": "Usa lo stesso account Google con cui usi Titubo sul telefono. Se Google dice che l'app non è verificata, premi \"Continua\" (o \"Avanzate\" e poi \"Vai a Titubo\") e consenti l'accesso.",
+      "tv.pairSameAccount": "Usa lo stesso account Google con cui usi TuboTV sul telefono. Se Google dice che l'app non è verificata, premi \"Continua\" (o \"Avanzate\" e poi \"Vai a TuboTV\") e consenti l'accesso.",
       "tv.pairDenied": "Accesso rifiutato. Riprova con lo stesso codice o aspetta quello nuovo.",
-      "tv.waitPhone": "Quasi fatto! Finisci la preparazione di Titubo sul telefono…",
+      "tv.waitPhone": "Quasi fatto! Finisci la preparazione di TuboTV sul telefono…",
       "tv.scanQr": "Inquadra con la fotocamera del telefono",
       "tv.pairPreparing": "Preparo il codice…",
       "tv.pairError": "Errore: {msg} — riprovo tra 10 secondi",
@@ -74,10 +74,10 @@
       "tv.enoughMsg": "Hai finito il tempo di oggi. Ci vediamo domani!",
 
       // --- Telefono --- //
-      "p.title": "Titubo Genitori",
+      "p.title": "TuboTV Genitori",
       "p.area": "Area genitori",
       "p.demo": "modalità prova",
-      "p.loginHelp": "Titubo salva le tue scelte nel tuo Google Drive, nella cartella \"Titubo\" (non cancellarla). Vede solo i file che crea lei, non gli altri tuoi file. Se Google dice che l'app non è verificata, premi \"Continua\" (o \"Avanzate\" e poi \"Vai a Titubo\") e lascia spuntati i permessi.",
+      "p.loginHelp": "TuboTV salva le tue scelte nel tuo Google Drive, nella cartella \"TuboTV\" (non cancellarla). Vede solo i file che crea lei, non gli altri tuoi file. Se Google dice che l'app non è verificata, premi \"Continua\" (o \"Avanzate\" e poi \"Vai a TuboTV\") e lascia spuntati i permessi.",
       "p.googleSignin": "Accedi con Google",
       "p.tabChannels": "Canali",
       "p.tabRules": "Regole",
@@ -153,12 +153,12 @@
       "p.noTv": "Nessuna TV collegata.",
       "p.tvSeen": "vista l'ultima volta: {when}",
       "p.demoApprove": "Approva la TV di prova",
-      "p.pairStep1": "Apri Titubo sulla TV: comparirà un codice.",
+      "p.pairStep1": "Apri TuboTV sulla TV: comparirà un codice.",
       "p.pairStep2a": "Su questo telefono vai su ",
       "p.pairStep2b": " e scrivi il codice.",
       "p.pairStep3": "Scegli lo stesso account Google ({email}) e consenti l'accesso. Fatto!",
       "p.ytKey": "Chiave YouTube",
-      "p.ytKeyInfo": "Titubo usa la chiave YouTube della tua famiglia, creata nel tuo account Google.",
+      "p.ytKeyInfo": "TuboTV usa la chiave YouTube della tua famiglia, creata nel tuo account Google.",
       "p.ytKeyChange": "Cambia chiave",
       "p.confirmUnpair": "Scollegare questa TV? Mostrerà di nuovo un codice.",
       "p.tvUnpaired": "TV scollegata",
@@ -173,12 +173,12 @@
 
       // --- Preparazione della chiave YouTube --- //
       "setup.title": "Prepara YouTube",
-      "setup.why": "Ogni famiglia usa la propria chiave YouTube gratuita, nel proprio account Google. Titubo la crea per te in pochi secondi:",
-      "setup.step1": "crea un progetto \"Titubo\" in Google Cloud",
+      "setup.why": "Ogni famiglia usa la propria chiave YouTube gratuita, nel proprio account Google. TuboTV la crea per te in pochi secondi:",
+      "setup.step1": "crea un progetto \"TuboTV\" in Google Cloud",
       "setup.step2": "attiva YouTube Data API",
       "setup.step3": "crea la chiave, limitata a YouTube",
       "setup.step4": "controlla che funzioni",
-      "setup.permission": "Google ti chiederà un permesso su Google Cloud: Titubo lo usa solo adesso, non lo salva e scade da solo entro un'ora. Se Google dice che l'app non è verificata, premi \"Continua\" (o \"Avanzate\" e poi \"Vai a Titubo\") e lascia spuntato il permesso. Se vuoi toglierlo del tutto: myaccount.google.com → Sicurezza → App di terze parti (ma poi la TV va ricollegata).",
+      "setup.permission": "Google ti chiederà un permesso su Google Cloud: TuboTV lo usa solo adesso, non lo salva e scade da solo entro un'ora. Se Google dice che l'app non è verificata, premi \"Continua\" (o \"Avanzate\" e poi \"Vai a TuboTV\") e lascia spuntato il permesso. Se vuoi toglierlo del tutto: myaccount.google.com → Sicurezza → App di terze parti (ma poi la TV va ricollegata).",
       "setup.done": "Chiave creata ✓",
       "setup.auto": "Crea la mia chiave",
       "setup.manual": "Preferisco farlo da solo",
@@ -193,23 +193,23 @@
       "setup.badKey": "La chiave non funziona: {msg}",
       "setup.tos": "Prima devi accettare i termini di Google Cloud (una volta sola): apri la pagina, premi \"Accetta\", poi torna qui e premi di nuovo \"Crea la mia chiave\".",
       "setup.tosLink": "Apri Google Cloud",
-      "setup.apiDisabled": "Titubo non è ancora pronto su Google: {msg}",
+      "setup.apiDisabled": "TuboTV non è ancora pronto su Google: {msg}",
       "setup.projectQuota": "Il tuo account ha raggiunto il numero massimo di progetti Google Cloud. Eliminane uno che non usi oppure usa la strada manuale.",
       "setup.failed": "Non ci sono riuscito: {msg}",
 
       // --- Messaggi dell'archivio --- //
       "s.gisError": "Non riesco a caricare l'accesso Google. Controlla la connessione.",
       "s.loginFailed": "Accesso non riuscito: {msg}",
-      "s.needDrive": "Serve il permesso per i file di Titubo nel tuo Drive: riprova e lascia la casella spuntata.",
+      "s.needDrive": "Serve il permesso per i file di TuboTV nel tuo Drive: riprova e lascia la casella spuntata.",
       "s.needCloud": "Serve il permesso su Google Cloud per creare la chiave: riprova e lascia la casella spuntata.",
       "s.sessionExpired": "L'accesso è scaduto: tocca \"Accedi con Google\".",
       "s.deviceError": "Errore di Google: {msg}",
-      "s.notReady": "Titubo non è ancora preparato sul telefono.",
+      "s.notReady": "TuboTV non è ancora preparato sul telefono.",
       "s.unpaired": "Questa TV è stata scollegata."
     },
 
     en: {
-      "app.name": "Titubo",
+      "app.name": "TuboTV",
       "lang.title": "Choose your language",
       "lang.label": "Language",
 
@@ -221,9 +221,9 @@
       "tv.pairType": "or scan the QR code, and type this code:",
       "tv.repair": "This TV was disconnected by Google or by the phone: connect it again with the code.",
       "tv.driveError": "Problem with Google Drive ({msg}). Trying again soon…",
-      "tv.pairSameAccount": "Use the same Google account you use for Titubo on the phone. If Google says the app isn't verified, press \"Continue\" (or \"Advanced\" and then \"Go to Titubo\") and allow access.",
+      "tv.pairSameAccount": "Use the same Google account you use for TuboTV on the phone. If Google says the app isn't verified, press \"Continue\" (or \"Advanced\" and then \"Go to TuboTV\") and allow access.",
       "tv.pairDenied": "Access denied. Try again with the same code or wait for a new one.",
-      "tv.waitPhone": "Almost there! Finish setting up Titubo on the phone…",
+      "tv.waitPhone": "Almost there! Finish setting up TuboTV on the phone…",
       "tv.scanQr": "Point your phone's camera here",
       "tv.pairPreparing": "Getting the code ready…",
       "tv.pairError": "Error: {msg} — trying again in 10 seconds",
@@ -267,10 +267,10 @@
       "tv.enoughTitle": "That's enough TV for today!",
       "tv.enoughMsg": "You've used up today's time. See you tomorrow!",
 
-      "p.title": "Titubo Parents",
+      "p.title": "TuboTV Parents",
       "p.area": "Parents' area",
       "p.demo": "demo mode",
-      "p.loginHelp": "Titubo keeps your choices in your Google Drive, in the \"Titubo\" folder (don't delete it). It only sees the files it creates, not your other files. If Google says the app isn't verified, press \"Continue\" (or \"Advanced\" and then \"Go to Titubo\") and keep the permissions ticked.",
+      "p.loginHelp": "TuboTV keeps your choices in your Google Drive, in the \"TuboTV\" folder (don't delete it). It only sees the files it creates, not your other files. If Google says the app isn't verified, press \"Continue\" (or \"Advanced\" and then \"Go to TuboTV\") and keep the permissions ticked.",
       "p.googleSignin": "Sign in with Google",
       "p.tabChannels": "Channels",
       "p.tabRules": "Rules",
@@ -346,12 +346,12 @@
       "p.noTv": "No TV connected.",
       "p.tvSeen": "last seen: {when}",
       "p.demoApprove": "Approve the demo TV",
-      "p.pairStep1": "Open Titubo on the TV: a code will appear.",
+      "p.pairStep1": "Open TuboTV on the TV: a code will appear.",
       "p.pairStep2a": "On this phone go to ",
       "p.pairStep2b": " and type the code.",
       "p.pairStep3": "Pick the same Google account ({email}) and allow access. Done!",
       "p.ytKey": "YouTube key",
-      "p.ytKeyInfo": "Titubo uses your family's YouTube key, created in your Google account.",
+      "p.ytKeyInfo": "TuboTV uses your family's YouTube key, created in your Google account.",
       "p.ytKeyChange": "Change key",
       "p.confirmUnpair": "Disconnect this TV? It will show a code again.",
       "p.tvUnpaired": "TV disconnected",
@@ -365,12 +365,12 @@
       "p.signout": "Sign out",
 
       "setup.title": "Set up YouTube",
-      "setup.why": "Every family uses its own free YouTube key, in its own Google account. Titubo creates it for you in a few seconds:",
-      "setup.step1": "creates a \"Titubo\" project in Google Cloud",
+      "setup.why": "Every family uses its own free YouTube key, in its own Google account. TuboTV creates it for you in a few seconds:",
+      "setup.step1": "creates a \"TuboTV\" project in Google Cloud",
       "setup.step2": "turns on YouTube Data API",
       "setup.step3": "creates the key, limited to YouTube",
       "setup.step4": "checks that it works",
-      "setup.permission": "Google will ask for a Google Cloud permission: Titubo only uses it now, doesn't store it, and it expires on its own within an hour. If Google says the app isn't verified, press \"Continue\" (or \"Advanced\" and then \"Go to Titubo\") and keep the permission ticked. To remove it completely: myaccount.google.com → Security → Third-party apps (the TV will then need reconnecting).",
+      "setup.permission": "Google will ask for a Google Cloud permission: TuboTV only uses it now, doesn't store it, and it expires on its own within an hour. If Google says the app isn't verified, press \"Continue\" (or \"Advanced\" and then \"Go to TuboTV\") and keep the permission ticked. To remove it completely: myaccount.google.com → Security → Third-party apps (the TV will then need reconnecting).",
       "setup.done": "Key created ✓",
       "setup.auto": "Create my key",
       "setup.manual": "I'd rather do it myself",
@@ -385,17 +385,17 @@
       "setup.badKey": "The key doesn't work: {msg}",
       "setup.tos": "First you need to accept the Google Cloud terms (only once): open the page, press \"Agree\", then come back and press \"Create my key\" again.",
       "setup.tosLink": "Open Google Cloud",
-      "setup.apiDisabled": "Titubo isn't ready on Google yet: {msg}",
+      "setup.apiDisabled": "TuboTV isn't ready on Google yet: {msg}",
       "setup.projectQuota": "Your account has reached the maximum number of Google Cloud projects. Delete one you don't use or do it yourself.",
       "setup.failed": "It didn't work: {msg}",
 
       "s.gisError": "I can't load Google sign-in. Check your connection.",
       "s.loginFailed": "Sign-in failed: {msg}",
-      "s.needDrive": "Titubo needs permission for its files in your Drive: try again and leave the box ticked.",
-      "s.needCloud": "Titubo needs Google Cloud permission to create the key: try again and leave the box ticked.",
+      "s.needDrive": "TuboTV needs permission for its files in your Drive: try again and leave the box ticked.",
+      "s.needCloud": "TuboTV needs Google Cloud permission to create the key: try again and leave the box ticked.",
       "s.sessionExpired": "Your sign-in has expired: tap \"Sign in with Google\".",
       "s.deviceError": "Google error: {msg}",
-      "s.notReady": "Titubo isn't set up on the phone yet.",
+      "s.notReady": "TuboTV isn't set up on the phone yet.",
       "s.unpaired": "This TV has been disconnected."
     }
   };

@@ -1,6 +1,6 @@
 {
-  "name": "Titubo",
-  "short_name": "Titubo",
+  "name": "TuboTV",
+  "short_name": "TuboTV",
   "description": "Scegli i canali YouTube che i bambini vedono sulla TV.",
   "start_url": "./",
   "scope": "./",

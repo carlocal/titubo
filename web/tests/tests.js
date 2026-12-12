@@ -1,5 +1,5 @@
 /*
- * Tubo - test automatici (si aprono nel browser: /tests/). Dati sintetici, nessuna rete.
+ * TuboTV - test automatici (si aprono nel browser: /tests/). Dati sintetici, nessuna rete.
  */
 (function () {
   "use strict";
@@ -258,23 +258,29 @@
         const id = (u.pathname.match(/files\/([^/]+)$/) || [])[1];
         if (method === "GET" && !id) {
           const q = u.searchParams.get("q") || "";
-          const eqName = (q.match(/name = '([^']+)'/) || [])[1];
+          const names = [...q.matchAll(/name = '([^']+)'/g)].map((m) => m[1]);
+          const eqName = names.length ? names : null;
           const has = (q.match(/name contains '([^']+)'/) || [])[1];
           const parent = (q.match(/'([^']+)' in parents/) || [])[1];
           const wantFolder = q.includes("mimeType = 'application/vnd.google-apps.folder'");
           const list = Object.keys(files).filter((k) => {
             const f = files[k];
-            return (!eqName || f.name === eqName) && (!has || f.name.includes(has)) &&
+            return (!eqName || eqName.includes(f.name)) && (!has || f.name.includes(has)) &&
               (!parent || f.parent === parent) && (!wantFolder || f.folder);
           }).map((k) => ({ id: k, name: files[k].name, modifiedTime: "x" }));
           return res(200, { files: list });
         }
         if (method === "GET") return files[id] ? res(200, files[id].body) : res(404, { error: { message: "nf" } });
         if (method === "DELETE") { delete files[id]; return res(204, null); }
-        if (method === "PATCH") { if (!files[id]) return res(404, { error: { message: "nf" } }); files[id].body = opts.body; return res(200, { id }); }
+        if (method === "PATCH") {
+          if (!files[id]) return res(404, { error: { message: "nf" } });
+          if (!url.includes("/upload/")) { files[id].name = JSON.parse(opts.body).name; return res(200, { id }); } // rinomina
+          files[id].body = opts.body;
+          return res(200, { id });
+        }
         const newId = "f" + (++n);
         if (!url.includes("/upload/")) {
-          // Cartella "Titubo"
+          // Cartella "TuboTV"
           const meta = JSON.parse(opts.body);
           ok(meta.mimeType === "application/vnd.google-apps.folder");
           files[newId] = { name: meta.name, folder: true };
@@ -284,7 +290,7 @@
         const parts = opts.body.split(/--titubo\w+/).filter((p) => p.includes("{"));
         const meta = JSON.parse(parts[0].slice(parts[0].indexOf("{")).trim());
         const body = parts[1].slice(parts[1].indexOf("\r\n\r\n") + 4).trim();
-        ok(files[meta.parents[0]] && files[meta.parents[0]].folder, "sempre dentro la cartella Titubo");
+        ok(files[meta.parents[0]] && files[meta.parents[0]].folder, "sempre dentro la cartella TuboTV");
         files[newId] = { name: meta.name, body, parent: meta.parents[0] };
         return res(200, { id: newId });
       }
@@ -338,7 +344,19 @@
     await parent.saveFamily(fam);
     const seen = await tv.loadFamilyAsTv();
     eq(seen.config.youtubeApiKey, "AIza-famiglia");
-    eq(Object.values(g.files).map((f) => f.name), ["Titubo", "config.json"], "una cartella e un file, niente duplicati");
+    eq(Object.values(g.files).map((f) => f.name), ["TuboTV", "config.json"], "una cartella e un file, niente duplicati");
+  });
+
+  test("Drive: la cartella col vecchio nome Titubo viene ritrovata e rinominata", async () => {
+    const { g, parent } = driveStores();
+    g.files.old = { name: "Titubo", folder: true };
+    g.files.cfg = { name: "config.json", parent: "old",
+      body: JSON.stringify({ config: { profiles: [{ id: "p1", name: "Anna", avatar: "🦊", channels: [] }], youtubeApiKey: "AIza-vecchia" }, updatedAt: 5 }) };
+    const fam = await parent.loadFamily();
+    eq(fam.config.profiles[0].name, "Anna", "dati della vecchia cartella");
+    eq(fam.config.youtubeApiKey, "AIza-vecchia");
+    eq(g.files.old.name, "TuboTV", "cartella rinominata");
+    eq(Object.values(g.files).filter((f) => f.folder).length, 1, "nessuna cartella nuova");
   });
 
   test("Drive: attività della TV visibile al telefono", async () => {
@@ -411,7 +429,7 @@
     const steps = [];
     const r = await new window.TuboKeySetup.KeySetup("tok", c.fetch, { sleep: async () => {} }).run((n) => steps.push(n));
     eq(r.key, "AIza-nuova");
-    ok(/^titubo-[a-z0-9]{8}$/.test(r.projectId), r.projectId);
+    ok(/^tubotv-[a-z0-9]{8}$/.test(r.projectId), r.projectId);
     eq(steps, [1, 2, 3, 4]);
     ok(c.seen.some((s) => s.includes("youtube.googleapis.com:enable")));
   });
