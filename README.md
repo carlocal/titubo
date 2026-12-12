@@ -1,5 +1,7 @@
 # TuboTV
 
+> 🤖 Sviluppato con **Claude Opus 5.5** di Anthropic: codice, app TV e telefono, test e guida.
+
 **YouTube per bambini, solo con i canali scelti dai genitori.**
 🇬🇧 [English guide](README.en.md)
 
