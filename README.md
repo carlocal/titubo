@@ -17,7 +17,7 @@
 - Un **account Google** (Gmail).
 - Un **telefono** Android o iPhone.
 - Una **TV**: Android TV / Google TV, oppure Samsung (sulla Samsung l'installazione è più tecnica, vedi sotto).
-- **Titubo è in prova**: per ora Google fa entrare solo gli account invitati. Scrivi a **tuboappfamily@gmail.com** con l'indirizzo Gmail che userai e verrai aggiunto.
+- **Titubo non è ancora verificato da Google**: Google mostrerà un avviso (si supera con **Continua**, vedi sotto) e per ora accetta al massimo 100 famiglie.
 
 ---
 
@@ -29,7 +29,7 @@
    - **iPhone (Safari):** pulsante Condividi → **Aggiungi alla schermata Home**.
 3. Scegli la **lingua**.
 4. Premi **Accedi con Google** e scegli il tuo account.
-   > ⚠️ Google mostrerà **"Google non ha verificato questa app"**. È normale finché Titubo è in prova: premi **Continua** (oppure **Avanzate** → **Vai a Titubo**). Poi **lascia spuntati i permessi** e premi **Continua**.
+   > ⚠️ Google mostrerà **"Google non ha verificato questa app"**. È normale finché Google non ha verificato Titubo: premi **Continua** (oppure **Avanzate** → **Vai a Titubo**). Poi **lascia spuntati i permessi** e premi **Continua**.
 5. **Prepara YouTube** → premi **Crea la mia chiave**.
    - Google chiede un permesso su Google Cloud: di nuovo **Continua** e lascia spuntato.
    - Se compare *"accetta i termini di Google Cloud"*: apri il link, premi **Accetta**, torna su Titubo e premi di nuovo **Crea la mia chiave**.
@@ -89,8 +89,8 @@ Dal telefono:
 
 ## Domande frequenti
 
-- **"Google non ha verificato questa app"** → premi **Continua** (o *Avanzate* → *Vai a Titubo*). Titubo è in prova e Google lo verifica solo più avanti.
-- **La TV chiede di nuovo il codice dopo qualche giorno** → finché Titubo è in prova Google fa scadere l'accesso della TV ogni 7 giorni: inquadra il QR e rifai il codice.
+- **"Google non ha verificato questa app"** → premi **Continua** (o *Avanzate* → *Vai a Titubo*). Titubo è gratuito e Google non lo ha ancora verificato.
+- **La TV chiede di nuovo il codice** → succede se togli l'accesso a Titubo dal tuo account Google o se scolleghi la TV dal telefono: inquadra il QR e rifai il codice.
 - **Cosa vede Titubo del mio Drive?** Solo i file che crea lui nella cartella "Titubo". Non vede nient'altro.
 - **Costa qualcosa?** No. La chiave YouTube è tua e gratuita (10.000 unità al giorno, più che sufficienti).
 - **Privacy:** Titubo non ha server: telefono e TV parlano direttamente con Google (Drive e YouTube).

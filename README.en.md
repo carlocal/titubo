@@ -17,7 +17,7 @@
 - A **Google account** (Gmail).
 - A **phone** (Android or iPhone).
 - A **TV**: Android TV / Google TV, or Samsung (on Samsung installing is more technical, see below).
-- **Titubo is in testing**: for now Google only lets invited accounts in. Write to **tuboappfamily@gmail.com** with the Gmail address you'll use and you'll be added.
+- **Titubo isn't verified by Google yet**: Google will show a warning (tap **Continue**, see below) and for now it allows at most 100 families.
 
 ---
 
@@ -29,7 +29,7 @@
    - **iPhone (Safari):** Share button → **Add to Home Screen**.
 3. Choose the **language**.
 4. Tap **Sign in with Google** and pick your account.
-   > ⚠️ Google will show **"Google hasn't verified this app"**. That's normal while Titubo is in testing: tap **Continue** (or **Advanced** → **Go to Titubo**). Then **keep the permissions ticked** and tap **Continue**.
+   > ⚠️ Google will show **"Google hasn't verified this app"**. That's normal until Google verifies Titubo: tap **Continue** (or **Advanced** → **Go to Titubo**). Then **keep the permissions ticked** and tap **Continue**.
 5. **Set up YouTube** → tap **Create my key**.
    - Google asks for a Google Cloud permission: again **Continue** and keep it ticked.
    - If it says *"accept the Google Cloud terms"*: open the link, tap **Agree**, go back to Titubo and tap **Create my key** again.
@@ -89,8 +89,8 @@ From the phone:
 
 ## FAQ
 
-- **"Google hasn't verified this app"** → tap **Continue** (or *Advanced* → *Go to Titubo*). Titubo is in testing and Google verifies it later.
-- **The TV asks for the code again after a few days** → while Titubo is in testing Google expires the TV's access every 7 days: scan the QR and enter the code again.
+- **"Google hasn't verified this app"** → tap **Continue** (or *Advanced* → *Go to Titubo*). Titubo is free and Google hasn't verified it yet.
+- **The TV asks for the code again** → this happens if you remove Titubo's access from your Google account or disconnect the TV from the phone: scan the QR and enter the code again.
 - **What does Titubo see in my Drive?** Only the files it creates in the "Titubo" folder. Nothing else.
 - **Does it cost anything?** No. The YouTube key is yours and free (10,000 units a day, more than enough).
 - **Privacy:** Titubo has no server: phone and TV talk directly to Google (Drive and YouTube).
