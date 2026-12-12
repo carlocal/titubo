@@ -6,7 +6,7 @@
     <content src="index.html"/>
     <icon src="icon.png"/>
     <name>TuboTV</name>
-    <description>YouTube solo con i canali scelti dai genitori.</description>
+    <description>YouTube per bambini, solo con i canali scelti dai genitori, senza suggerimenti inaspettati.</description>
     <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
     <tizen:profile name="tv-samsung"/>
     <tizen:privilege name="http://tizen.org/privilege/internet"/>

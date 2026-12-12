@@ -303,7 +303,7 @@
     let token = "parent";
     g.valid.add(token);
     return {
-      session: () => ({ email: "mamma@example.com" }),
+      session: () => ({ email: "genitore@example.com" }),
       accessToken: async () => token,
       invalidate: () => {},
       signedIn: () => true

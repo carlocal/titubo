@@ -5,10 +5,15 @@
 
 <img src="web/common/logo.svg" width="140" alt="Logo TuboTV">
 
-- Sul **telefono** scegli canali e filtri dai canali i video che vuoi autorizzare.
-- Sulla **TV** i bambini vedono solo quello, con il telecomando. Niente ricerca libera, niente video consigliati, niente riproduzione automatica.
-- Funziona su **Samsung TV (Tizen)** e su **Android TV / Google TV** (Sony, Philips, TCL, Chromecast con Google TV…).
-- È **gratis**: i dati stanno nel **tuo** Google Drive e usi la **tua** quota YouTube. Nessun abbonamento, nessun server di qualcun altro.
+- 📱 Sul **telefono** scegli quali canali e video vedere, e quali no.
+- 📺 Sulla **TV** (Samsung, Android TV, Google TV) i bambini vedono solo quello, **senza suggerimenti inaspettati**: niente ricerca libera, niente video consigliati, niente riproduzione automatica.
+- 🔒 **Gratis e senza server**: i dati stanno nel **tuo** Google Drive e usi la **tua** quota YouTube. Nessun abbonamento, nessun server di qualcun altro.
+
+## Perché TuboTV
+
+Le app video per bambini, YouTube Kids compreso, scelgono cosa mostrare con un algoritmo: un sistema che premia i video che fanno restare davanti allo schermo più a lungo, in un modello che vive di visualizzazioni e pubblicità. Così sono gli youtuber e i contenuti "acchiappa-bambini" a decidere cosa guardano i nostri figli.
+
+**TuboTV è l'alternativa consapevole.** Niente algoritmo, niente video consigliati, niente riproduzione automatica: siamo noi genitori a scegliere, con calma e senza i bambini. Poi si guarda insieme a loro. Meno tempo a scorrere video, più tempo passato insieme.
 
 ---
 

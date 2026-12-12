@@ -1,7 +1,7 @@
 {
   "name": "TuboTV",
   "short_name": "TuboTV",
-  "description": "Scegli i canali YouTube che i bambini vedono sulla TV.",
+  "description": "YouTube per bambini, solo con i canali scelti dai genitori: sulla TV niente suggerimenti inaspettati.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

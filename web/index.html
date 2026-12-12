@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TuboTV – YouTube per bambini, scelto dai genitori</title>
-<meta name="description" content="TuboTV: i bambini guardano sulla TV solo i canali YouTube scelti dai genitori. Gratis e open source.">
+<meta name="description" content="TuboTV: YouTube per bambini, solo con i canali scelti dai genitori. Sulla TV niente algoritmo e niente suggerimenti inaspettati. Gratis e open source.">
 <link rel="icon" href="common/logo.svg" type="image/svg+xml">
 <style>
   :root { --bg: #fff6e9; --ink: #2a2440; --muted: #6b6380; --red: #e0002b; --card: #fff; }
@@ -16,6 +16,7 @@
          text-decoration: none; font-weight: 600; }
   .btn.alt { background: var(--card); color: var(--ink); border: 2px solid var(--muted); }
   ul { text-align: left; display: inline-block; margin: 1.5em 0; }
+  .why { text-align: left; margin: 2.5em 0 1.5em; } .why h2 { font-size: 1.3rem; margin: 1.4em 0 .3em; color: var(--ink); }
   footer { margin-top: 2.5em; font-size: .9rem; } footer a { color: var(--muted); margin: 0 .6em; }
 </style>
 </head>
@@ -23,13 +24,29 @@
 <main>
   <img src="common/logo.svg" alt="TuboTV">
   <h1>TuboTV</h1>
-  <p><b>YouTube per bambini, solo con i canali scelti da mamma e papà.</b><br>
-     <span lang="en">YouTube for kids, with only the channels mum and dad choose.</span></p>
+  <p><b>YouTube per bambini, solo con i canali scelti dai genitori.</b><br>
+     <span lang="en">YouTube for kids, with only the channels chosen by parents.</span></p>
   <ul>
-    <li>📱 Sul telefono scegli canali, serie, limiti di tempo e orari.</li>
-    <li>📺 Sulla TV (Samsung, Android TV, Google TV) i bambini vedono solo quello.</li>
+    <li>📱 Sul telefono scegli quali canali e video vedere, e quali no.</li>
+    <li>📺 Sulla TV (Samsung, Android TV, Google TV) i bambini vedono solo quello, senza suggerimenti inaspettati.</li>
     <li>🔒 Gratis e senza server: i dati stanno nel tuo Google Drive.</li>
   </ul>
+  <section class="why">
+    <h2>Perché TuboTV</h2>
+    <p>Le app video per bambini, YouTube Kids compreso, scelgono cosa mostrare con un algoritmo: un sistema che
+       premia i video che fanno restare davanti allo schermo più a lungo, in un modello che vive di visualizzazioni
+       e pubblicità. Così sono gli youtuber e i contenuti "acchiappa-bambini" a decidere cosa guardano i nostri figli.</p>
+    <p><b>TuboTV è l'alternativa consapevole.</b> Niente algoritmo, niente video consigliati, niente riproduzione
+       automatica: siamo noi genitori a scegliere, con calma e senza i bambini. Poi si guarda insieme a loro.
+       Meno tempo a scorrere video, più tempo passato insieme.</p>
+    <h2 lang="en">Why TuboTV</h2>
+    <p lang="en">Kids' video apps, YouTube Kids included, let an algorithm pick what to show: a system that rewards
+       whatever keeps children in front of the screen longest, in a model built on views and ads. That way it's
+       creators and attention-grabbing content that decide what our children watch.</p>
+    <p lang="en"><b>TuboTV is the mindful alternative.</b> No algorithm, no recommended videos, no autoplay:
+       we parents choose, calmly and without the kids around. Then we watch together with them.
+       Less time scrolling, more time together.</p>
+  </section>
   <div>
     <a class="btn" href="genitore/">Apri TuboTV · Open TuboTV</a>
     <a class="btn alt" href="https://github.com/carlocal/tubotv#readme">Guida</a>
