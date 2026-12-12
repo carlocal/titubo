@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Valori scritti da tools\build-android.ps1 (dal repository GitHub collegato). -->
+<resources>
+    <string name="app_url" translatable="false">__APP_URL__</string>
+    <string name="github_repo" translatable="false">__GITHUB_REPO__</string>
+</resources>

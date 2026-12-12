@@ -3,6 +3,7 @@ web/common/config.js
 tizen/config.tv.js
 android/local.properties
 android/config.android.js
+android/signing/
 # File generati
 tizen/build/
 android/build/

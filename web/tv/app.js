@@ -626,6 +626,12 @@
       if (action === "fav") this.toggleFavorite();
       if (action === "cc") this.toggleCaptions();
       if (action === "speed") this.nextSpeed();
+      if (action === "pointer" && window.TituboAndroid) {
+        // L'app Android disegna una freccia: frecce = muovi, OK = tocco vero (es. su "Salta").
+        this.hideOverlay();
+        window.TituboAndroid.pointer();
+        return;
+      }
       if (action === "toggle") this.sendPlayer({ cmd: "toggle" });
       return this.showOverlay(true);
     }
@@ -707,6 +713,7 @@
   TvApp.prototype.exitApp = function () {
     this.saveActivity();
     if (window.tizen && tizen.application) tizen.application.getCurrentApplication().exit();
+    else if (window.TituboAndroid) window.TituboAndroid.exit();              // app Android TV
     else if (inShell()) window.parent.postMessage({ titubo: "exit" }, "*"); // il guscio chiude l'app
   };
 
@@ -736,7 +743,9 @@
   TvApp.prototype.onShellMessage = function (m) {
     if (m.titubo === "key") {
       var fake = { keyCode: m.keyCode || 0, key: m.key || "", ctrlKey: false, altKey: false, preventDefault: function () {} };
-      if (m.name === "back") fake.keyCode = 10009;
+      // Tasti "con nome" dall'app Android: codici uguali a quelli dei telecomandi Samsung.
+      var byName = { back: 10009, playpause: 10252, ff: 417, rw: 412, stop: 413 };
+      if (byName[m.name]) fake.keyCode = byName[m.name];
       return this.onKey(fake);
     }
     if (m.titubo === "hidden") {
@@ -799,7 +808,11 @@
       if (inShell() && e.source === window.parent && e.data && e.data.titubo) return app.onShellMessage(e.data);
       app.onPlayerMessage(e);
     });
-    window.tuboShellKey = function (name) { app.onShellMessage({ titubo: "key", name: name }); }; // per il guscio Android
+    // Per l'app Android: tasti con nome ("back", "playpause"...) e app in secondo piano ("hidden").
+    window.tuboShellKey = function (name) {
+      app.onShellMessage(name === "hidden" ? { titubo: "hidden" } : { titubo: "key", name: name });
+    };
+    if (window.TituboAndroid) document.documentElement.classList.add("has-android");
     if (inShell()) window.parent.postMessage({ titubo: "ready" }, "*");
     // Mouse (prove sul computer): clic = focus + OK.
     document.addEventListener("click", function (e) {

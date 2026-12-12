@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Titubo</string>
+    <string name="offline">Non riesco a collegarmi a Internet. Riprovo da solo tra poco…</string>
+    <string name="update_title">Nuova versione di Titubo</string>
+    <string name="update_msg">È disponibile la versione %1$s. Vuoi installarla adesso?</string>
+    <string name="update_yes">Installa</string>
+    <string name="update_no">Più tardi</string>
+    <string name="update_downloading">Scarico l\'aggiornamento…</string>
+    <string name="pointer_hint">Frecce: muovi · OK: tocca · Indietro: chiudi</string>
+</resources>
