@@ -1,6 +1,6 @@
 # Titubo
 
-**YouTube per bambini, solo con i canali scelti da mamma e papà.**
+**YouTube per bambini, solo con i canali scelti dai genitori.**
 🇬🇧 [English guide](README.en.md)
 
 <img src="web/common/logo.svg" width="140" alt="Logo Titubo">
