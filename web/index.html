@@ -3,11 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Titubo</title>
-<meta http-equiv="refresh" content="0; url=genitore/">
+<title>Titubo – YouTube per bambini, scelto dai genitori</title>
+<meta name="description" content="Titubo: i bambini guardano sulla TV solo i canali YouTube scelti dai genitori. Gratis e open source.">
+<link rel="icon" href="common/logo.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #fff6e9; --ink: #2a2440; --muted: #6b6380; --red: #e0002b; --card: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1c1a26; --ink: #f2eef8; --muted: #a49cb8; --red: #ff5c7a; --card: #282535; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; text-align: center; }
+  img { width: 180px; } h1 { font-size: 2.4rem; margin: .2em 0; } p { color: var(--muted); }
+  .btn { display: inline-block; margin: .4em; padding: .8em 1.4em; border-radius: 999px; background: var(--red); color: #fff;
+         text-decoration: none; font-weight: 600; }
+  .btn.alt { background: var(--card); color: var(--ink); border: 2px solid var(--muted); }
+  ul { text-align: left; display: inline-block; margin: 1.5em 0; }
+  footer { margin-top: 2.5em; font-size: .9rem; } footer a { color: var(--muted); margin: 0 .6em; }
+</style>
 </head>
-<body style="font-family:sans-serif;background:#fff6e9;text-align:center;padding:3rem">
-  <img src="common/logo.svg" width="160" alt="">
-  <p><a href="genitore/">Titubo</a></p>
+<body>
+<main>
+  <img src="common/logo.svg" alt="Titubo">
+  <h1>Titubo</h1>
+  <p><b>YouTube per bambini, solo con i canali scelti da mamma e papà.</b><br>
+     <span lang="en">YouTube for kids, with only the channels mum and dad choose.</span></p>
+  <ul>
+    <li>📱 Sul telefono scegli canali, serie, limiti di tempo e orari.</li>
+    <li>📺 Sulla TV (Samsung, Android TV, Google TV) i bambini vedono solo quello.</li>
+    <li>🔒 Gratis e senza server: i dati stanno nel tuo Google Drive.</li>
+  </ul>
+  <div>
+    <a class="btn" href="genitore/">Apri Titubo · Open Titubo</a>
+    <a class="btn alt" href="https://github.com/carlocal/titubo#readme">Guida</a>
+    <a class="btn alt" href="https://github.com/carlocal/titubo/blob/main/README.en.md">Guide</a>
+  </div>
+  <footer>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://github.com/carlocal/titubo">GitHub</a>
+    <a href="mailto:tuboappfamily@gmail.com">tuboappfamily@gmail.com</a>
+  </footer>
+</main>
 </body>
 </html>
