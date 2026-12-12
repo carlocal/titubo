@@ -11,6 +11,18 @@
 - 📺 On the **TV** (Samsung, Android TV, Google TV) kids see only that, **with no unexpected suggestions**: no free search, no recommended videos, no autoplay.
 - 🔒 **Free and serverless**: data lives in **your** Google Drive and uses **your** YouTube quota. No subscription, nobody else's server.
 
+## How it works
+
+**1. Install the app on your smartphone and TV.** On the phone it opens in the browser and can be added to the Home screen; the TV (Samsung, Android TV, Google TV) is linked once, by scanning a QR code.
+
+**2. Choose the right content for each child.** For each child you pick the channels and turn on only the series you want to show, for example the seasons of *Art Attack Italiano*.
+
+<img src="web/img/phone-artattack.jpg" width="260" alt="The phone app: the Art Attack Italiano channel with seasons 5 and 6 turned on">
+
+**3. Watch them together on the TV.** The TV shows only what you chose: no inappropriate or unexpected suggestions, no autoplay.
+
+<img src="web/img/tv-artattack.jpg" width="640" alt="The TV: a simple page with only the Art Attack Italiano channel">
+
 ## Why TuboTV
 
 YouTube and YouTube Kids choose what to show children with an algorithm built for one precise goal: keeping them in front of the screen as long as possible, maximising views. Video thumbnails, the choice of colours and shapes, autoplay: they are all techniques designed to push the numbers up, not to offer chosen content. Any form of control in a system like this is short-lived: creators with kid-bait content will always be rewarded (and with AI-generated content, increasingly so).
@@ -41,7 +53,7 @@ YouTube and YouTube Kids choose what to show children with an algorithm built fo
    - Google asks for a Google Cloud permission: again **Continue** and keep it ticked.
    - If it says *"accept the Google Cloud terms"*: open the link, tap **Agree**, go back to TuboTV and tap **Create my key** again.
    - In a few seconds TuboTV creates a free YouTube key that is **yours**.
-6. Add channels: type the channel's **@handle** (e.g. `@natgeokids`) → **Approve** → **turn on the series** you want to show.
+6. Add channels: type the channel's **@handle** (e.g. `@artattackitaliano8218`) → **Approve** → **turn on the series** you want to show.
 
 Done! TuboTV created a **"TuboTV"** folder in your Google Drive: **don't delete it**, it holds your choices.
 

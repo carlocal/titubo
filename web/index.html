@@ -18,6 +18,17 @@
   ul { text-align: left; display: inline-block; margin: 1.5em 0; }
   li { margin-bottom: .6em; } li .en { color: var(--muted); font-size: .92em; }
   .why { text-align: left; margin: 2.5em 0 1.5em; } .why h2 { font-size: 1.3rem; margin: 1.4em 0 .3em; color: var(--ink); }
+  .steps { text-align: left; margin: 2em 0 1em; } .steps > h2 { text-align: center; font-size: 1.5rem; }
+  .step { display: flex; gap: 20px; align-items: center; background: var(--card); border-radius: 20px; padding: 18px; margin: 14px 0; }
+  .step .num { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff;
+               font-weight: 700; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; }
+  .step h3 { margin: 0 0 .2em; font-size: 1.12rem; } .step p { margin: .2em 0; }
+  .step .shot { flex: none; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+  .step .shot.phone { width: 150px; } .step .shot.tv { width: 280px; }
+  .step.wide { flex-wrap: wrap; } .step.wide .txt { flex: 1 1 300px; }
+  .step.wide .shot.tv { width: 100%; order: 3; }
+  .step .icons { flex: none; font-size: 2.6rem; width: 150px; text-align: center; }
+  @media (max-width: 600px) { .step { flex-direction: column; text-align: center; } .step .shot.tv { width: 100%; } }
   footer { margin-top: 2.5em; font-size: .9rem; } footer a { color: var(--muted); margin: 0 .6em; }
 </style>
 </head>
@@ -35,6 +46,36 @@
     <li>🔒 Gratis e senza server: i dati stanno nel tuo Google Drive.<br>
         <span class="en" lang="en">Free and serverless: data lives in your Google Drive.</span></li>
   </ul>
+  <section class="steps">
+    <h2>Come funziona <span class="en" lang="en">· How it works</span></h2>
+    <div class="step">
+      <div class="num">1</div>
+      <div class="icons">📱 📺</div>
+      <div>
+        <h3>Installa l'app su smartphone e su TV</h3>
+        <p>Sul telefono si apre dal browser e si aggiunge alla schermata Home; sulla TV (Samsung, Android TV, Google TV) si collega una volta sola, inquadrando un codice QR.</p>
+        <p class="en" lang="en"><b>Install the app on your smartphone and TV.</b> On the phone it opens in the browser and can be added to the Home screen; the TV (Samsung, Android TV, Google TV) is linked once, by scanning a QR code.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <img class="shot phone" src="img/phone-artattack.jpg" alt="L'app sul telefono: il canale Art Attack Italiano con le stagioni 5 e 6 accese">
+      <div>
+        <h3>Scegli i contenuti adatti a ogni bambino</h3>
+        <p>Per ogni bambino scegli i canali e accendi solo le serie che vuoi mostrare, per esempio le stagioni di <b>Art Attack Italiano</b>.</p>
+        <p class="en" lang="en"><b>Choose the right content for each child.</b> For each child you pick the channels and turn on only the series you want to show, for example the seasons of <b>Art Attack Italiano</b>.</p>
+      </div>
+    </div>
+    <div class="step wide">
+      <div class="num">3</div>
+      <img class="shot tv" src="img/tv-artattack.jpg" alt="La TV: una pagina semplice con solo il canale Art Attack Italiano">
+      <div class="txt">
+        <h3>Guardateli insieme alla TV</h3>
+        <p>Sulla TV c'è solo quello che hai scelto: niente suggerimenti inappropriati o inaspettati, niente riproduzione automatica.</p>
+        <p class="en" lang="en"><b>Watch them together on the TV.</b> The TV shows only what you chose: no inappropriate or unexpected suggestions, no autoplay.</p>
+      </div>
+    </div>
+  </section>
   <section class="why">
     <h2>Perché TuboTV</h2>
     <p>YouTube e YouTube Kids scelgono cosa mostrare ai bambini con un algoritmo costruito per un obiettivo preciso:

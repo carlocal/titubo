@@ -11,6 +11,18 @@
 - 📺 Sulla **TV** (Samsung, Android TV, Google TV) i bambini vedono solo quello, **senza suggerimenti inaspettati**: niente ricerca libera, niente video consigliati, niente riproduzione automatica.
 - 🔒 **Gratis e senza server**: i dati stanno nel **tuo** Google Drive e usi la **tua** quota YouTube. Nessun abbonamento, nessun server di qualcun altro.
 
+## Come funziona
+
+**1. Installa l'app su smartphone e su TV.** Sul telefono si apre dal browser e si aggiunge alla schermata Home; sulla TV (Samsung, Android TV, Google TV) si collega una volta sola, inquadrando un codice QR.
+
+**2. Scegli i contenuti adatti a ogni bambino.** Per ogni bambino scegli i canali e accendi solo le serie che vuoi mostrare, per esempio le stagioni di *Art Attack Italiano*.
+
+<img src="web/img/phone-artattack.jpg" width="260" alt="L'app sul telefono: il canale Art Attack Italiano con le stagioni 5 e 6 accese">
+
+**3. Guardateli insieme alla TV.** Sulla TV c'è solo quello che hai scelto: niente suggerimenti inappropriati o inaspettati, niente riproduzione automatica.
+
+<img src="web/img/tv-artattack.jpg" width="640" alt="La TV: una pagina semplice con solo il canale Art Attack Italiano">
+
 ## Perché TuboTV
 
 YouTube e YouTube Kids scelgono cosa mostrare ai bambini con un algoritmo costruito per un obiettivo preciso: tenerli davanti allo schermo il più a lungo possibile, massimizzando le visualizzazioni. Le anteprime dei video, la scelta dei colori e delle forme, la riproduzione automatica: sono tutte tecniche pensate per far crescere i numeri, non per offrire contenuti scelti. Qualsiasi forma di controllo in un sistema del genere è effimera: gli youtuber con contenuti acchiappa-bambini saranno sempre premiati (e con i contenuti generati con l'AI lo saranno sempre di più).
@@ -41,7 +53,7 @@ YouTube e YouTube Kids scelgono cosa mostrare ai bambini con un algoritmo costru
    - Google chiede un permesso su Google Cloud: di nuovo **Continua** e lascia spuntato.
    - Se compare *"accetta i termini di Google Cloud"*: apri il link, premi **Accetta**, torna su TuboTV e premi di nuovo **Crea la mia chiave**.
    - In pochi secondi TuboTV crea una chiave YouTube **tua**, gratuita.
-6. Aggiungi i canali: scrivi il **@nome** del canale (es. `@geopop`) → **Approva** → **accendi le serie** che vuoi mostrare.
+6. Aggiungi i canali: scrivi il **@nome** del canale (es. `@artattackitaliano8218`) → **Approva** → **accendi le serie** che vuoi mostrare.
 
 Fatto! TuboTV ha creato nel tuo Google Drive una cartella **"TuboTV"**: **non cancellarla**, contiene le tue scelte.
 
