@@ -6,7 +6,8 @@
 # La firma: alla prima esecuzione crea android\signing\titubo.jks con una password casuale
 # (android\signing\signing.properties). Tienili da parte: servono per pubblicare aggiornamenti
 # installabili sopra la versione precedente. Sono esclusi da git.
-param([string]$AppUrl = "", [string]$Repo = "")
+# -AllowHttp: solo per le prove (es. -AppUrl http://10.0.2.2:8090/ dall'emulatore verso il PC).
+param([string]$AppUrl = "", [string]$Repo = "", [switch]$AllowHttp)
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $tt = Join-Path $env:LOCALAPPDATA "tubo-tools"
@@ -51,7 +52,9 @@ Copy-Item -Recurse (Join-Path $src "res") (Join-Path $build "res")
 $cfg = Join-Path $build "res\values\config.xml"
 [IO.File]::WriteAllText($cfg, [IO.File]::ReadAllText($cfg).Replace("__APP_URL__", $AppUrl).Replace("__GITHUB_REPO__", $Repo), $utf8)
 $manifest = Join-Path $build "AndroidManifest.xml"
-[IO.File]::WriteAllText($manifest, [IO.File]::ReadAllText((Join-Path $src "AndroidManifest.xml")).Replace("__VERSION_CODE__", "$versionCode").Replace("__VERSION_NAME__", $version), $utf8)
+$mtext = [IO.File]::ReadAllText((Join-Path $src "AndroidManifest.xml")).Replace("__VERSION_CODE__", "$versionCode").Replace("__VERSION_NAME__", $version)
+if ($AllowHttp) { $mtext = $mtext.Replace('android:usesCleartextTraffic="false"', 'android:usesCleartextTraffic="true"'); Write-Warning "Versione di PROVA con http: non pubblicarla." }
+[IO.File]::WriteAllText($manifest, $mtext, $utf8)
 
 Run "$bt\aapt2.exe" @("compile", "--dir", "$build\res", "-o", "$build\res.zip")
 Run "$bt\aapt2.exe" @("link", "-o", "$build\base.apk", "-I", $androidJar, "--manifest", $manifest,
