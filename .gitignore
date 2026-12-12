@@ -7,11 +7,9 @@ android/signing/
 # File generati
 tizen/build/
 android/build/
-.firebase/
 *.wgt
 *.apk
 *.jks
 *.keystore
-firebase-cli/
 # Impostazioni locali degli strumenti
 .claude/
