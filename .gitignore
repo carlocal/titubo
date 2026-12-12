@@ -13,3 +13,5 @@ android/build/
 *.jks
 *.keystore
 firebase-cli/
+# Impostazioni locali degli strumenti
+.claude/
