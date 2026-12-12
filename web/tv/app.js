@@ -125,6 +125,7 @@
     var sections = document.querySelectorAll(".screen");
     for (var i = 0; i < sections.length; i++) sections[i].classList.remove("active");
     $("s-" + name).classList.add("active");
+    document.body.classList.toggle("is-end", name === "end");
     this.screen = name;
     if (this.nav.current) this.nav.current.classList.remove("focused");
     this.nav.current = null;
@@ -503,10 +504,45 @@
       this.activity.progress[pl.video.id] = { t: Math.floor(pl.time), d: Math.floor(pl.duration), at: Date.now() };
     }
     if (pl.state === "ended") {
-      // Fine del video: niente riproduzione automatica, si torna alla lista.
+      // Fine del video: niente riproduzione automatica e niente suggerimenti di YouTube.
+      // Il lettore sparisce subito e si passa alla schermata di fine (vedi showEnd).
       delete this.activity.progress[pl.video.id];
-      this.closePlayer();
+      this.closePlayer(true);
+      this.showEnd();
     }
+  };
+
+  /**
+   * Schermata di fine video: il piccione spegne la TV rossa del logo e vola via.
+   * È una pausa voluta tra un video e il successivo: per tornare alla home serve un'azione
+   * (il pulsante, attivo solo dopo l'animazione, oppure Indietro).
+   */
+  var END_GARDEN_MS = 4000;  // TV spenta e piccione volato via: arriva il giardino dei giochi
+  var END_READY_MS = 5600;   // poi compare "oppure torna alla home"
+  TvApp.prototype.showEnd = function () {
+    var self = this, section = $("s-end"), stage = $("end-stage");
+    section.classList.remove("ready", "garden");
+    stage.classList.remove("play");
+    void stage.offsetWidth; // riparte l'animazione anche se era già stata mostrata
+    this.show("end");
+    if (this.nav.current) { this.nav.current.classList.remove("focused"); this.nav.current = null; }
+    stage.classList.add("play");
+    clearTimeout(this.endTimer);
+    clearTimeout(this.endTimer2);
+    this.endTimer = setTimeout(function () {
+      if (self.screen === "end") section.classList.add("garden");
+    }, END_GARDEN_MS);
+    this.endTimer2 = setTimeout(function () {
+      if (self.screen !== "end") return;
+      section.classList.add("ready");
+      self.nav.focusKey("end:home");
+    }, END_READY_MS);
+  };
+
+  TvApp.prototype.leaveEnd = function () {
+    clearTimeout(this.endTimer);
+    clearTimeout(this.endTimer2);
+    this.goHome();
   };
 
   /** Ogni secondo: conta il tempo di visione e ferma tutto quando finisce. */
@@ -706,7 +742,7 @@
     if (this.dirty) this.saveActivity();
     var check = this.watchCheck();
     if (this.screen === "stop" && check.allowed) this.goHome();
-    else if (!check.allowed && (this.screen === "home" || this.screen === "channel" || this.screen === "search")) this.showStop(check);
+    else if (!check.allowed && (this.screen === "home" || this.screen === "channel" || this.screen === "search" || this.screen === "end")) this.showStop(check);
   };
 
   // --- Telecomando --- //
@@ -757,6 +793,7 @@
   TvApp.prototype.goBack = function () {
     var s = this.screen;
     if (s === "lang") return this.profile ? this.goHome("btn:lang") : this.exitApp();
+    if (s === "end") return this.leaveEnd();
     if (s === "channel") return this.goHome("ch:" + this.channel.id);
     if (s === "search") return this.goHome("btn:search");
     if ((s === "home" || s === "stop") && this.profiles().length > 1) return this.chooseProfile();
@@ -825,6 +862,9 @@
     });
     $("btn-search")._onEnter = function () { app.openSearch(); };
     $("btn-lang")._onEnter = function () { app.chooseLanguage(function () { app.goHome("btn:lang"); }); };
+    $("end-home")._onEnter = function () {
+      if ($("s-end").classList.contains("ready")) app.leaveEnd(); // prima della fine dell'animazione OK non fa nulla
+    };
     $("btn-profile")._onEnter = function () {
       if (app.profiles().length > 1) app.chooseProfile();
       else app.toast(T("tv.oneProfile"));

@@ -124,3 +124,69 @@ h1 { font-size: 4.5rem; margin: 1rem 0; }
 .player-toast { position: absolute; }
 .toast.visible, .player-toast.visible { opacity: 1; }
 .stop-emoji { font-size: 12rem; }
+
+/* Fine video: il piccione spegne la TV rossa del logo e vola via (circa 3,5 s), poi "Torna alla home".
+   Le posizioni sono in % del disegno del logo (viewBox 384x384). */
+body.is-end #bg-logo { display: none; }
+.end-stage { position: absolute; left: 50%; top: 46%; width: 34rem; height: 34rem; transform: translate(-50%, -50%); }
+.end-tv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.end-screen-off { position: absolute; left: 17.6%; top: 41.6%; width: 54.4%; height: 43.4%; border-radius: 5%;
+  background: #fff; opacity: 0; }
+.end-knob { position: absolute; left: 76.6%; top: 48.7%; width: 6.8%; height: 6.8%; border-radius: 50%; }
+.end-pigeon { position: absolute; left: 12.2%; top: 1.9%; width: 27.1%; height: 34.5%; overflow: visible; }
+.end-pigeon .wing-l { transform-origin: -18px -38px; }
+.end-pigeon .wing-r { transform-origin: 18px -38px; }
+.end-home { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); font-size: 2.4rem; padding: 1rem 3rem;
+  background: #fff; border-radius: 3rem; box-shadow: 0 .4rem 0 #e8d9c4; border: .35rem solid transparent;
+  opacity: 0; transition: opacity .6s; white-space: nowrap; }
+#s-end.ready .end-home { opacity: 1; }
+#s-end .end-home.focused { transform: translateX(-50%) scale(1.08); background: var(--red); color: #fff; }
+
+/* Dopo la TV spenta: il giardino dei giochi ("ora vai a giocare"), poco testo e tante immagini. */
+.end-stage { transition: opacity .7s, transform .7s; }
+#s-end.garden .end-stage { opacity: 0; transform: translate(-50%, -50%) scale(.7); }
+.end-garden { position: absolute; left: 50%; top: 16%; width: 76%; transform: translateX(-50%) scale(.92);
+  opacity: 0; transition: opacity 1s .3s, transform 1s .3s; border-radius: 3rem; box-shadow: 0 .8rem 0 #e8d9c4; }
+#s-end.garden .end-garden { opacity: 1; transform: translateX(-50%) scale(1); }
+.end-play { position: absolute; left: 0; right: 0; top: 4.5%; text-align: center; font-size: 4rem; font-weight: 700;
+  color: var(--red); opacity: 0; transition: opacity 1s .6s; }
+#s-end.garden .end-play { opacity: 1; }
+.end-home { font-size: 2rem; padding: .8rem 2.6rem; }
+
+/* 1) salto fino alla manopola  2) beccata  3) la TV si spegne  4) volo via */
+.end-stage.play .end-pigeon {
+  animation: pigeon-hop .9s ease-in-out .5s forwards, pigeon-peck .3s ease-in-out 1.45s 2, pigeon-away 1.3s ease-in 2.7s forwards;
+}
+.end-stage.play .wing-l { animation: flap-l .14s ease-in-out .5s 6 alternate, flap-l .14s ease-in-out 2.7s infinite alternate; }
+.end-stage.play .wing-r { animation: flap-r .14s ease-in-out .5s 6 alternate, flap-r .14s ease-in-out 2.7s infinite alternate; }
+.end-stage.play .end-knob { animation: knob-press .5s ease-out 1.5s; }
+.end-stage.play .end-screen-off { animation: tv-off 1s ease-in 1.75s forwards; }
+
+@keyframes pigeon-hop {
+  0%   { left: 12.2%; top: 1.9%; }
+  45%  { left: 42%;   top: -15%; }
+  100% { left: 66.2%; top: 41.5%; }
+}
+@keyframes pigeon-peck {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  50%      { transform: translate(-4%, 4%) rotate(-10deg); }
+}
+@keyframes pigeon-away {
+  0%   { left: 66.2%; top: 41.5%; opacity: 1; }
+  100% { left: 125%;  top: -80%;  opacity: 0; }
+}
+@keyframes flap-l { from { transform: rotate(0); } to { transform: rotate(-45deg); } }
+@keyframes flap-r { from { transform: rotate(0); } to { transform: rotate(45deg); } }
+@keyframes knob-press {
+  0%, 100% { background: transparent; }
+  35%      { background: rgba(0, 0, 0, .4); }
+}
+/* Spegnimento da vecchia TV: lampo bianco, riga, puntino, schermo scuro */
+@keyframes tv-off {
+  0%   { opacity: 0; background: #fff; transform: scale(1, 1); }
+  10%  { opacity: 1; background: #fff; transform: scale(1, 1); }
+  45%  { opacity: 1; background: #fff; transform: scale(1, .03); }
+  70%  { opacity: 1; background: #fff; transform: scale(.03, .03); }
+  71%  { opacity: 1; background: #2a2440; transform: scale(1, 1); }
+  100% { opacity: 1; background: #2a2440; transform: scale(1, 1); }
+}

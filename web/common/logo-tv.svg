@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="71 100 384 384" width="512" height="512">
+  <title>TuboTV</title>
+  <!-- Il logo senza il piccione (che nella schermata finale vola via); restano le briciole. -->
+  <defs>
+    <clipPath id="tri"><path d="M212 298 L212 388 L290 343 Z"/></clipPath>
+  </defs>
+  <g stroke="#33333f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M262 232 L206 128 M262 232 L328 134" fill="none" stroke="#4a4a4a" stroke-width="8"/>
+    <circle cx="206" cy="126" r="10" fill="#4a4a4a"/>
+    <circle cx="328" cy="132" r="10" fill="#4a4a4a"/>
+    <path d="M162 452 L154 470 M366 452 L374 470" fill="none" stroke-width="9"/>
+    <path d="M228 236 Q262 196 296 236 Z" fill="#4a4a4a"/>
+    <path d="M120 252 Q116 234 136 232 L386 228 Q406 230 404 252 L410 430 Q408 452 388 452 L140 455 Q118 454 120 432 Z" fill="#ff0033"/>
+    <path d="M152 262 L330 259 Q346 261 345 278 L348 410 Q347 425 331 424 L153 427 Q138 426 139 410 L138 277 Q138 262 152 262 Z" fill="#fff6e9"/>
+    <circle cx="378" cy="300" r="13" fill="#ffd23f"/>
+    <circle cx="378" cy="346" r="13" fill="#ffd23f"/>
+    <path d="M364 392 L392 391 M364 406 L392 405 M364 420 L392 419" fill="none" stroke-width="4"/>
+  </g>
+  <g clip-path="url(#tri)">
+    <rect x="205" y="294" width="90" height="16" fill="#e8423f"/>
+    <rect x="205" y="310" width="90" height="15" fill="#ff9f1c"/>
+    <rect x="205" y="325" width="90" height="15" fill="#f5c800"/>
+    <rect x="205" y="340" width="90" height="15" fill="#3fb34f"/>
+    <rect x="205" y="355" width="90" height="15" fill="#2f80ed"/>
+    <rect x="205" y="370" width="90" height="22" fill="#8a4fd0"/>
+  </g>
+  <path d="M212 298 L212 388 L290 343 Z" fill="none" stroke="#33333f" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#e7b96d" stroke="#8a5a2b" stroke-width="2">
+    <path d="M206 226 L213 222 L219 225 L216 230 L208 230 Z"/>
+    <path d="M223 224 L228 221 L231 226 L226 229 Z"/>
+    <path d="M199 222 L203 220 L205 224 L201 225 Z"/>
+    <path d="M130 228 L136 225 L139 230 L133 232 Z"/>
+    <path d="M216 216 L219 214 L221 217 L218 219 Z"/>
+  </g>
+</svg>
