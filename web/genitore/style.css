@@ -104,3 +104,12 @@ input.code { font-size: 1.8rem; letter-spacing: .4rem; text-align: center; }
 .toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: .6rem 1.1rem; border-radius: 999px; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 92vw; text-align: center; z-index: 10; }
 .toast.visible { opacity: 1; }
 .toast.error { background: #e0352b; color: #fff; }
+
+/* Ricerca per canali o per singole serie */
+.segmented { display: flex; gap: 0; margin: .3rem 0 .5rem; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; width: fit-content; }
+.seg { border: 0; background: var(--card); color: var(--ink); padding: .4rem 1.1rem; cursor: pointer; font: inherit; }
+.seg.active { background: var(--red); color: #fff; }
+/* "Mostra in home" sotto una serie approvata */
+.home-toggle { display: inline-flex; align-items: center; gap: .3rem; font-size: .85rem; margin-top: .3rem; color: var(--ink); cursor: pointer; }
+.home-toggle input { width: 1.1rem; height: 1.1rem; accent-color: var(--red); margin: 0; }
+.item .plain { width: 100%; color: inherit; font: inherit; }

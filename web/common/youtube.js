@@ -110,6 +110,36 @@
     return out;
   };
 
+  function playlistOf(p) {
+    return {
+      id: p.id, title: p.snippet.title, thumb: pickThumb(p.snippet.thumbnails),
+      count: p.contentDetails ? p.contentDetails.itemCount : 0,
+      channelId: p.snippet.channelId, channelTitle: p.snippet.channelTitle
+    };
+  }
+
+  /**
+   * Cerca serie (playlist) di qualsiasi canale. Accetta un link con "list=" o l'ID (costo 1)
+   * oppure un testo libero (costo 101: ricerca + dettagli per il numero di video).
+   * @returns {Promise<Array<{id,title,thumb,count,channelId,channelTitle}>>}
+   */
+  YouTubeClient.prototype.findPlaylists = async function (query) {
+    var q = String(query || "").trim();
+    if (!q) return [];
+    var idMatch = /[?&]list=([\w-]{10,64})/.exec(q) || /^((?:PL|OL|FL)[\w-]{10,62})$/.exec(q);
+    var ids;
+    if (idMatch) ids = [idMatch[1]];
+    else {
+      var found = await this._get("search", { part: "snippet", type: "playlist", maxResults: 8, q: q, safeSearch: "strict" });
+      ids = (found.items || []).map(function (it) { return it.id && it.id.playlistId; }).filter(Boolean);
+    }
+    if (!ids.length) return [];
+    var body = await this._get("playlists", { part: "snippet,contentDetails", id: ids.join(","), maxResults: PAGE });
+    var byId = {};
+    (body.items || []).forEach(function (p) { byId[p.id] = playlistOf(p); });
+    return ids.map(function (id) { return byId[id]; }).filter(Boolean);
+  };
+
   /** Gli ID dei video di una playlist (al massimo `max`), dal più recente nella lista. */
   YouTubeClient.prototype.listPlaylistVideoIds = async function (playlistId, max) {
     var ids = [], token = "";
@@ -202,7 +232,8 @@
       };
       c.playlists.forEach(function (p, pi) {
         var pid = "PLdemo" + ci + pi;
-        playlists[pid] = { id: pid, title: p.title, thumb: svgThumb(c.color, p.emoji, p.title), count: p.n, ids: makeVideos(p.title, p.emoji, p.n, pi) };
+        playlists[pid] = { id: pid, title: p.title, thumb: svgThumb(c.color, p.emoji, p.title), count: p.n, ids: makeVideos(p.title, p.emoji, p.n, pi),
+          channelId: c.id, channelTitle: c.title };
         ch.playlists.push(pid);
       });
       if (c.uploads) makeVideos("Disegno facile", "✏️", c.uploads, 9);
@@ -221,6 +252,19 @@
     return Object.keys(this._channels).map(function (k) { return self._channels[k]; }).filter(function (c) {
       return !q || root.TuboRules.normalize(c.title + " " + c.handle + " demo").indexOf(q.replace(/^@/, "")) >= 0;
     }).map(function (c) { return { id: c.id, title: c.title, thumb: c.thumb, handle: c.handle }; });
+  };
+
+  FakeYouTubeClient.prototype.findPlaylists = async function (query) {
+    this.calls++;
+    var q = String(query || "").trim(), self = this;
+    var idMatch = /[?&]list=([\w-]+)/.exec(q);
+    var norm = root.TuboRules.normalize(q);
+    return Object.keys(this._playlists).map(function (k) { return self._playlists[k]; }).filter(function (p) {
+      if (!p.channelId) return false; // i "caricamenti" non sono serie
+      return idMatch ? p.id === idMatch[1] : p.id === q || root.TuboRules.normalize(p.title).indexOf(norm) >= 0;
+    }).map(function (p) {
+      return { id: p.id, title: p.title, thumb: p.thumb, count: p.count, channelId: p.channelId, channelTitle: p.channelTitle };
+    });
   };
 
   FakeYouTubeClient.prototype.getChannel = async function (channelId) {

@@ -56,6 +56,27 @@
     eq(R.visibleVideos([video("a", 300), video("b", 300)], p).map((v) => v.id), ["a"]);
   });
 
+  test("home TV: una serie con \"Mostra in home\" diventa un riquadro, il canale resta solo se ha altro", () => {
+    const H = window.TuboCatalog.homeTiles;
+    const v = [{ id: "v1" }];
+    const geo = { id: "UCgeo", title: "Geo", thumb: "g", series: [{ id: "PLa", title: "A", videos: v }], extra: [] };
+    const priv = { id: "UCpriv", title: "Privato", thumb: "p", series: [{ id: "PLart", title: "Art", thumb: "t", home: true, videos: v }], extra: [] };
+    const mix = { id: "UCmix", title: "Misto", thumb: "m", series: [{ id: "PLh", title: "H", home: true, videos: v }, { id: "PLk", title: "K", videos: v }], extra: [] };
+    eq(H([geo, priv, mix]).map((t) => t.kind + ":" + t.id), ["channel:UCgeo", "series:sr:PLart", "series:sr:PLh", "channel:UCmix"]);
+    eq(H([mix])[1].series.map((s) => s.id), ["PLk"], "nel canale restano solo le altre serie");
+    eq(H([priv])[0].thumb, "t", "il riquadro della serie usa la sua immagine");
+  });
+
+  test("ricerca per serie: per link (list=) o per nome, con il canale di appartenenza", async () => {
+    const yt = new window.TuboYouTube.FakeYouTubeClient();
+    const byName = await yt.findPlaylists("dinosauri");
+    eq(byName.length, 1);
+    eq(byName[0].channelTitle, "Scienza Demo");
+    const byLink = await yt.findPlaylists("https://www.youtube.com/watch?v=x&list=" + byName[0].id);
+    eq(byLink.map((p) => p.id), [byName[0].id]);
+    eq((await yt.findPlaylists("caricamenti")).length, 0, "i caricamenti non sono una serie");
+  });
+
   test("taglio finale: prima delle schede di YouTube, mai sui video corti", () => {
     eq(R.endCutAt(1269, 20), 1249);
     eq(R.endCutAt(1269, 0), null);

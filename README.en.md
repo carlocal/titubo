@@ -54,6 +54,7 @@ YouTube and YouTube Kids choose what to show children with an algorithm built fo
    - If it says *"accept the Google Cloud terms"*: open the link, tap **Agree**, go back to Tubotì and tap **Create my key** again.
    - In a few seconds Tubotì creates a free YouTube key that is **yours**.
 6. Add channels: type the channel's **@handle** (e.g. `@artattackitaliano8218`) → **Approve** → **turn on the series** you want to show.
+   - If a channel posts all kinds of videos but has one series you like, choose **Series** and paste the series link (the one with `list=`) → **Approve**. With **🏠 Show on the home screen** the series appears on the TV with its own picture, instead of the channel (this works for any channel's series).
 
 Done! Tubotì created a **"Tubotì"** folder in your Google Drive: **don't delete it**, it holds your choices.
 

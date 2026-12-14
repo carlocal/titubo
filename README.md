@@ -54,6 +54,7 @@ YouTube e YouTube Kids scelgono cosa mostrare ai bambini con un algoritmo costru
    - Se compare *"accetta i termini di Google Cloud"*: apri il link, premi **Accetta**, torna su Tubotì e premi di nuovo **Crea la mia chiave**.
    - In pochi secondi Tubotì crea una chiave YouTube **tua**, gratuita.
 6. Aggiungi i canali: scrivi il **@nome** del canale (es. `@artattackitaliano8218`) → **Approva** → **accendi le serie** che vuoi mostrare.
+   - Se un canale ha video di ogni tipo ma una serie che ti piace, scegli **Serie** e incolla il link della serie (quello con `list=`) → **Approva**. Con **🏠 Mostra in home** la serie compare sulla TV con la sua immagine, al posto del canale (si può fare anche per le serie di qualsiasi canale).
 
 Fatto! Tubotì ha creato nel tuo Google Drive una cartella **"Tubotì"**: **non cancellarla**, contiene le tue scelte.
 

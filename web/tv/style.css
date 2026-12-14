@@ -63,6 +63,8 @@ h1 { font-size: 4.5rem; margin: 1rem 0; }
 /* Canali: immagini grandi */
 .tile { flex: 0 0 auto; width: 19rem; margin-right: 2.5rem; text-align: center; border-radius: 2rem; padding: 1rem; border: .4rem solid transparent; }
 .tile img.round { width: 15rem; height: 15rem; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 .5rem 1rem rgba(0,0,0,.15); }
+.tile.series-tile { width: 30.7rem; }
+.tile img.round.series { width: 26.7rem; border-radius: 2rem; }
 .tile .name { font-size: 2rem; margin-top: .8rem; font-weight: 600; }
 
 /* Video */

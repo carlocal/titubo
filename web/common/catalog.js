@@ -140,7 +140,7 @@
       for (var s = 0; s < approved.length; s++) {
         var ids = await this._playlistIds(approved[s].id, errors);
         var vis = R.visibleVideos(await this._videos(ids, errors), p);
-        if (vis.length) series.push({ id: approved[s].id, title: approved[s].title, thumb: approved[s].thumb, videos: vis });
+        if (vis.length) series.push({ id: approved[s].id, title: approved[s].title, thumb: approved[s].thumb, home: !!approved[s].home, videos: vis });
       }
       var singleIds = (ch.videos || []).map(function (v) { return v.id; });
       var extra = R.visibleVideos(await this._videos(singleIds, errors), p);
@@ -154,5 +154,26 @@
     return { builtAt: this.now(), channels: channels, videos: videos, errors: errors };
   };
 
-  root.TuboCatalog = { LocalCache: LocalCache, CatalogBuilder: CatalogBuilder };
+  /**
+   * I riquadri della home della TV. Di base un canale = un riquadro con tutte le sue serie.
+   * Una serie con "Mostra in home" diventa un riquadro a sé (con la sua immagine); il canale resta
+   * solo se ha ancora altre serie o video singoli.
+   * @returns {Array<{id, kind:("channel"|"series"), title, thumb, series:Array, extra:Array}>}
+   */
+  function homeTiles(channels) {
+    var tiles = [];
+    (channels || []).forEach(function (c) {
+      var rest = [];
+      c.series.forEach(function (s) {
+        if (s.home) tiles.push({ id: "sr:" + s.id, kind: "series", title: s.title, thumb: s.thumb, series: [s], extra: [] });
+        else rest.push(s);
+      });
+      if (rest.length || c.extra.length) {
+        tiles.push({ id: c.id, kind: "channel", title: c.title, thumb: c.thumb, series: rest, extra: c.extra });
+      }
+    });
+    return tiles;
+  }
+
+  root.TuboCatalog = { LocalCache: LocalCache, CatalogBuilder: CatalogBuilder, homeTiles: homeTiles };
 })(window);

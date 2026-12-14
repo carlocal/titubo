@@ -31,6 +31,11 @@
     return e;
   }
 
+  /** Quante serie del canale compaiono in home da sole, sulla TV. */
+  function homeCount(c) {
+    return (c.series || []).filter((s) => s.home).length;
+  }
+
   function toggle(checked, onChange) {
     return h("label", { class: "switch" },
       h("input", { type: "checkbox", checked, onchange: (ev) => onChange(ev.target.checked) }),
@@ -286,7 +291,8 @@
     // --- Canali --- //
     viewChannels() {
       const p = this.profile();
-      const input = h("input", { type: "search", placeholder: T("p.searchPh"), value: this.lastQuery || "" });
+      const series = this.searchKind === "series"; // si cercano canali (di base) o singole serie
+      const input = h("input", { type: "search", placeholder: T(series ? "p.searchPhSeries" : "p.searchPh"), value: this.lastQuery || "" });
       const results = h("div", { class: "list" });
       const form = h("form", {
         class: "search", onsubmit: async (ev) => {
@@ -296,7 +302,7 @@
           results.innerHTML = "";
           results.appendChild(h("p", { class: "muted" }, T("p.searching")));
           try {
-            this.searchResults = await this.yt.findChannels(this.lastQuery);
+            this.searchResults = series ? await this.yt.findPlaylists(this.lastQuery) : await this.yt.findChannels(this.lastQuery);
           } catch (e) {
             this.searchResults = [];
             this.toast(e.message, true);
@@ -305,6 +311,11 @@
         }
       }, input, h("button", { class: "btn primary", type: "submit" }, T("p.search")));
       if (this.searchResults) this.fillSearchResults(results);
+      const kindBtn = (kind, label) => h("button", {
+        class: "seg" + ((this.searchKind || "channel") === kind ? " active" : ""),
+        onclick: () => { this.searchKind = kind; this.searchResults = null; this.lastQuery = ""; this.render(); }
+      }, label);
+      const kinds = h("div", { class: "segmented" }, kindBtn("channel", T("p.findChannels")), kindBtn("series", T("p.findSeries")));
 
       const approved = h("div", { class: "list" });
       if (!p.channels.length) approved.appendChild(h("p", { class: "muted" }, T("p.noChannels")));
@@ -312,20 +323,23 @@
         approved.appendChild(h("button", { class: "item", onclick: () => { this.openChannelId = c.id; this.render(); } },
           h("img", { class: "avatar", src: c.thumb, alt: "" }),
           h("div", { class: "grow" }, h("div", { class: "title" }, c.title),
-            h("div", { class: "muted" }, T("p.channelStats", { s: c.series.length, v: c.videos.length }))),
+            h("div", { class: "muted" }, T("p.channelStats", { s: c.series.length, v: c.videos.length }) +
+              (homeCount(c) ? " · " + T("p.inHomeCount", { n: homeCount(c) }) : ""))),
           h("span", { class: "chev" }, "›")));
       });
 
       return h("div", {},
         h("h2", {}, T("p.channelsOf", { name: p.name })), approved,
         h("h3", {}, T("p.addChannel")),
-        h("p", { class: "muted small" }, T("p.searchTip")),
+        kinds,
+        h("p", { class: "muted small" }, T(series ? "p.searchTipSeries" : "p.searchTip")),
         form, results);
     }
 
     fillSearchResults(box) {
       box.innerHTML = "";
       if (!this.searchResults.length) box.appendChild(h("p", { class: "muted" }, T("p.noneFound")));
+      if (this.searchKind === "series") return this.searchResults.forEach((pl) => box.appendChild(this.seriesResult(pl)));
       this.searchResults.forEach((c) => {
         const already = !!this.channel(c.id);
         box.appendChild(h("div", { class: "item" },
@@ -346,6 +360,46 @@
       } catch (e) {
         this.toast(e.message, true);
       }
+    }
+
+    /** Una serie trovata con la ricerca per serie: Approva, poi "Mostra in home" (acceso di base). */
+    seriesResult(pl) {
+      const c = this.channel(pl.channelId);
+      const approved = c && c.series.find((s) => s.id === pl.id);
+      return h("div", { class: "item series-result" },
+        h("img", { class: "thumb", src: pl.thumb, alt: "" }),
+        h("div", { class: "grow" }, h("div", { class: "title" }, pl.title),
+          h("div", { class: "muted small" }, T("p.seriesBy", { ch: pl.channelTitle || "", n: pl.count })),
+          approved ? this.homeToggle(c, approved) : null),
+        approved ? h("span", { class: "muted" }, T("p.added"))
+          : h("button", { class: "btn small primary", onclick: () => this.addSeries(pl) }, T("p.approve")));
+    }
+
+    /** Approva una sola serie: il canale si aggiunge (se manca) solo come contenitore. */
+    async addSeries(pl) {
+      try {
+        let c = this.channel(pl.channelId);
+        if (!c) {
+          const full = await this.yt.getChannel(pl.channelId);
+          c = { id: full.id, title: full.title, thumb: full.thumb, uploads: full.uploads, series: [], videos: [] };
+          this.profile().channels.push(c);
+        }
+        if (!c.series.some((s) => s.id === pl.id)) c.series.push({ id: pl.id, title: pl.title, thumb: pl.thumb, home: true });
+        this.save(T("p.seriesApproved", { t: pl.title }));
+        this.render();
+      } catch (e) {
+        this.toast(e.message, true);
+      }
+    }
+
+    /** Il tastino "Mostra in home": la serie compare in home sulla TV con la sua immagine, invece che dentro il canale. */
+    homeToggle(c, s) {
+      return h("label", { class: "home-toggle" },
+        h("input", { type: "checkbox", checked: !!s.home, onchange: (ev) => {
+          s.home = ev.target.checked;
+          this.save(T(s.home ? "p.homeOn" : "p.homeOff", { t: s.title, ch: c.title }));
+        } }),
+        " " + T("p.showInHome"));
     }
 
     viewChannel() {
@@ -384,15 +438,26 @@
       lists.forEach((pl) => {
         const on = c.series.some((s) => s.id === pl.id);
         const episodes = h("div", { class: "episodes" });
+        const homeBox = h("div", { class: "home-box" });
+        const paintHome = () => {
+          homeBox.innerHTML = "";
+          const s = c.series.find((x) => x.id === pl.id);
+          if (s) homeBox.appendChild(this.homeToggle(c, s));
+        };
         const rowEl = h("div", { class: "item" },
           h("img", { class: "thumb", src: pl.thumb, alt: "" }),
-          h("button", { class: "grow plain", onclick: () => this.toggleEpisodes(pl, episodes) },
-            h("div", { class: "title" }, pl.title), h("div", { class: "muted" }, T("p.seriesCount", { n: pl.count }))),
+          h("div", { class: "grow" },
+            h("button", { class: "plain", onclick: () => this.toggleEpisodes(pl, episodes) },
+              h("div", { class: "title" }, pl.title), h("div", { class: "muted" }, T("p.seriesCount", { n: pl.count }))),
+            homeBox),
           toggle(on, (checked) => {
+            const old = c.series.find((s) => s.id === pl.id);
             c.series = c.series.filter((s) => s.id !== pl.id);
-            if (checked) c.series.push({ id: pl.id, title: pl.title, thumb: pl.thumb });
+            if (checked) c.series.push({ id: pl.id, title: pl.title, thumb: pl.thumb, home: !!(old && old.home) });
             this.save(T(checked ? "p.seriesOn" : "p.seriesOff", { t: pl.title }));
+            paintHome();
           }));
+        paintHome();
         box.appendChild(rowEl);
         box.appendChild(episodes);
       });

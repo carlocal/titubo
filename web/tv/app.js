@@ -352,7 +352,7 @@
     var check = this.watchCheck();
     if (!check.allowed) return this.showStop(check);
     this.renderHome();
-    var first = this.catalog.channels[0];
+    var first = this.homeTiles()[0];
     // Di partenza il focus va sul primo canale, non sui pulsanti in alto.
     this.show("home", focusKey, first ? "ch:" + first.id : null);
   };
@@ -361,10 +361,11 @@
     var self = this, body = $("home-body");
     body.innerHTML = "";
     $("btn-profile").textContent = (this.profile.avatar || "🙂") + " " + this.profile.name;
-    var chans = this.catalog.channels.map(function (c) {
-      var tile = el("div", "tile focusable");
+    var chans = this.homeTiles().map(function (c) {
+      var tile = el("div", "tile focusable" + (c.kind === "series" ? " series-tile" : ""));
       tile.setAttribute("data-key", "ch:" + c.id);
-      var img = el("img", "round");
+      // Canale: immagine rotonda. Serie: la sua copertina, rettangolare con gli angoli arrotondati.
+      var img = el("img", c.kind === "series" ? "round series" : "round");
       img.src = c.thumb;
       img.alt = "";
       tile.appendChild(img);
@@ -652,8 +653,13 @@
     else this.goHome(back.key);
   };
 
+  /** Riquadri della home: canali e serie mostrate da sole (scelta del genitore). */
+  TvApp.prototype.homeTiles = function () {
+    return window.TuboCatalog.homeTiles(this.catalog ? this.catalog.channels : []);
+  };
+
   TvApp.prototype.findChannel = function (id) {
-    var list = this.catalog.channels;
+    var list = this.homeTiles();
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   };
