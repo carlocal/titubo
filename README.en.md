@@ -59,6 +59,8 @@ YouTube and YouTube Kids choose what to show children with an algorithm built fo
 
 Done! Tubotì created a **"Tubotì"** folder in your Google Drive: **don't delete it**, it holds your choices.
 
+> 📤 **Sharing with other families:** in the **Channels** tab tap **Share**: you send a link (WhatsApp, email…) with the channels and series picked for that child. Whoever opens it in their Tubotì sees them and adds them as a new child with one tap. Times and minutes aren't shared.
+
 > 💻 **From a PC too:** open the same address (**https://carlocal.github.io/tubotv/genitore/**) and sign in with the same Google account. On a wide screen you get the menu on the left and the **TV preview** always visible on the right, updated after every change. Phone and PC see the same choices.
 
 ---

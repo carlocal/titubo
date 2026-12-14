@@ -95,6 +95,45 @@
     eq((await yt.findPlaylists("caricamenti")).length, 0, "i caricamenti non sono una serie");
   });
 
+  test("condivisione: il link porta canali e serie, non orari e cronologia", async () => {
+    const S = window.TuboShare;
+    const p = { id: "p1", name: "Andy", avatar: "🦊",
+      channels: [{ id: "UC" + "a".repeat(22), title: "Art Attack", label: "Art Attack Rai", thumb: "https://yt3.ggpht.com/x",
+        uploads: "UU" + "a".repeat(22), series: [{ id: "PLAeAAHtwOTvhGcio1zW", title: "Stagione 5", home: true, theme: "art", thumb: "https://i.ytimg.com/vi/x/mq.jpg" }],
+        videos: [{ id: "abcdefghijk", title: "Un video" }] }],
+      blocked: [{ id: "zzzzzzzzzzz", title: "No" }], shortsMaxSeconds: 65, endCutSec: 10,
+      limits: { enabled: true, dailyMinutes: 30 } };
+    const url = await S.link(p, "https://carlocal.github.io/tubotv/genitore/");
+    ok(url.indexOf("/genitore/#import=") > 0 && url.length < 2000, "link corto: " + url.length);
+    const back = await S.decode(S.fromHash("#import=" + url.split("#import=")[1]));
+    eq(back.name, "Andy");
+    eq(back.channels[0].label, "Art Attack Rai");
+    eq(back.channels[0].series[0].theme, "art");
+    eq(back.channels[0].series[0].home, true);
+    eq(back.channels[0].videos[0].id, "abcdefghijk");
+    eq(back.blocked[0].id, "zzzzzzzzzzz");
+    eq(back.endCutSec, 10);
+    ok(!("limits" in back) && !("avatar" in back), "orari e avatar restano a casa");
+  });
+
+  test("condivisione: un link manomesso non fa entrare indirizzi o dati strani", async () => {
+    const S = window.TuboShare;
+    const bad = { v: 1, name: "<b>x</b>".repeat(20), channels: [
+      { id: "UC" + "b".repeat(22), title: "Ok", thumb: "https://evil.example/pixel.gif", series: [{ id: "PLok123456", theme: "javascript:alert(1)", thumb: "http://i.ytimg.com/x" }, { id: "bad id!" }] },
+      { id: "non-un-canale", title: "No" }] };
+    const text = "j" + btoa(JSON.stringify(bad)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    const got = await S.decode(text);
+    eq(got.channels.length, 1, "solo canali con ID valido");
+    eq(got.channels[0].thumb, "", "immagini solo da YouTube");
+    eq(got.channels[0].series.length, 1);
+    eq(got.channels[0].series[0].thumb, "", "niente http");
+    ok(!("theme" in got.channels[0].series[0]), "solo temi conosciuti");
+    eq(got.name.length, 40, "nome accorciato");
+    let err = null;
+    try { await S.decode("zQUFB"); } catch (e) { err = e; }
+    ok(err, "link rovinato = errore chiaro");
+  });
+
   test("taglio finale: prima delle schede di YouTube, mai sui video corti", () => {
     eq(R.endCutAt(1269, 20), 1249);
     eq(R.endCutAt(1269, 0), null);

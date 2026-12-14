@@ -59,6 +59,8 @@ YouTube e YouTube Kids scelgono cosa mostrare ai bambini con un algoritmo costru
 
 Fatto! Tubotì ha creato nel tuo Google Drive una cartella **"Tubotì"**: **non cancellarla**, contiene le tue scelte.
 
+> 📤 **Condividere con altre famiglie:** nella scheda **Canali** premi **Condividi**: parte un link (WhatsApp, mail…) con i canali e le serie scelti per quel bambino. Chi lo apre nel suo Tubotì li vede e li aggiunge come nuovo bambino con un tocco. Orari e minuti non vengono condivisi.
+
 > 💻 **Anche dal PC:** apri lo stesso indirizzo (**https://carlocal.github.io/tubotv/genitore/**) e accedi con lo stesso account Google. Su uno schermo largo hai il menu a sinistra e l'**anteprima della TV** sempre visibile a destra, che si aggiorna a ogni modifica. Telefono e PC vedono le stesse scelte.
 
 ---

@@ -75,6 +75,13 @@
       this.openChannelId = null;
       this.searchResults = null;
       this.saveTimer = null;
+      // Link condiviso da un'altra famiglia: lo teniamo da parte finché si è entrati (accesso e chiave).
+      let imp = window.TuboShare.fromHash(location.hash);
+      try {
+        if (imp) sessionStorage.setItem("tubo-import", imp); else imp = sessionStorage.getItem("tubo-import");
+      } catch (e) { /* senza sessionStorage va bene lo stesso */ }
+      if (window.TuboShare.fromHash(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+      this.pendingImport = imp || null;
       const onWide = () => { if (this.family && this.yt) this.renderSide(); };
       if (WIDE.addEventListener) WIDE.addEventListener("change", onWide); else WIDE.addListener(onWide);
     }
@@ -120,6 +127,79 @@
       const saved = this.storage.getItem("titubo-parent-profile");
       this.profileId = this.family.config.profiles.some((p) => p.id === saved) ? saved : this.family.config.profiles[0].id;
       this.showView("v-main");
+      this.render();
+      if (this.pendingImport) this.showImport();
+    }
+
+    // --- Condividere i contenuti di un bambino (link) --- //
+    async share() {
+      const p = this.profile();
+      let url;
+      try {
+        url = await window.TuboShare.link(p, location.href);
+      } catch (e) {
+        return this.toast(e.message, true);
+      }
+      const text = T("p.shareText", { name: p.name });
+      // Sul telefono si apre il menu "Condividi" (WhatsApp, mail…); altrimenti si copia il link.
+      if (navigator.share) {
+        try { await navigator.share({ title: T("app.name"), text: text, url: url }); return; }
+        catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        this.toast(T("p.shareCopied"));
+      } catch (e) {
+        prompt(T("p.shareCopy"), url);
+      }
+    }
+
+    /** Chi apre un link condiviso vede cosa contiene e lo aggiunge come nuovo bambino. */
+    async showImport() {
+      const code = this.pendingImport;
+      this.pendingImport = null;
+      try { sessionStorage.removeItem("tubo-import"); } catch (e) { /* nulla */ }
+      let data;
+      try {
+        data = await window.TuboShare.decode(code);
+      } catch (e) {
+        return this.toast(T("p.importBad", { msg: e.message }), true);
+      }
+      const series = data.channels.reduce((n, c) => n + c.series.length, 0);
+      const name = h("input", { value: data.name || T("p.defaultChild") });
+      const list = h("div", { class: "list" }, data.channels.map((c) => h("div", { class: "item" },
+        h("img", { class: "avatar", src: c.thumb, alt: "" }),
+        h("div", { class: "grow" }, h("div", { class: "title" }, shownName(c)),
+          h("div", { class: "muted small" }, c.series.map(shownName).join(" · ") || T("p.channelStats", { s: 0, v: c.videos.length }))))));
+      const box = h("div", { class: "import-box" },
+        h("h2", {}, T("p.importTitle")),
+        h("p", {}, T("p.importInfo", { c: data.channels.length, s: series })),
+        h("label", { class: "field" }, T("p.importName"), name),
+        list,
+        h("p", { class: "muted small" }, T("p.importNote")),
+        h("div", { class: "row-between" },
+          h("button", { class: "btn", onclick: () => { box.remove(); } }, T("p.cancel")),
+          h("button", { class: "btn primary", onclick: () => { box.remove(); this.importProfile(data, name.value.trim()); } }, T("p.importAdd"))));
+      const main = $("main");
+      main.insertBefore(box, main.firstChild);
+      main.scrollTop = 0;
+      window.scrollTo(0, 0);
+    }
+
+    importProfile(data, name) {
+      const used = this.family.config.profiles.map((x) => x.avatar);
+      const avatar = AVATARS.find((a) => used.indexOf(a) < 0) || AVATARS[0];
+      const p = window.TuboStore.newProfile(name || data.name || T("p.defaultChild"), avatar);
+      p.channels = data.channels;
+      p.blocked = data.blocked;
+      if (typeof data.shortsMaxSeconds === "number") p.shortsMaxSeconds = data.shortsMaxSeconds;
+      if (typeof data.endCutSec === "number") p.endCutSec = data.endCutSec;
+      this.family.config.profiles.push(p);
+      this.profileId = p.id;
+      this.storage.setItem("titubo-parent-profile", p.id);
+      this.tab = "channels";
+      this.openChannelId = null;
+      this.save(T("p.imported", { name: p.name }));
       this.render();
     }
 
@@ -351,7 +431,9 @@
       });
 
       return h("div", {},
-        h("h2", {}, T("p.channelsOf", { name: p.name })), approved,
+        h("div", { class: "row-between" }, h("h2", {}, T("p.channelsOf", { name: p.name })),
+          p.channels.length ? h("button", { class: "btn small", onclick: () => this.share() }, T("p.share")) : null),
+        approved,
         h("h3", {}, T("p.addChannel")),
         kinds,
         h("p", { class: "muted small" }, T(series ? "p.searchTipSeries" : "p.searchTip")),
@@ -393,7 +475,7 @@
         h("div", { class: "grow" }, h("div", { class: "title" }, pl.title),
           h("div", { class: "muted small" }, T("p.seriesBy", { ch: pl.channelTitle || "", n: pl.count })),
           approved ? this.homeToggle(c, approved, () => this.render()) : null,
-          approved && approved.home ? this.logoPicker(approved, () => this.render()) : null),
+          approved ? this.logoPicker(approved, () => this.render()) : null),
         approved ? h("span", { class: "muted" }, T("p.added"))
           : h("button", { class: "btn small primary", onclick: () => this.addSeries(pl) }, T("p.approve")));
     }
@@ -432,15 +514,19 @@
       const current = C.themeImage(s.theme) || s.thumb;
       const choose = (theme) => {
         if (theme) s.theme = theme; else delete s.theme;
-        this.save(T("p.logoChosen", { t: shownName(s), theme: theme ? T("theme." + theme) : T("p.logoCover") }));
+        // Il logo si vede solo nel riquadro della serie in home: sceglierlo vuol dire mostrarla lì.
+        const wasHome = !!s.home;
+        s.home = true;
+        this.save(T(wasHome ? "p.logoChosen" : "p.logoChosenHome", { t: shownName(s), theme: theme ? T("theme." + theme) : T("p.logoCover") }));
         after();
       };
       const option = (theme, img, label) => h("button", {
         class: "logo-opt" + ((s.theme || "") === theme ? " active" : ""), title: label, onclick: () => choose(theme)
       }, h("img", { src: img, alt: "" }), h("span", {}, label));
       return h("details", { class: "logo-pick" },
-        h("summary", {}, h("img", { class: "logo-now", src: current, alt: "" }),
-          T("p.logo") + ": " + (s.theme ? T("theme." + s.theme) : T("p.logoCover"))),
+        h("summary", { class: "btn small" }, h("img", { class: "logo-now", src: current, alt: "" }),
+          "🎨 " + T("p.logo") + ": " + (s.theme ? T("theme." + s.theme) : T("p.logoCover")) + " ▾"),
+        h("p", { class: "muted small" }, T("p.logoHelp")),
         h("div", { class: "logo-grid" },
           option("", s.thumb, T("p.logoCover")),
           C.SERIES_THEMES.map((t) => option(t, C.themeImage(t), T("theme." + t)))));
@@ -593,8 +679,7 @@
           homeBox.innerHTML = "";
           const s = c.series.find((x) => x.id === pl.id);
           titleEl.textContent = s ? shownName(s) : pl.title;
-          if (s) homeBox.append(this.homeToggle(c, s, paintHome), this.renameButton(s, paintHome));
-          if (s && s.home) homeBox.append(this.logoPicker(s, paintHome));
+          if (s) homeBox.append(this.homeToggle(c, s, paintHome), this.renameButton(s, paintHome), this.logoPicker(s, paintHome));
         };
         const rowEl = h("div", { class: "item" },
           h("img", { class: "thumb", src: pl.thumb, alt: "" }),
