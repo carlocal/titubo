@@ -37,6 +37,7 @@ YouTube and YouTube Kids choose what to show children with an algorithm built fo
 - A **phone** (Android or iPhone).
 - A **TV**: Android TV / Google TV. **Samsung: for now only for people comfortable with computers** (you need a PC and a personal Samsung certificate, see below).
 - **Tubotì isn't verified by Google yet**: Google will show a warning (tap **Continue**, see below) and for now it allows at most 100 families.
+  > 👪 **Families: 1 / 100** — counts those who created the automatic YouTube key; the number comes from the Google Cloud Console and is updated by hand (last check: 14 Dec 2026).
 
 ---
 
