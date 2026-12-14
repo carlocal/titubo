@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>Cucina</title>
+<circle cx="100" cy="100" r="100" fill="#ffe8d0"/>
+<g stroke="#33333f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M72 66 Q64 54 74 44 M100 62 Q92 50 102 38 M128 66 Q120 54 130 44" fill="none" stroke="#9aa4b8"/>
+<path d="M48 92 L152 92 L144 150 Q142 160 130 160 L70 160 Q58 160 56 150 Z" fill="#e8423f"/>
+<path d="M40 92 L160 92" stroke-width="10"/>
+<path d="M48 104 L30 104 M152 104 L170 104" stroke-width="8"/>
+<path d="M76 120 L124 120" stroke="#fff" stroke-width="6"/>
+</g></svg>

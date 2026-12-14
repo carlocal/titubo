@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>Scienza</title>
+<circle cx="100" cy="100" r="100" fill="#c8f0c0"/>
+<g stroke="#33333f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M82 40 L82 84 L46 148 Q40 162 56 162 L144 162 Q160 162 154 148 L118 84 L118 40" fill="#fff"/>
+<path d="M64 118 L136 118 L154 148 Q160 162 144 162 L56 162 Q40 162 46 148 Z" fill="#3fb34f"/>
+<path d="M74 40 L126 40" />
+<circle cx="88" cy="140" r="7" fill="#c8f0c0" stroke-width="4"/><circle cx="112" cy="132" r="5" fill="#c8f0c0" stroke-width="4"/>
+<circle cx="104" cy="98" r="5" fill="#fff" stroke-width="4"/><circle cx="96" cy="72" r="4" fill="#fff" stroke-width="4"/>
+</g></svg>

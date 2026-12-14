@@ -68,6 +68,10 @@
     const two = { id: "UCbig", title: "Grande", thumb: "b", extra: [],
       series: [{ id: "PL1", title: "Uno", home: true, videos: v }, { id: "PL2", title: "Due", home: true, videos: v }] };
     eq(H([two]).map((t) => t.id), ["sr:PL1", "sr:PL2"], "due serie dello stesso canale = due riquadri, e niente canale");
+    const themed = { id: "UCt", title: "T", thumb: "x", extra: [], series: [{ id: "PLt", title: "Com'è fatto", thumb: "cover", home: true, theme: "tech", videos: v }] };
+    eq(H([themed])[0].thumb, "../common/themes/tech.svg", "logo a tema al posto della copertina");
+    eq(window.TuboCatalog.themeImage("inventato"), "", "tema sconosciuto = copertina");
+    window.TuboCatalog.SERIES_THEMES.forEach((t) => ok(window.TuboI18n.t("theme." + t) !== "theme." + t, "nome del tema " + t));
   });
 
   test("nomi scelti dal genitore per canali e serie arrivano sulla TV", async () => {

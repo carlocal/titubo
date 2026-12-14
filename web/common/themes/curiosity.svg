@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>Curiosità</title>
+<circle cx="100" cy="100" r="100" fill="#ffe680"/>
+<g stroke="#33333f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M124 124 L160 160" stroke-width="16"/>
+<path d="M124 124 L160 160" stroke="#a0653a" stroke-width="8"/>
+<circle cx="90" cy="90" r="46" fill="#d6f0ff" stroke-width="10"/>
+<path d="M76 78 Q76 62 92 62 Q108 62 108 76 Q108 86 96 90 Q90 93 90 102" fill="none" stroke="#e8423f" stroke-width="8"/>
+<circle cx="90" cy="116" r="4" fill="#e8423f" stroke="#e8423f"/>
+</g></svg>

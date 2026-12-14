@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>Natura</title>
+<clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath>
+<g clip-path="url(#c)"><rect width="200" height="200" fill="#d6f0ff"/><path d="M0 140 Q100 120 200 140 L200 200 L0 200 Z" fill="#8fd16a"/></g>
+<g stroke="#33333f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="90" y="110" width="20" height="46" rx="6" fill="#a0653a"/>
+<circle cx="74" cy="96" r="28" fill="#5fb04a"/><circle cx="126" cy="96" r="28" fill="#5fb04a"/>
+<circle cx="100" cy="72" r="36" fill="#6cc254"/>
+<circle cx="88" cy="66" r="6" fill="#e8423f" stroke-width="4"/><circle cx="116" cy="92" r="6" fill="#e8423f" stroke-width="4"/>
+</g></svg>

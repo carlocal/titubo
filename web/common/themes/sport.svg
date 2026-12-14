@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>Sport</title>
+<circle cx="100" cy="100" r="100" fill="#b8e6a0"/>
+<g stroke="#33333f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="100" cy="100" r="58" fill="#fff"/>
+<path d="M100 78 L121 93 L113 118 L87 118 L79 93 Z" fill="#33333f"/>
+<path d="M100 78 L100 44 M121 93 L152 82 M113 118 L132 146 M87 118 L68 146 M79 93 L48 82" fill="none"/>
+</g></svg>

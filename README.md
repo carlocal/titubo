@@ -59,6 +59,8 @@ YouTube e YouTube Kids scelgono cosa mostrare ai bambini con un algoritmo costru
 
 Fatto! Tubotì ha creato nel tuo Google Drive una cartella **"Tubotì"**: **non cancellarla**, contiene le tue scelte.
 
+> 💻 **Anche dal PC:** apri lo stesso indirizzo (**https://carlocal.github.io/tubotv/genitore/**) e accedi con lo stesso account Google. Su uno schermo largo hai il menu a sinistra e l'**anteprima della TV** sempre visibile a destra, che si aggiorna a ogni modifica. Telefono e PC vedono le stesse scelte.
+
 ---
 
 ## 2. Sulla TV

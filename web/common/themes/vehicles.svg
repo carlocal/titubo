@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>Veicoli e moto</title>
+<circle cx="100" cy="100" r="100" fill="#ffd9a0"/>
+<g stroke="#33333f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M30 128 L30 106 Q30 96 42 94 L58 70 Q62 64 70 64 L124 64 Q132 64 137 70 L154 94 Q170 96 170 108 L170 128 Z" fill="#e8423f"/>
+<path d="M66 76 L94 76 L94 94 L56 94 Z M104 76 L124 76 L138 94 L104 94 Z" fill="#d6f0ff" stroke-width="5"/>
+<circle cx="62" cy="130" r="17" fill="#33333f"/><circle cx="138" cy="130" r="17" fill="#33333f"/>
+<circle cx="62" cy="130" r="6" fill="#ccc" stroke="none"/><circle cx="138" cy="130" r="6" fill="#ccc" stroke="none"/>
+<path d="M164 110 L172 110" stroke="#ffd23f" stroke-width="8"/>
+</g></svg>

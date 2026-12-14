@@ -59,6 +59,8 @@ YouTube and YouTube Kids choose what to show children with an algorithm built fo
 
 Done! Tubotì created a **"Tubotì"** folder in your Google Drive: **don't delete it**, it holds your choices.
 
+> 💻 **From a PC too:** open the same address (**https://carlocal.github.io/tubotv/genitore/**) and sign in with the same Google account. On a wide screen you get the menu on the left and the **TV preview** always visible on the right, updated after every change. Phone and PC see the same choices.
+
 ---
 
 ## 2. On the TV

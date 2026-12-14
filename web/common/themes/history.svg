@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>Storia</title>
+<circle cx="100" cy="100" r="100" fill="#d6ecff"/>
+<g stroke="#33333f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M50 160 L50 70 L64 70 L64 82 L78 82 L78 70 L92 70 L92 82 L108 82 L108 70 L122 70 L122 82 L136 82 L136 70 L150 70 L150 160 Z" fill="#d9c08a"/>
+<path d="M86 160 L86 128 Q100 112 114 128 L114 160 Z" fill="#a0653a"/>
+<rect x="66" y="98" width="14" height="18" rx="3" fill="#33333f"/><rect x="120" y="98" width="14" height="18" rx="3" fill="#33333f"/>
+<path d="M100 70 L100 34" /><path d="M100 34 L126 42 L100 50 Z" fill="#e8423f"/>
+</g></svg>

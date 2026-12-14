@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>Animali</title>
+<circle cx="100" cy="100" r="100" fill="#ffe0b8"/>
+<g stroke="#33333f" stroke-width="6" stroke-linejoin="round" fill="#a0653a">
+<path d="M100 98 Q128 98 140 126 Q148 150 124 152 Q112 152 100 146 Q88 152 76 152 Q52 150 60 126 Q72 98 100 98 Z"/>
+<ellipse cx="62" cy="88" rx="13" ry="17" transform="rotate(-20 62 88)"/>
+<ellipse cx="86" cy="62" rx="13" ry="18"/>
+<ellipse cx="114" cy="62" rx="13" ry="18"/>
+<ellipse cx="138" cy="88" rx="13" ry="17" transform="rotate(20 138 88)"/>
+</g></svg>

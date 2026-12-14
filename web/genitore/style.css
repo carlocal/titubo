@@ -128,8 +128,6 @@ input.code { font-size: 1.8rem; letter-spacing: .4rem; text-align: center; }
 .tvp-row { display: flex; gap: 8px; overflow-x: auto; padding: 4px 10px 6px; }
 .tvp-tile { flex: 0 0 auto; width: 64px; background: none; border: 0; padding: 0; text-align: center; cursor: pointer; color: #2a2440; }
 .tvp-tile img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.15); }
-.tvp-tile.series { width: 104px; }
-.tvp-tile.series img { width: 96px; border-radius: 10px; }
 .tvp-tile span, .tvp-card span { display: block; font-size: .6rem; font-weight: 600; line-height: 1.15; margin-top: 2px; max-height: 2.3em; overflow: hidden; }
 .tvp-body { overflow-y: auto; flex: 1; }
 .tvp-card { flex: 0 0 auto; width: 92px; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 0 #e8d9c4; }
@@ -138,3 +136,37 @@ input.code { font-size: 1.8rem; letter-spacing: .4rem; text-align: center; }
 .tvp-msg { padding: 10px; font-size: .8rem; }
 .channel-head .btn { flex: 0 0 auto; }
 .home-box { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; }
+
+/* Serie in home: stesso cerchio dei canali, con la scritta SERIE in cima */
+.tvp-tile { position: relative; }
+.tvp-kind { position: absolute; top: -2px; left: 50%; transform: translateX(-50%); background: #ff0000; color: #fff; font-size: .45rem; letter-spacing: .12em; padding: 0 4px; border-radius: 6px; text-transform: uppercase; }
+/* Scelta del logo di una serie */
+.logo-pick { width: 100%; margin-top: .2rem; }
+.logo-pick summary { cursor: pointer; display: flex; align-items: center; gap: .4rem; font-size: .85rem; list-style: none; }
+.logo-pick summary::-webkit-details-marker { display: none; }
+.logo-now { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); }
+.logo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: .4rem; margin-top: .5rem; }
+.logo-opt { background: none; border: 2px solid transparent; border-radius: 12px; padding: .25rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; color: inherit; }
+.logo-opt img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.logo-opt span { font-size: .65rem; line-height: 1.1; text-align: center; }
+.logo-opt.active { border-color: var(--red); }
+/* PC e schermi larghi: menu a sinistra, contenuto al centro, anteprima della TV sempre visibile a destra */
+.side { display: none; }
+@media (min-width: 1000px) {
+  #v-main.active { display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(380px, 460px); column-gap: 1.5rem;
+    grid-template-areas: "top top top" "tabs profiles side" "tabs main side"; grid-template-rows: auto auto 1fr;
+    max-width: 1500px; margin: 0 auto; padding: 0 1.5rem; }
+  #v-main .top { grid-area: top; padding: 1rem 0 .5rem; }
+  #v-main .profiles-bar { grid-area: profiles; padding: .4rem 0 .6rem; }
+  #v-main main { grid-area: main; padding: 0 0 3rem; max-width: none; margin: 0; }
+  #v-main .tabs { grid-area: tabs; position: sticky; top: 1rem; align-self: start; flex-direction: column; gap: .3rem;
+    background: transparent; border: 0; padding: 0; }
+  #v-main .tab { flex-direction: row; justify-content: flex-start; gap: .7rem; padding: .7rem 1rem; border-radius: 12px; font-size: 1.25rem; }
+  #v-main .tab span { font-size: 1rem; }
+  #v-main .tab.active { background: var(--card); }
+  .side { display: block; grid-area: side; position: sticky; top: 1rem; align-self: start; }
+  .side h3 { margin-top: .4rem; }
+  .side .tvp-tile { width: 84px; } .side .tvp-tile img { width: 72px; height: 72px; }
+  .side .tvp-card { width: 120px; } .side .tvp-card img { width: 120px; height: 68px; }
+  .side .tvp-kind { font-size: .55rem; }
+}

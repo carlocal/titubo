@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>Racconti</title>
+<circle cx="100" cy="100" r="100" fill="#ffd8c8"/>
+<g stroke="#33333f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M100 66 Q76 52 40 58 L40 146 Q76 140 100 154 Q124 140 160 146 L160 58 Q124 52 100 66 Z" fill="#fff"/>
+<path d="M100 66 L100 154" fill="none"/>
+<path d="M54 80 Q72 76 88 82 M54 98 Q72 94 88 100 M54 116 Q72 112 88 118 M112 82 Q128 76 146 80 M112 100 Q128 94 146 98" fill="none" stroke-width="4" stroke="#9aa4b8"/>
+<path d="M134 40 L138 52 L150 52 L140 60 L144 72 L134 64 L124 72 L128 60 L118 52 L130 52 Z" fill="#ffd23f" stroke-width="4"/>
+</g></svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>Geografia</title>
+<circle cx="100" cy="100" r="100" fill="#ffe8a8"/>
+<g stroke="#33333f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="100" cy="100" r="60" fill="#5bb8f0"/>
+<path d="M58 78 Q70 62 88 66 Q98 76 90 88 Q80 92 82 106 Q74 116 62 108 Q50 96 58 78 Z" fill="#6cc254" stroke-width="5"/>
+<path d="M112 56 Q128 52 142 66 Q150 84 138 92 Q128 88 120 98 Q110 92 112 80 Q104 66 112 56 Z" fill="#6cc254" stroke-width="5"/>
+<path d="M104 126 Q120 120 130 130 Q132 146 116 154 Q104 150 104 126 Z" fill="#6cc254" stroke-width="5"/>
+<path d="M40 100 L160 100 M100 40 Q70 100 100 160 M100 40 Q130 100 100 160" fill="none" stroke-width="3" opacity=".55"/>
+</g></svg>

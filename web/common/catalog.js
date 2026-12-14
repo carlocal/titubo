@@ -141,7 +141,7 @@
         var ids = await this._playlistIds(approved[s].id, errors);
         var vis = R.visibleVideos(await this._videos(ids, errors), p);
         // "label": il nome scelto dal genitore (se l'ha rinominata); altrimenti quello di YouTube.
-        if (vis.length) series.push({ id: approved[s].id, title: approved[s].label || approved[s].title, thumb: approved[s].thumb, home: !!approved[s].home, videos: vis });
+        if (vis.length) series.push({ id: approved[s].id, title: approved[s].label || approved[s].title, thumb: approved[s].thumb, home: !!approved[s].home, theme: approved[s].theme || "", videos: vis });
       }
       var singleIds = (ch.videos || []).map(function (v) { return v.id; });
       var extra = R.visibleVideos(await this._videos(singleIds, errors), p);
@@ -155,6 +155,15 @@
     return { builtAt: this.now(), channels: channels, videos: videos, errors: errors };
   };
 
+  // Loghi pronti per le serie mostrate in home (disegni in common/themes, nomi in i18n "theme.<id>").
+  var SERIES_THEMES = ["tech", "vehicles", "science", "sport", "geography", "curiosity", "art",
+    "music", "animals", "space", "history", "cooking", "nature", "stories"];
+
+  /** Immagine del logo a tema (le pagine di TV e telefono stanno entrambe un livello sotto la radice). */
+  function themeImage(theme) {
+    return SERIES_THEMES.indexOf(theme) >= 0 ? "../common/themes/" + theme + ".svg" : "";
+  }
+
   /**
    * I riquadri della home della TV. Di base un canale = un riquadro con tutte le sue serie.
    * Una serie con "Mostra in home" diventa un riquadro a sé (con la sua immagine); il canale resta
@@ -166,7 +175,7 @@
     (channels || []).forEach(function (c) {
       var rest = [];
       c.series.forEach(function (s) {
-        if (s.home) tiles.push({ id: "sr:" + s.id, kind: "series", title: s.title, thumb: s.thumb, series: [s], extra: [] });
+        if (s.home) tiles.push({ id: "sr:" + s.id, kind: "series", title: s.title, thumb: themeImage(s.theme) || s.thumb, series: [s], extra: [] });
         else rest.push(s);
       });
       if (rest.length || c.extra.length) {
@@ -176,5 +185,6 @@
     return tiles;
   }
 
-  root.TuboCatalog = { LocalCache: LocalCache, CatalogBuilder: CatalogBuilder, homeTiles: homeTiles };
+  root.TuboCatalog = { LocalCache: LocalCache, CatalogBuilder: CatalogBuilder, homeTiles: homeTiles,
+    SERIES_THEMES: SERIES_THEMES, themeImage: themeImage };
 })(window);

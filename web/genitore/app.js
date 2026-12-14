@@ -10,6 +10,7 @@
   const T = (key, vars) => I.t(key, vars);
   const SAVE_DELAY_MS = 600;
   const PREVIEW_VIDEOS = 50;
+  const WIDE = window.matchMedia("(min-width: 1000px)"); // PC: menu a sinistra e anteprima della TV a destra
   const AVATARS = ["🦊", "🐼", "🦁", "🐸", "🐵", "🦄", "🐯", "🐨", "🐙", "🦖", "🐰", "🐧"];
 
   const $ = (id) => document.getElementById(id);
@@ -74,6 +75,8 @@
       this.openChannelId = null;
       this.searchResults = null;
       this.saveTimer = null;
+      const onWide = () => { if (this.family && this.yt) this.renderSide(); };
+      if (WIDE.addEventListener) WIDE.addEventListener("change", onWide); else WIDE.addListener(onWide);
     }
 
     // --- Accesso --- //
@@ -234,6 +237,7 @@
         try {
           await this.store.saveFamily(this.family);
           this.toast(message || T("p.saved"));
+          this.renderSide();
         } catch (e) {
           // Token scaduto (dura un'ora): si riaccede e il salvataggio riparte da solo.
           if (e.status === 401) { this.pendingSave = true; return this.showLogin(T("s.sessionExpired")); }
@@ -273,6 +277,7 @@
       if (this.tab === "history") main.appendChild(this.viewHistory());
       if (this.tab === "tv") main.appendChild(this.viewTv());
       if (this.tab === "preview") main.appendChild(this.viewPreview());
+      this.renderSide();
     }
 
     renderProfilesBar() {
@@ -387,7 +392,8 @@
         h("img", { class: "thumb", src: pl.thumb, alt: "" }),
         h("div", { class: "grow" }, h("div", { class: "title" }, pl.title),
           h("div", { class: "muted small" }, T("p.seriesBy", { ch: pl.channelTitle || "", n: pl.count })),
-          approved ? this.homeToggle(c, approved) : null),
+          approved ? this.homeToggle(c, approved, () => this.render()) : null,
+          approved && approved.home ? this.logoPicker(approved, () => this.render()) : null),
         approved ? h("span", { class: "muted" }, T("p.added"))
           : h("button", { class: "btn small primary", onclick: () => this.addSeries(pl) }, T("p.approve")));
     }
@@ -410,13 +416,34 @@
     }
 
     /** Il tastino "Mostra in home": la serie compare in home sulla TV con la sua immagine, invece che dentro il canale. */
-    homeToggle(c, s) {
+    homeToggle(c, s, after) {
       return h("label", { class: "home-toggle" },
         h("input", { type: "checkbox", checked: !!s.home, onchange: (ev) => {
           s.home = ev.target.checked;
           this.save(T(s.home ? "p.homeOn" : "p.homeOff", { t: shownName(s), ch: shownName(c) }));
+          if (after) after();
         } }),
         " " + T("p.showInHome"));
+    }
+
+    /** Il logo della serie in home: uno dei disegni a tema, oppure la copertina della serie. */
+    logoPicker(s, after) {
+      const C = window.TuboCatalog;
+      const current = C.themeImage(s.theme) || s.thumb;
+      const choose = (theme) => {
+        if (theme) s.theme = theme; else delete s.theme;
+        this.save(T("p.logoChosen", { t: shownName(s), theme: theme ? T("theme." + theme) : T("p.logoCover") }));
+        after();
+      };
+      const option = (theme, img, label) => h("button", {
+        class: "logo-opt" + ((s.theme || "") === theme ? " active" : ""), title: label, onclick: () => choose(theme)
+      }, h("img", { src: img, alt: "" }), h("span", {}, label));
+      return h("details", { class: "logo-pick" },
+        h("summary", {}, h("img", { class: "logo-now", src: current, alt: "" }),
+          T("p.logo") + ": " + (s.theme ? T("theme." + s.theme) : T("p.logoCover"))),
+        h("div", { class: "logo-grid" },
+          option("", s.thumb, T("p.logoCover")),
+          C.SERIES_THEMES.map((t) => option(t, C.themeImage(t), T("theme." + t)))));
     }
 
     /**
@@ -452,7 +479,21 @@
         frame);
     }
 
-    async buildPreview(p, screen) {
+    /** Sul PC: anteprima fissa a destra, aggiornata dopo ogni modifica salvata. */
+    renderSide() {
+      const side = $("side");
+      if (!side) return;
+      side.innerHTML = "";
+      if (!WIDE.matches || this.tab === "preview" || !this.yt) return;
+      const p = this.profile();
+      const screen = h("div", { class: "tvp-screen" }, h("p", { class: "muted tvp-msg" }, T("p.previewLoading")));
+      side.append(h("h3", {}, T("p.previewTitle", { name: p.name })),
+        h("div", { class: "tvp" }, screen, h("div", { class: "tvp-legs" })),
+        h("p", { class: "muted small" }, T("p.sideHelp")));
+      this.buildPreview(p, screen, true);
+    }
+
+    async buildPreview(p, screen, side) {
       if (!this.previewBuilder || this.previewBuilderYt !== this.yt) {
         const C = window.TuboCatalog;
         this.previewBuilder = new C.CatalogBuilder(this.yt, new C.LocalCache(this.storage, "tubo-pc:"), () => Date.now(), 3 * 3600 * 1000);
@@ -466,7 +507,7 @@
         screen.appendChild(h("p", { class: "error tvp-msg" }, e.message));
         return;
       }
-      if (this.tab !== "preview" || this.profile() !== p) return; // nel frattempo si è cambiato schermata
+      if ((!side && this.tab !== "preview") || this.profile() !== p || !screen.isConnected) return; // schermata cambiata nel frattempo
       this.previewHome(p, cat, screen);
     }
 
@@ -488,7 +529,8 @@
       screen.appendChild(h("div", { class: "tvp-row" }, tiles.map((t) => h("button", {
         class: "tvp-tile" + (t.kind === "series" ? " series" : ""),
         onclick: () => this.previewOpen(p, cat, t, screen)
-      }, h("img", { src: t.thumb, alt: "" }), h("span", {}, t.title)))));
+      }, t.kind === "series" ? h("b", { class: "tvp-kind" }, T("tv.seriesBadge")) : null,
+        h("img", { src: t.thumb, alt: "" }), h("span", {}, t.title)))));
     }
 
     previewOpen(p, cat, t, screen) {
@@ -551,7 +593,8 @@
           homeBox.innerHTML = "";
           const s = c.series.find((x) => x.id === pl.id);
           titleEl.textContent = s ? shownName(s) : pl.title;
-          if (s) homeBox.append(this.homeToggle(c, s), this.renameButton(s, paintHome));
+          if (s) homeBox.append(this.homeToggle(c, s, paintHome), this.renameButton(s, paintHome));
+          if (s && s.home) homeBox.append(this.logoPicker(s, paintHome));
         };
         const rowEl = h("div", { class: "item" },
           h("img", { class: "thumb", src: pl.thumb, alt: "" }),

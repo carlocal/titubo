@@ -364,8 +364,9 @@
     var chans = this.homeTiles().map(function (c) {
       var tile = el("div", "tile focusable" + (c.kind === "series" ? " series-tile" : ""));
       tile.setAttribute("data-key", "ch:" + c.id);
-      // Canale: immagine rotonda. Serie: la sua copertina, rettangolare con gli angoli arrotondati.
-      var img = el("img", c.kind === "series" ? "round series" : "round");
+      // Canali e serie hanno lo stesso cerchio; sulle serie c'è la scritta "SERIE" e il logo a tema (o la copertina).
+      if (c.kind === "series") tile.appendChild(el("div", "kind", T("tv.seriesBadge")));
+      var img = el("img", "round");
       img.src = c.thumb;
       img.alt = "";
       tile.appendChild(img);
