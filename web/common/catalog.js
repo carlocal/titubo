@@ -140,7 +140,8 @@
       for (var s = 0; s < approved.length; s++) {
         var ids = await this._playlistIds(approved[s].id, errors);
         var vis = R.visibleVideos(await this._videos(ids, errors), p);
-        if (vis.length) series.push({ id: approved[s].id, title: approved[s].title, thumb: approved[s].thumb, home: !!approved[s].home, videos: vis });
+        // "label": il nome scelto dal genitore (se l'ha rinominata); altrimenti quello di YouTube.
+        if (vis.length) series.push({ id: approved[s].id, title: approved[s].label || approved[s].title, thumb: approved[s].thumb, home: !!approved[s].home, videos: vis });
       }
       var singleIds = (ch.videos || []).map(function (v) { return v.id; });
       var extra = R.visibleVideos(await this._videos(singleIds, errors), p);
@@ -148,7 +149,7 @@
       series.concat([{ videos: extra }]).forEach(function (sr) {
         sr.videos.forEach(function (v) { byId[v.id] = v; });
       });
-      channels.push({ id: ch.id, title: ch.title, thumb: ch.thumb, series: series, extra: extra });
+      channels.push({ id: ch.id, title: ch.label || ch.title, thumb: ch.thumb, series: series, extra: extra });
     }
     var videos = Object.keys(byId).map(function (k) { return byId[k]; });
     return { builtAt: this.now(), channels: channels, videos: videos, errors: errors };

@@ -31,6 +31,22 @@
     return e;
   }
 
+  /**
+   * Le serie di un canale con quelle già abilitate in cima (nei canali enormi si perderebbero).
+   * Le abilitate che YouTube non ha restituito (oltre le prime 500) si aggiungono dai dati salvati.
+   */
+  function seriesApprovedFirst(lists, approved) {
+    const on = new Set(approved.map((s) => s.id));
+    const seen = new Set(lists.map((pl) => pl.id));
+    const missing = approved.filter((s) => !seen.has(s.id)).map((s) => ({ id: s.id, title: s.title, thumb: s.thumb, count: null }));
+    return missing.concat(lists.filter((pl) => on.has(pl.id)), lists.filter((pl) => !on.has(pl.id)));
+  }
+
+  /** Il nome che si vede sulla TV: quello scelto dal genitore, o quello di YouTube. */
+  function shownName(x) {
+    return x.label || x.title;
+  }
+
   /** Quante serie del canale compaiono in home da sole, sulla TV. */
   function homeCount(c) {
     return (c.series || []).filter((s) => s.home).length;
@@ -256,6 +272,7 @@
       if (this.tab === "profile") main.appendChild(this.viewProfile());
       if (this.tab === "history") main.appendChild(this.viewHistory());
       if (this.tab === "tv") main.appendChild(this.viewTv());
+      if (this.tab === "preview") main.appendChild(this.viewPreview());
     }
 
     renderProfilesBar() {
@@ -322,7 +339,7 @@
       p.channels.forEach((c) => {
         approved.appendChild(h("button", { class: "item", onclick: () => { this.openChannelId = c.id; this.render(); } },
           h("img", { class: "avatar", src: c.thumb, alt: "" }),
-          h("div", { class: "grow" }, h("div", { class: "title" }, c.title),
+          h("div", { class: "grow" }, h("div", { class: "title" }, shownName(c)),
             h("div", { class: "muted" }, T("p.channelStats", { s: c.series.length, v: c.videos.length }) +
               (homeCount(c) ? " · " + T("p.inHomeCount", { n: homeCount(c) }) : ""))),
           h("span", { class: "chev" }, "›")));
@@ -397,9 +414,95 @@
       return h("label", { class: "home-toggle" },
         h("input", { type: "checkbox", checked: !!s.home, onchange: (ev) => {
           s.home = ev.target.checked;
-          this.save(T(s.home ? "p.homeOn" : "p.homeOff", { t: s.title, ch: c.title }));
+          this.save(T(s.home ? "p.homeOn" : "p.homeOff", { t: shownName(s), ch: shownName(c) }));
         } }),
         " " + T("p.showInHome"));
+    }
+
+    /**
+     * "Rinomina": il nome con cui canale o serie compaiono sulla TV. Vuoto = torna il nome di YouTube.
+     * @param {object} x canale o serie del profilo (title = nome YouTube, label = nome scelto)
+     */
+    rename(x, after) {
+      const v = prompt(T("p.renamePrompt", { t: x.title }), shownName(x));
+      if (v === null) return;
+      const name = v.trim();
+      if (name && name !== x.title) x.label = name; else delete x.label;
+      this.save(T("p.renamed", { t: shownName(x) }));
+      if (after) after(); else this.render();
+    }
+
+    renameButton(x, after) {
+      return h("button", { class: "btn small ghost", onclick: (ev) => { ev.stopPropagation(); this.rename(x, after); } }, T("p.rename"));
+    }
+
+    // --- Anteprima della TV --- //
+    /**
+     * Mostra, in una "TV" disegnata, quello che vede il bambino: stessi riquadri e stesse righe
+     * dell'app TV (stesso catalogo, stesse regole: bloccati, Shorts, nomi scelti, serie in home).
+     */
+    viewPreview() {
+      const p = this.profile();
+      const screen = h("div", { class: "tvp-screen" }, h("p", { class: "muted tvp-msg" }, T("p.previewLoading")));
+      const frame = h("div", { class: "tvp" }, screen, h("div", { class: "tvp-legs" }));
+      this.buildPreview(p, screen);
+      return h("div", {},
+        h("h2", {}, T("p.previewTitle", { name: p.name })),
+        h("p", { class: "muted small" }, T("p.previewHelp", { name: p.name })),
+        frame);
+    }
+
+    async buildPreview(p, screen) {
+      if (!this.previewBuilder || this.previewBuilderYt !== this.yt) {
+        const C = window.TuboCatalog;
+        this.previewBuilder = new C.CatalogBuilder(this.yt, new C.LocalCache(this.storage, "tubo-pc:"), () => Date.now(), 3 * 3600 * 1000);
+        this.previewBuilderYt = this.yt;
+      }
+      let cat;
+      try {
+        cat = await this.previewBuilder.build(p);
+      } catch (e) {
+        screen.innerHTML = "";
+        screen.appendChild(h("p", { class: "error tvp-msg" }, e.message));
+        return;
+      }
+      if (this.tab !== "preview" || this.profile() !== p) return; // nel frattempo si è cambiato schermata
+      this.previewHome(p, cat, screen);
+    }
+
+    previewTop(p, title, onBack) {
+      return h("div", { class: "tvp-top" },
+        onBack ? h("button", { class: "tvp-back", onclick: onBack }, "‹") : h("img", { class: "tvp-logo", src: "../common/logo.svg", alt: "" }),
+        h("span", { class: "tvp-brand" }, title),
+        h("span", { class: "tvp-spacer" }),
+        onBack ? null : h("span", { class: "tvp-chip" }, "🔍"),
+        onBack ? null : h("span", { class: "tvp-chip" }, (p.avatar || "🙂") + " " + p.name));
+    }
+
+    previewHome(p, cat, screen) {
+      const tiles = window.TuboCatalog.homeTiles(cat.channels);
+      screen.innerHTML = "";
+      screen.appendChild(this.previewTop(p, T("app.name")));
+      if (!tiles.length) { screen.appendChild(h("p", { class: "tvp-msg" }, T("tv.empty"))); return; }
+      screen.appendChild(h("div", { class: "tvp-row-title" }, T("tv.yourChannels")));
+      screen.appendChild(h("div", { class: "tvp-row" }, tiles.map((t) => h("button", {
+        class: "tvp-tile" + (t.kind === "series" ? " series" : ""),
+        onclick: () => this.previewOpen(p, cat, t, screen)
+      }, h("img", { src: t.thumb, alt: "" }), h("span", {}, t.title)))));
+    }
+
+    previewOpen(p, cat, t, screen) {
+      screen.innerHTML = "";
+      screen.appendChild(this.previewTop(p, t.title, () => this.previewHome(p, cat, screen)));
+      const body = h("div", { class: "tvp-body" });
+      const rowOf = (title, videos) => {
+        body.appendChild(h("div", { class: "tvp-row-title" }, title));
+        body.appendChild(h("div", { class: "tvp-row" }, videos.map((v) => h("div", { class: "tvp-card" },
+          h("img", { src: v.thumb, alt: "" }), h("span", {}, v.title)))));
+      };
+      t.series.forEach((s) => rowOf(s.title, s.videos));
+      if (t.extra.length) rowOf(T("tv.picked"), t.extra);
+      screen.appendChild(body);
     }
 
     viewChannel() {
@@ -412,7 +515,10 @@
 
       return h("div", {},
         h("button", { class: "link back", onclick: () => { this.openChannelId = null; this.render(); } }, T("p.allChannels")),
-        h("div", { class: "channel-head" }, h("img", { class: "avatar big", src: c.thumb, alt: "" }), h("h2", {}, c.title)),
+        h("div", { class: "channel-head" }, h("img", { class: "avatar big", src: c.thumb, alt: "" }),
+          h("div", { class: "grow" }, h("h2", {}, shownName(c)),
+            c.label ? h("div", { class: "muted small" }, T("p.originalName", { t: c.title })) : null),
+          this.renameButton(c)),
         h("h3", {}, T("p.series")),
         h("p", { class: "muted small" }, T("p.seriesHelp")),
         seriesBox,
@@ -434,26 +540,33 @@
         return;
       }
       box.innerHTML = "";
+      lists = seriesApprovedFirst(lists, c.series);
       if (!lists.length) box.appendChild(h("p", { class: "muted" }, T("p.noSeries")));
       lists.forEach((pl) => {
         const on = c.series.some((s) => s.id === pl.id);
         const episodes = h("div", { class: "episodes" });
         const homeBox = h("div", { class: "home-box" });
+        const titleEl = h("div", { class: "title" });
         const paintHome = () => {
           homeBox.innerHTML = "";
           const s = c.series.find((x) => x.id === pl.id);
-          if (s) homeBox.appendChild(this.homeToggle(c, s));
+          titleEl.textContent = s ? shownName(s) : pl.title;
+          if (s) homeBox.append(this.homeToggle(c, s), this.renameButton(s, paintHome));
         };
         const rowEl = h("div", { class: "item" },
           h("img", { class: "thumb", src: pl.thumb, alt: "" }),
           h("div", { class: "grow" },
             h("button", { class: "plain", onclick: () => this.toggleEpisodes(pl, episodes) },
-              h("div", { class: "title" }, pl.title), h("div", { class: "muted" }, T("p.seriesCount", { n: pl.count }))),
+              titleEl, h("div", { class: "muted" }, pl.count === null ? "" : T("p.seriesCount", { n: pl.count }))),
             homeBox),
           toggle(on, (checked) => {
             const old = c.series.find((s) => s.id === pl.id);
             c.series = c.series.filter((s) => s.id !== pl.id);
-            if (checked) c.series.push({ id: pl.id, title: pl.title, thumb: pl.thumb, home: !!(old && old.home) });
+            if (checked) {
+              const s = { id: pl.id, title: pl.title, thumb: pl.thumb, home: !!(old && old.home) };
+              if (old && old.label) s.label = old.label;
+              c.series.push(s);
+            }
             this.save(T(checked ? "p.seriesOn" : "p.seriesOff", { t: pl.title }));
             paintHome();
           }));

@@ -113,3 +113,28 @@ input.code { font-size: 1.8rem; letter-spacing: .4rem; text-align: center; }
 .home-toggle { display: inline-flex; align-items: center; gap: .3rem; font-size: .85rem; margin-top: .3rem; color: var(--ink); cursor: pointer; }
 .home-toggle input { width: 1.1rem; height: 1.1rem; accent-color: var(--red); margin: 0; }
 .item .plain { width: 100%; color: inherit; font: inherit; }
+
+/* Anteprima della TV: una piccola TV con i colori dell'app dei bambini */
+.tvp { background: #ff0033; border: 3px solid #33333f; border-radius: 18px; padding: 10px; margin: .6rem 0 1.4rem; position: relative; }
+.tvp-legs { position: absolute; left: 12%; right: 12%; bottom: -12px; height: 12px; border-left: 4px solid #33333f; border-right: 4px solid #33333f; }
+.tvp-screen { background: #fff6e9; color: #2a2440; border: 3px solid #33333f; border-radius: 10px; aspect-ratio: 16 / 9; overflow: hidden; display: flex; flex-direction: column; }
+.tvp-top { display: flex; align-items: center; gap: 6px; padding: 6px 8px; }
+.tvp-logo { width: 22px; height: 22px; }
+.tvp-brand { font-weight: 700; font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tvp-spacer { flex: 1; }
+.tvp-chip { background: #fff; border-radius: 999px; padding: 1px 7px; font-size: .65rem; box-shadow: 0 1px 0 #e8d9c4; white-space: nowrap; }
+.tvp-back { background: #fff; border: 0; border-radius: 999px; width: 22px; height: 22px; font-size: 1rem; line-height: 1; cursor: pointer; color: #2a2440; }
+.tvp-row-title { font-weight: 700; font-size: .7rem; padding: 2px 10px; }
+.tvp-row { display: flex; gap: 8px; overflow-x: auto; padding: 4px 10px 6px; }
+.tvp-tile { flex: 0 0 auto; width: 64px; background: none; border: 0; padding: 0; text-align: center; cursor: pointer; color: #2a2440; }
+.tvp-tile img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.15); }
+.tvp-tile.series { width: 104px; }
+.tvp-tile.series img { width: 96px; border-radius: 10px; }
+.tvp-tile span, .tvp-card span { display: block; font-size: .6rem; font-weight: 600; line-height: 1.15; margin-top: 2px; max-height: 2.3em; overflow: hidden; }
+.tvp-body { overflow-y: auto; flex: 1; }
+.tvp-card { flex: 0 0 auto; width: 92px; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 0 #e8d9c4; }
+.tvp-card img { width: 92px; height: 52px; object-fit: cover; display: block; }
+.tvp-card span { padding: 2px 4px 3px; font-weight: 500; }
+.tvp-msg { padding: 10px; font-size: .8rem; }
+.channel-head .btn { flex: 0 0 auto; }
+.home-box { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; }

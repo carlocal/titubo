@@ -65,6 +65,20 @@
     eq(H([geo, priv, mix]).map((t) => t.kind + ":" + t.id), ["channel:UCgeo", "series:sr:PLart", "series:sr:PLh", "channel:UCmix"]);
     eq(H([mix])[1].series.map((s) => s.id), ["PLk"], "nel canale restano solo le altre serie");
     eq(H([priv])[0].thumb, "t", "il riquadro della serie usa la sua immagine");
+    const two = { id: "UCbig", title: "Grande", thumb: "b", extra: [],
+      series: [{ id: "PL1", title: "Uno", home: true, videos: v }, { id: "PL2", title: "Due", home: true, videos: v }] };
+    eq(H([two]).map((t) => t.id), ["sr:PL1", "sr:PL2"], "due serie dello stesso canale = due riquadri, e niente canale");
+  });
+
+  test("nomi scelti dal genitore per canali e serie arrivano sulla TV", async () => {
+    const yt = new window.TuboYouTube.FakeYouTubeClient();
+    const ch = (await yt.findChannels("scienza"))[0];
+    const pls = await yt.listPlaylists(ch.id);
+    const b = new window.TuboCatalog.CatalogBuilder(yt, new window.TuboCatalog.LocalCache(new MemoryStorage(), "t:"), () => 1, 1000);
+    const cat = await b.build({ channels: [{ id: ch.id, title: ch.title, label: "Scienza!", thumb: ch.thumb,
+      series: [{ id: pls[0].id, title: pls[0].title, label: "Cucina", thumb: pls[0].thumb }], videos: [] }], blocked: [], shortsMaxSeconds: 0 });
+    eq(cat.channels[0].title, "Scienza!");
+    eq(cat.channels[0].series[0].title, "Cucina");
   });
 
   test("ricerca per serie: per link (list=) o per nome, con il canale di appartenenza", async () => {
