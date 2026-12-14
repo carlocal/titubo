@@ -523,6 +523,13 @@
           h("label", { class: "field" }, T("p.shortsField"),
             h("input", { type: "number", min: 0, max: 600, value: p.shortsMaxSeconds, onchange: (ev) => { p.shortsMaxSeconds = Math.max(0, Number(ev.target.value) || 0); this.save(); } })),
           h("p", { class: "muted small" }, T("p.shortsHelp"))),
+        h("div", { class: "card" },
+          h("b", {}, T("p.endCut")),
+          h("label", { class: "field" }, T("p.endCutField"),
+            h("select", { onchange: (ev) => { p.endCutSec = Number(ev.target.value) || 0; this.save(); } },
+              R.END_CUT_CHOICES.map((s) => h("option", { value: s, selected: s === R.withDefaults(p).endCutSec ? "selected" : null },
+                s ? T("p.endCutSec", { n: s }) : T("p.endCutOff"))))),
+          h("p", { class: "muted small" }, T("p.endCutHelp"))),
         h("h3", {}, T("p.blockedTitle")), blocked,
         this.family.config.profiles.length > 1
           ? h("button", { class: "btn danger", onclick: () => this.deleteProfile() }, T("p.deleteProfile", { name: p.name })) : null);

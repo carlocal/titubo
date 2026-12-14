@@ -336,6 +336,7 @@
   // --- Catalogo --- //
   TvApp.prototype.rebuild = async function () {
     this.catalog = await this.builder.build(this.profile);
+    this.otherCatalogs = {}; // quelli degli altri bambini (per la ricerca) si rifanno quando servono
     this.needsRebuild = false;
     if (this.catalog.errors.length && window.console) console.warn("Catalogo:", this.catalog.errors);
   };
@@ -430,8 +431,65 @@
         kb.appendChild(key);
       });
     }
+    this.searchWho = {}; // all'inizio si cerca nei video di tutti i bambini
+    this.profiles().forEach(function (p) { self.searchWho[p.id] = true; });
+    this.renderSearchWho();
+    this.loadOtherCatalogs();
     this.renderSearch();
     this.show("search", "k:A");
+  };
+
+  /** Le spunte dei bambini (solo se sono più di uno): OK toglie o rimette un bambino dalla ricerca. */
+  TvApp.prototype.renderSearchWho = function () {
+    var self = this, box = $("search-who"), list = this.profiles();
+    box.innerHTML = "";
+    if (list.length < 2) return;
+    box.appendChild(el("div", "who-label", T("tv.searchWho")));
+    list.forEach(function (p) {
+      var chip = el("div", "chip who focusable");
+      chip.setAttribute("data-key", "who:" + p.id);
+      var paint = function () {
+        var on = !!self.searchWho[p.id];
+        chip.classList.toggle("on", on);
+        chip.textContent = "";
+        chip.appendChild(el("span", "tick", on ? "✓" : ""));
+        chip.appendChild(document.createTextNode((p.avatar || "🙂") + " " + p.name));
+      };
+      chip._onEnter = function () {
+        self.searchWho[p.id] = !self.searchWho[p.id];
+        paint();
+        self.renderSearch();
+      };
+      paint();
+      box.appendChild(chip);
+    });
+  };
+
+  /** I cataloghi degli altri bambini, per la ricerca: si preparano in sottofondo e restano in memoria. */
+  TvApp.prototype.loadOtherCatalogs = function () {
+    var self = this;
+    this.otherCatalogs = this.otherCatalogs || {};
+    this.profiles().forEach(function (p) {
+      if (p.id === self.profile.id || self.otherCatalogs[p.id]) return;
+      self.otherCatalogs[p.id] = { videos: [] };
+      self.builder.build(R.withDefaults(p)).then(function (cat) {
+        self.otherCatalogs[p.id] = cat;
+        if (self.screen === "search") self.renderSearch();
+      }).catch(function () { delete self.otherCatalogs[p.id]; });
+    });
+  };
+
+  /** I video dei bambini spuntati, senza doppioni. */
+  TvApp.prototype.searchPool = function () {
+    var self = this, seen = {}, out = [];
+    this.profiles().forEach(function (p) {
+      if (self.searchWho && self.searchWho[p.id] === false) return;
+      var cat = p.id === self.profile.id ? self.catalog : (self.otherCatalogs || {})[p.id];
+      ((cat && cat.videos) || []).forEach(function (v) {
+        if (!seen[v.id]) { seen[v.id] = true; out.push(v); }
+      });
+    });
+    return out;
   };
 
   TvApp.prototype.typeKey = function (k) {
@@ -449,7 +507,7 @@
     else q.appendChild(el("span", "placeholder", T("tv.searchPlaceholder")));
     res.innerHTML = "";
     if (!this.query.trim()) return;
-    var found = R.searchVideos(this.catalog.videos, this.query).slice(0, SEARCH_MAX_RESULTS);
+    var found = R.searchVideos(this.searchPool(), this.query).slice(0, SEARCH_MAX_RESULTS);
     if (!found.length) res.appendChild(el("p", "msg", T("tv.noResults")));
     found.forEach(function (v) {
       res.appendChild(videoCard(v, "search", self.activity.progress[v.id], function () { self.play(v); }));
@@ -480,6 +538,17 @@
     this.showOverlay(false, 4000);
   };
 
+  var END_FADE_SEC = 2.5; // durata della dissolvenza prima del taglio finale (come la transizione CSS)
+
+  /** Toglie subito la dissolvenza, senza animazione, così il video seguente parte pulito. */
+  function resetFade() {
+    var fade = $("player-fade");
+    fade.style.transition = "none";
+    fade.classList.remove("on");
+    void fade.offsetWidth;
+    fade.style.transition = "";
+  }
+
   TvApp.prototype.sendPlayer = function (msg) {
     msg.tubo = true;
     var w = $("player-frame").contentWindow;
@@ -502,6 +571,13 @@
     if (pl.duration) {
       $("player-fill").style.width = Math.min(100, 100 * pl.time / pl.duration) + "%";
       this.activity.progress[pl.video.id] = { t: Math.floor(pl.time), d: Math.floor(pl.duration), at: Date.now() };
+    }
+    // Negli ultimi secondi YouTube mostra le schede con altri video: la TV sfuma e chiude prima
+    // (quanti secondi lo sceglie il genitore nelle Regole).
+    var cutAt = R.endCutAt(pl.duration, this.profile.endCutSec);
+    if (cutAt !== null && pl.state !== "ended") {
+      if (pl.time >= cutAt) pl.state = "ended";
+      else $("player-fade").classList.toggle("on", pl.time >= cutAt - END_FADE_SEC);
     }
     if (pl.state === "ended") {
       // Fine del video: niente riproduzione automatica e niente suggerimenti di YouTube.
@@ -564,6 +640,7 @@
 
   TvApp.prototype.closePlayer = function (silent) {
     $("player-frame").src = "about:blank";
+    resetFade();
     this.hideOverlay();
     this.player = null;
     this.saveActivity();

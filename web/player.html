@@ -106,7 +106,7 @@
       setInterval(function () {
         if (!yt.getPlayerState) return;
         send({ type: "time", state: STATES[yt.getPlayerState()] || "", time: yt.getCurrentTime(), duration: yt.getDuration() });
-      }, 2000);
+      }, 500); // spesso, per chiudere il video al secondo giusto prima delle schede finali
     };
     var s = document.createElement("script");
     s.src = "https://www.youtube.com/iframe_api";

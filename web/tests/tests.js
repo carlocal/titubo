@@ -56,6 +56,15 @@
     eq(R.visibleVideos([video("a", 300), video("b", 300)], p).map((v) => v.id), ["a"]);
   });
 
+  test("taglio finale: prima delle schede di YouTube, mai sui video corti", () => {
+    eq(R.endCutAt(1269, 20), 1249);
+    eq(R.endCutAt(1269, 0), null);
+    eq(R.endCutAt(50, 20), null);
+    eq(R.endCutAt(0, 20), null);
+    eq(R.withDefaults({}).endCutSec, 20);
+    eq(R.withDefaults({ endCutSec: 0 }).endCutSec, 0);
+  });
+
   test("filtro Shorts per durata, 0 = spento", () => {
     const vids = [video("lungo", 300), video("short", 45)];
     eq(R.visibleVideos(vids, { shortsMaxSeconds: 60 }).map((v) => v.id), ["lungo"]);

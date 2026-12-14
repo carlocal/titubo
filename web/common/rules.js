@@ -8,6 +8,9 @@
 
   // --- Costanti --- //
   var DEFAULT_SHORTS_MAX_SECONDS = 65; // gli Shorts durano fino a 60 s (alcuni 3 min): stima prudente
+  // Le schede finali di YouTube (altri video da guardare) durano al massimo 20 s: la TV si ferma prima.
+  var DEFAULT_END_CUT_SECONDS = 20;
+  var END_CUT_CHOICES = [0, 10, 20];
   var DEFAULT_LIMITS = {
     enabled: false,
     dailyMinutes: 60,
@@ -57,7 +60,8 @@
   // --- Profili --- //
   /** Completa un profilo con i valori di default, senza modificare l'originale. */
   function withDefaults(profile) {
-    var p = Object.assign({ channels: [], blocked: [], shortsMaxSeconds: DEFAULT_SHORTS_MAX_SECONDS }, profile);
+    var p = Object.assign({ channels: [], blocked: [], shortsMaxSeconds: DEFAULT_SHORTS_MAX_SECONDS,
+      endCutSec: DEFAULT_END_CUT_SECONDS }, profile);
     p.limits = Object.assign({}, DEFAULT_LIMITS, p.limits || {});
     p.limits.weekday = Object.assign({}, DEFAULT_LIMITS.weekday, p.limits.weekday || {});
     p.limits.weekend = Object.assign({}, DEFAULT_LIMITS.weekend, p.limits.weekend || {});
@@ -127,8 +131,21 @@
     return { allowed: true, reason: null, remainingSec: Math.max(0, remaining), opensAt: null };
   }
 
+  /**
+   * Secondo a cui la TV chiude il video, prima delle schede finali di YouTube.
+   * Null se non si taglia: taglio a 0, durata sconosciuta o video troppo corto (meno di 3 volte il taglio).
+   */
+  function endCutAt(durationSec, cutSec) {
+    var cut = Number(cutSec) || 0;
+    if (cut <= 0 || !(durationSec > 0) || durationSec < cut * 3) return null;
+    return durationSec - cut;
+  }
+
   root.TuboRules = {
     DEFAULT_SHORTS_MAX_SECONDS: DEFAULT_SHORTS_MAX_SECONDS,
+    DEFAULT_END_CUT_SECONDS: DEFAULT_END_CUT_SECONDS,
+    END_CUT_CHOICES: END_CUT_CHOICES,
+    endCutAt: endCutAt,
     DEFAULT_LIMITS: DEFAULT_LIMITS,
     dayKey: dayKey,
     minutesOf: minutesOf,

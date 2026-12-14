@@ -80,6 +80,8 @@
   <header class="topbar">
     <span class="brand">🔍</span>
     <div class="query" id="search-query"></div>
+    <!-- Con più bambini: in quali video cercare (all'inizio tutti; OK toglie o rimette un bambino) -->
+    <div class="search-who" id="search-who"></div>
   </header>
   <div class="search-layout">
     <div class="keyboard" id="keyboard"></div>
@@ -90,6 +92,8 @@
 <!-- Lettore -->
 <section class="screen" id="s-player">
   <iframe id="player-frame" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <!-- Copre il video negli ultimi secondi, prima che YouTube mostri altri video da guardare -->
+  <div class="player-fade" id="player-fade"></div>
   <div class="player-overlay" id="player-overlay">
     <div class="player-title" id="player-title"></div>
     <div class="player-progress"><div class="fill" id="player-fill"></div></div>
