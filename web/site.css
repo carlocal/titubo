@@ -26,4 +26,5 @@ li { margin-bottom: .6em; }
 .step.wide .shot.tv { width: 100%; order: 3; }
 .step .icons { flex: none; font-size: 2.6rem; width: 150px; text-align: center; }
 @media (max-width: 600px) { .step { flex-direction: column; text-align: center; } .step .shot.tv { width: 100%; } }
+.step .note { font-size: .9rem; margin-top: .5em; } .step .note a { color: var(--red); }
 footer { margin-top: 2.5em; font-size: .9rem; } footer a { color: var(--muted); margin: 0 .6em; }

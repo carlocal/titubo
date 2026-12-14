@@ -35,7 +35,7 @@ YouTube e YouTube Kids scelgono cosa mostrare ai bambini con un algoritmo costru
 
 - Un **account Google** (Gmail).
 - Un **telefono** Android o iPhone.
-- Una **TV**: Android TV / Google TV, oppure Samsung (sulla Samsung l'installazione è più tecnica, vedi sotto).
+- Una **TV**: Android TV / Google TV. **Samsung: per ora solo per chi è pratico di computer** (serve un PC e un certificato Samsung personale, vedi sotto).
 - **Tubotì non è ancora verificato da Google**: Google mostrerà un avviso (si supera con **Continua**, vedi sotto) e per ora accetta al massimo 100 famiglie.
 
 ---
@@ -80,7 +80,9 @@ Quando esce una versione nuova, Tubotì te lo chiede da solo: premi **Installa**
 
 ### Samsung TV (Tizen)
 
-Samsung non permette di installare app fuori dal suo negozio senza un computer: serve la **modalità sviluppatore** e **Tizen Studio** su un PC Windows. È una procedura per persone pratiche: vedi la [guida tecnica](#guida-tecnica-per-chi-installa-da-sé) qui sotto. Una volta installato, Tubotì si aggiorna da solo.
+> ⚠️ **Per ora la Samsung è solo per chi è pratico di computer.** Tubotì non è nel negozio di app Samsung, e Samsung non permette di installare app da fuori in modo semplice.
+
+Serve un PC Windows con **Tizen Studio**, la TV in **modalità sviluppatore** e un **certificato Samsung personale**, legato alla propria TV (ogni famiglia deve crearne uno suo: quello di un'altra TV non funziona). Vedi la [guida tecnica](#guida-tecnica-per-chi-installa-da-sé) qui sotto. Una volta installato, Tubotì si aggiorna da solo.
 
 ---
 

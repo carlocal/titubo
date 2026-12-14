@@ -5,7 +5,7 @@
 # Con -Full crea invece il pacchetto con tutta l'app dentro (serve tizen\config.tv.js).
 #
 # Uso:
-#   powershell -ExecutionPolicy Bypass -File tools\build-tizen.ps1 -TvIp 192.168.1.50
+#   powershell -ExecutionPolicy Bypass -File tools\build-tizen.ps1 -TvIp <indirizzo IP della TV>
 #   powershell -ExecutionPolicy Bypass -File tools\build-tizen.ps1 -AppUrl https://utente.github.io/titubo/ -TvIp ...
 #   powershell -ExecutionPolicy Bypass -File tools\build-tizen.ps1 -Full -TvIp ...
 # Serve Tizen Studio con "Samsung Certificate Extension" e un profilo certificato (vedi README).
