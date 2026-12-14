@@ -19,12 +19,11 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# Due lavori separati (come il modello ufficiale di GitHub): con caricamento e pubblicazione nello
+# stesso lavoro, a volte la pubblicazione non trovava ancora il pacchetto appena caricato.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -52,5 +51,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
