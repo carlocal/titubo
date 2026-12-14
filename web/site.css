@@ -1,0 +1,29 @@
+/* Tubotì - stile della pagina di presentazione (italiano: index.html, inglese: en/index.html). */
+:root { --bg: #fff6e9; --ink: #2a2440; --muted: #6b6380; --red: #e0002b; --card: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1c1a26; --ink: #f2eef8; --muted: #a49cb8; --red: #ff5c7a; --card: #282535; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 16px 16px 64px; text-align: center; }
+.langs { display: flex; justify-content: flex-end; gap: 10px; }
+.langs a { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; color: var(--muted);
+           text-decoration: none; font-size: .9rem; border: 2px solid transparent; }
+.langs a.on { border-color: var(--red); color: var(--ink); font-weight: 600; }
+.langs img { width: auto; height: 18px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+.logo { width: 180px; } h1 { font-size: 2.4rem; margin: .2em 0; } p { color: var(--muted); }
+.btn { display: inline-block; margin: .4em; padding: .8em 1.4em; border-radius: 999px; background: var(--red); color: #fff;
+       text-decoration: none; font-weight: 600; }
+.btn.alt { background: var(--card); color: var(--ink); border: 2px solid var(--muted); }
+ul { text-align: left; display: inline-block; margin: 1.5em 0; }
+li { margin-bottom: .6em; }
+.why { text-align: left; margin: 2.5em 0 1.5em; } .why h2 { font-size: 1.3rem; margin: 1.4em 0 .3em; color: var(--ink); }
+.steps { text-align: left; margin: 2em 0 1em; } .steps > h2 { text-align: center; font-size: 1.5rem; }
+.step { display: flex; gap: 20px; align-items: center; background: var(--card); border-radius: 20px; padding: 18px; margin: 14px 0; }
+.step .num { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff;
+             font-weight: 700; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; }
+.step h3 { margin: 0 0 .2em; font-size: 1.12rem; } .step p { margin: .2em 0; }
+.step .shot { flex: none; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.step .shot.phone { width: 150px; } .step .shot.tv { width: 280px; }
+.step.wide { flex-wrap: wrap; } .step.wide .txt { flex: 1 1 300px; }
+.step.wide .shot.tv { width: 100%; order: 3; }
+.step .icons { flex: none; font-size: 2.6rem; width: 150px; text-align: center; }
+@media (max-width: 600px) { .step { flex-direction: column; text-align: center; } .step .shot.tv { width: 100%; } }
+footer { margin-top: 2.5em; font-size: .9rem; } footer a { color: var(--muted); margin: 0 .6em; }

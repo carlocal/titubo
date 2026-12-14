@@ -1,5 +1,5 @@
 /*
- * TuboTV - test automatici (si aprono nel browser: /tests/). Dati sintetici, nessuna rete.
+ * Tubotì - test automatici (si aprono nel browser: /tests/). Dati sintetici, nessuna rete.
  */
 (function () {
   "use strict";
@@ -289,7 +289,7 @@
         }
         const newId = "f" + (++n);
         if (!url.includes("/upload/")) {
-          // Cartella "TuboTV"
+          // Cartella "Tubotì"
           const meta = JSON.parse(opts.body);
           ok(meta.mimeType === "application/vnd.google-apps.folder");
           files[newId] = { name: meta.name, folder: true };
@@ -299,7 +299,7 @@
         const parts = opts.body.split(/--titubo\w+/).filter((p) => p.includes("{"));
         const meta = JSON.parse(parts[0].slice(parts[0].indexOf("{")).trim());
         const body = parts[1].slice(parts[1].indexOf("\r\n\r\n") + 4).trim();
-        ok(files[meta.parents[0]] && files[meta.parents[0]].folder, "sempre dentro la cartella TuboTV");
+        ok(files[meta.parents[0]] && files[meta.parents[0]].folder, "sempre dentro la cartella Tubotì");
         files[newId] = { name: meta.name, body, parent: meta.parents[0] };
         return res(200, { id: newId });
       }
@@ -353,7 +353,7 @@
     await parent.saveFamily(fam);
     const seen = await tv.loadFamilyAsTv();
     eq(seen.config.youtubeApiKey, "AIza-famiglia");
-    eq(Object.values(g.files).map((f) => f.name), ["TuboTV", "config.json"], "una cartella e un file, niente duplicati");
+    eq(Object.values(g.files).map((f) => f.name), ["Tubotì", "config.json"], "una cartella e un file, niente duplicati");
   });
 
   test("Drive: la cartella col vecchio nome Titubo viene ritrovata e rinominata", async () => {
@@ -364,7 +364,19 @@
     const fam = await parent.loadFamily();
     eq(fam.config.profiles[0].name, "Anna", "dati della vecchia cartella");
     eq(fam.config.youtubeApiKey, "AIza-vecchia");
-    eq(g.files.old.name, "TuboTV", "cartella rinominata");
+    eq(g.files.old.name, "Tubotì", "cartella rinominata");
+    eq(Object.values(g.files).filter((f) => f.folder).length, 1, "nessuna cartella nuova");
+  });
+
+  test("Drive: la cartella col vecchio nome TuboTV viene ritrovata e rinominata", async () => {
+    const { g, parent } = driveStores();
+    g.files.old = { name: "TuboTV", folder: true };
+    g.files.cfg = { name: "config.json", parent: "old",
+      body: JSON.stringify({ config: { profiles: [{ id: "p1", name: "Andy", avatar: "🦊", channels: [] }], youtubeApiKey: "AIza-tubotv" }, updatedAt: 5 }) };
+    const fam = await parent.loadFamily();
+    eq(fam.config.profiles[0].name, "Andy", "dati della vecchia cartella");
+    eq(fam.config.youtubeApiKey, "AIza-tubotv");
+    eq(g.files.old.name, "Tubotì", "cartella rinominata");
     eq(Object.values(g.files).filter((f) => f.folder).length, 1, "nessuna cartella nuova");
   });
 
@@ -438,7 +450,7 @@
     const steps = [];
     const r = await new window.TuboKeySetup.KeySetup("tok", c.fetch, { sleep: async () => {} }).run((n) => steps.push(n));
     eq(r.key, "AIza-nuova");
-    ok(/^tubotv-[a-z0-9]{8}$/.test(r.projectId), r.projectId);
+    ok(/^tuboti-[a-z0-9]{8}$/.test(r.projectId), r.projectId);
     eq(steps, [1, 2, 3, 4]);
     ok(c.seen.some((s) => s.includes("youtube.googleapis.com:enable")));
   });

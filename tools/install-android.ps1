@@ -1,4 +1,4 @@
-# TuboTV - strumenti per costruire l'app Android TV / Google TV, portatili in %LOCALAPPDATA%\tubo-tools:
+# Tuboti - strumenti per costruire l'app Android TV / Google TV, portatili in %LOCALAPPDATA%\tubo-tools:
 #   Java 17 (Eclipse Temurin), Android SDK command-line tools, piattaforma, build-tools, adb.
 #   Con -Emulator anche l'emulatore e un'immagine Google TV per le prove.
 # ESEGUENDOLO ACCETTI la "Android Software Development Kit License Agreement" di Google.

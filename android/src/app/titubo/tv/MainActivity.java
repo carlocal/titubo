@@ -40,7 +40,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 /**
- * TuboTV per Android TV / Google TV.
+ * Tuboti per Android TV / Google TV.
  *
  * Apre l'app pubblicata su GitHub Pages in un WebView e aggiunge ciò che una pagina web non può fare:
  *  - tasto Indietro e tasti multimediali, passati all'app web;
@@ -81,7 +81,7 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
-                // Restiamo dentro TuboTV: niente navigazione verso altri siti nella finestra principale.
+                // Restiamo dentro Tuboti: niente navigazione verso altri siti nella finestra principale.
                 return !req.getUrl().toString().startsWith(appUrl());
             }
 
@@ -255,7 +255,7 @@ public class MainActivity extends Activity {
                 try {
                     HttpURLConnection c = (HttpURLConnection) new URL("https://api.github.com/repos/" + repo + "/releases/latest").openConnection();
                     c.setRequestProperty("Accept", "application/vnd.github+json");
-                    c.setRequestProperty("User-Agent", "TuboTV-AndroidTV");
+                    c.setRequestProperty("User-Agent", "Tuboti-AndroidTV");
                     c.setConnectTimeout(10000);
                     c.setReadTimeout(10000);
                     if (c.getResponseCode() != 200) return;
@@ -299,7 +299,7 @@ public class MainActivity extends Activity {
     private void download(String apkUrl) {
         final DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
         DownloadManager.Request r = new DownloadManager.Request(Uri.parse(apkUrl))
-            .setTitle("TuboTV")
+            .setTitle("Tubot\u00ec")
             .setMimeType("application/vnd.android.package-archive")
             .setDestinationInExternalFilesDir(this, null, "titubo-update.apk");
         downloadId = dm.enqueue(r);

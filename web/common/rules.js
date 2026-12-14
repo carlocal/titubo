@@ -1,5 +1,5 @@
 /*
- * TuboTV - regole pure (nessuna rete, nessun DOM): cosa si vede, ricerca, limiti di tempo.
+ * Tubotì - regole pure (nessuna rete, nessun DOM): cosa si vede, ricerca, limiti di tempo.
  * Scritto in ES2017 senza `?.`, `??` e spread di oggetti: i televisori Samsung 2018-2019
  * hanno un Chromium vecchio (56-63) che non li capisce.
  */

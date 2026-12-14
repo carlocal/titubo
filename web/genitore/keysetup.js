@@ -1,8 +1,8 @@
 /*
- * TuboTV - crea la chiave YouTube della famiglia, nel SUO account Google.
+ * Tubotì - crea la chiave YouTube della famiglia, nel SUO account Google.
  *
  * Con un permesso temporaneo (cloud-platform), al posto del genitore:
- *   1. crea un progetto Google Cloud "TuboTV";
+ *   1. crea un progetto Google Cloud "Tubotì";
  *   2. attiva "YouTube Data API v3";
  *   3. crea una chiave limitata a YouTube;
  *   4. controlla che funzioni.
@@ -87,7 +87,7 @@
   function newProjectId() {
     var chars = "abcdefghijklmnopqrstuvwxyz0123456789", s = "";
     for (var i = 0; i < 8; i++) s += chars[Math.floor(Math.random() * chars.length)];
-    return "tubotv-" + s;
+    return "tuboti-" + s;
   }
 
   /**
@@ -99,7 +99,7 @@
 
     step(1);
     var projectId = newProjectId();
-    var op = await this._call("POST", CRM + "projects", { projectId: projectId, displayName: "TuboTV" });
+    var op = await this._call("POST", CRM + "projects", { projectId: projectId, displayName: "Tuboti" });
     await this._wait(CRM, op);
 
     step(2);
@@ -111,7 +111,7 @@
     step(3);
     var keyResp = await this._retry(async function () {
       var k = await self._call("POST", KEYS + "projects/" + projectId + "/locations/global/keys", {
-        displayName: "TuboTV YouTube",
+        displayName: "Tuboti YouTube",
         restrictions: { apiTargets: [{ service: "youtube.googleapis.com" }] }
       });
       return self._wait(KEYS, k);

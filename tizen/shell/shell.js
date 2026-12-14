@@ -1,5 +1,5 @@
 /*
- * TuboTV - guscio per Samsung TV: apre l'app da GitHub Pages in un riquadro a tutto schermo,
+ * Tubotì - guscio per Samsung TV: apre l'app da GitHub Pages in un riquadro a tutto schermo,
  * registra i tasti multimediali, inoltra i tasti che arrivano qui e chiude l'app su richiesta.
  */
 (function () {

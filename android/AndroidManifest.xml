@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  TuboTV per Android TV e Google TV (stesso sistema: un'unica app per Sony Bravia, Chromecast con
-  Google TV, Philips, TCL e box Android TV). L'app apre TuboTV da GitHub Pages e aggiunge ciò che
+  Tubotì per Android TV e Google TV (stesso sistema: un'unica app per Sony Bravia, Chromecast con
+  Google TV, Philips, TCL e box Android TV). L'app apre Tubotì da GitHub Pages e aggiunge ciò che
   una pagina web non può fare: tasto Indietro, tasti multimediali e un puntatore da telecomando.
   Si costruisce con tools\build-android.ps1 (versionCode/versionName li scrive lo script).
 -->

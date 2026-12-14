@@ -1,5 +1,5 @@
 /*
- * TuboTV - service worker minimo: serve a rendere la pagina installabile su Android.
+ * Tubotì - service worker minimo: serve a rendere la pagina installabile su Android.
  * Prima la rete (così ogni modifica arriva subito), la cache solo se si è offline.
  */
 const CACHE = "tubotv-v3";

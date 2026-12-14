@@ -3,107 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TuboTV – YouTube per bambini, scelto dai genitori</title>
-<meta name="description" content="TuboTV: YouTube per bambini, solo con i canali scelti dai genitori. Sulla TV niente algoritmo e niente suggerimenti inaspettati. Gratis e open source.">
+<title>Tubotì – YouTube per bambini, scelto dai genitori</title>
+<meta name="description" content="Tubotì: YouTube per bambini, solo con i canali scelti dai genitori. Sulla TV niente algoritmo e niente suggerimenti inaspettati. Gratis e open source.">
 <link rel="icon" href="common/logo.svg" type="image/svg+xml">
-<style>
-  :root { --bg: #fff6e9; --ink: #2a2440; --muted: #6b6380; --red: #e0002b; --card: #fff; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #1c1a26; --ink: #f2eef8; --muted: #a49cb8; --red: #ff5c7a; --card: #282535; } }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, "Segoe UI", sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; text-align: center; }
-  img { width: 180px; } h1 { font-size: 2.4rem; margin: .2em 0; } p { color: var(--muted); }
-  .btn { display: inline-block; margin: .4em; padding: .8em 1.4em; border-radius: 999px; background: var(--red); color: #fff;
-         text-decoration: none; font-weight: 600; }
-  .btn.alt { background: var(--card); color: var(--ink); border: 2px solid var(--muted); }
-  ul { text-align: left; display: inline-block; margin: 1.5em 0; }
-  li { margin-bottom: .6em; } li .en { color: var(--muted); font-size: .92em; }
-  .why { text-align: left; margin: 2.5em 0 1.5em; } .why h2 { font-size: 1.3rem; margin: 1.4em 0 .3em; color: var(--ink); }
-  .steps { text-align: left; margin: 2em 0 1em; } .steps > h2 { text-align: center; font-size: 1.5rem; }
-  .step { display: flex; gap: 20px; align-items: center; background: var(--card); border-radius: 20px; padding: 18px; margin: 14px 0; }
-  .step .num { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff;
-               font-weight: 700; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; }
-  .step h3 { margin: 0 0 .2em; font-size: 1.12rem; } .step p { margin: .2em 0; }
-  .step .shot { flex: none; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
-  .step .shot.phone { width: 150px; } .step .shot.tv { width: 280px; }
-  .step.wide { flex-wrap: wrap; } .step.wide .txt { flex: 1 1 300px; }
-  .step.wide .shot.tv { width: 100%; order: 3; }
-  .step .icons { flex: none; font-size: 2.6rem; width: 150px; text-align: center; }
-  @media (max-width: 600px) { .step { flex-direction: column; text-align: center; } .step .shot.tv { width: 100%; } }
-  footer { margin-top: 2.5em; font-size: .9rem; } footer a { color: var(--muted); margin: 0 .6em; }
-</style>
+<link rel="alternate" hreflang="it" href="https://carlocal.github.io/tubotv/">
+<link rel="alternate" hreflang="en" href="https://carlocal.github.io/tubotv/en/">
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
 <main>
-  <img src="common/logo.svg" alt="TuboTV">
-  <h1>TuboTV</h1>
-  <p><b>YouTube per bambini, solo con i canali scelti dai genitori.</b><br>
-     <span lang="en">YouTube for kids, with only the channels chosen by parents.</span></p>
+  <nav class="langs">
+    <a class="on" href="./" lang="it"><img src="common/flag-it.svg" alt="">Italiano</a>
+    <a href="en/" lang="en"><img src="common/flag-gb.svg" alt="">English</a>
+  </nav>
+  <img class="logo" src="common/logo.svg" alt="Tubotì">
+  <h1>Tubotì</h1>
+  <p><b>YouTube per bambini, solo con i canali scelti dai genitori.</b></p>
   <ul>
-    <li>📱 Sul tuo smartphone scegli quali canali e video vedere, e quali no.<br>
-        <span class="en" lang="en">On your smartphone you choose which channels and videos to watch, and which not.</span></li>
-    <li>📺 Sulla TV (Samsung, Android TV, Google TV) i bambini vedono solo quello, senza suggerimenti inaspettati.<br>
-        <span class="en" lang="en">On the TV (Samsung, Android TV, Google TV) kids see only that, with no unexpected suggestions.</span></li>
-    <li>🔒 Gratis e senza server: i dati stanno nel tuo Google Drive.<br>
-        <span class="en" lang="en">Free and serverless: data lives in your Google Drive.</span></li>
+    <li>📱 Sul tuo smartphone scegli quali canali e video vedere, e quali no.</li>
+    <li>📺 Sulla TV (Samsung, Android TV, Google TV) i bambini vedono solo quello, senza suggerimenti inaspettati.</li>
+    <li>🔒 Gratis e senza server: i dati stanno nel tuo Google Drive.</li>
   </ul>
   <section class="steps">
-    <h2>Come funziona <span class="en" lang="en">· How it works</span></h2>
+    <h2>Come funziona</h2>
     <div class="step">
       <div class="num">1</div>
       <div class="icons">📱 📺</div>
       <div>
         <h3>Installa l'app su smartphone e su TV</h3>
         <p>Sul telefono si apre dal browser e si aggiunge alla schermata Home; sulla TV (Samsung, Android TV, Google TV) si collega una volta sola, inquadrando un codice QR.</p>
-        <p class="en" lang="en"><b>Install the app on your smartphone and TV.</b> On the phone it opens in the browser and can be added to the Home screen; the TV (Samsung, Android TV, Google TV) is linked once, by scanning a QR code.</p>
       </div>
     </div>
     <div class="step">
       <div class="num">2</div>
-      <img class="shot phone" src="img/phone-artattack.jpg?v=andy" alt="L'app sul telefono: il canale Art Attack Italiano con le stagioni 5 e 6 accese">
+      <img class="shot phone" src="img/phone-artattack.jpg?v=tuboti" alt="L'app sul telefono: il canale Art Attack Italiano con le stagioni 5 e 6 accese">
       <div>
         <h3>Scegli i contenuti adatti a ogni bambino</h3>
         <p>Per ogni bambino scegli i canali e accendi solo le serie che vuoi mostrare, per esempio le stagioni di <b>Art Attack Italiano</b>.</p>
-        <p class="en" lang="en"><b>Choose the right content for each child.</b> For each child you pick the channels and turn on only the series you want to show, for example the seasons of <b>Art Attack Italiano</b>.</p>
       </div>
     </div>
     <div class="step wide">
       <div class="num">3</div>
-      <img class="shot tv" src="img/tv-artattack.jpg?v=andy" alt="La TV: una pagina semplice con solo il canale Art Attack Italiano">
+      <img class="shot tv" src="img/tv-artattack.jpg?v=tuboti" alt="La TV: una pagina semplice con solo il canale Art Attack Italiano">
       <div class="txt">
         <h3>Guardateli insieme alla TV</h3>
         <p>Sulla TV c'è solo quello che hai scelto: niente suggerimenti inappropriati o inaspettati, niente riproduzione automatica.</p>
-        <p class="en" lang="en"><b>Watch them together on the TV.</b> The TV shows only what you chose: no inappropriate or unexpected suggestions, no autoplay.</p>
       </div>
     </div>
   </section>
   <section class="why">
-    <h2>Perché TuboTV</h2>
+    <h2>Perché Tubotì</h2>
     <p>YouTube e YouTube Kids scelgono cosa mostrare ai bambini con un algoritmo costruito per un obiettivo preciso:
        tenerli davanti allo schermo il più a lungo possibile, massimizzando le visualizzazioni.
        Le anteprime dei video, la scelta dei colori e delle forme, la riproduzione automatica: sono tutte tecniche
        pensate per far crescere i numeri, non per offrire contenuti scelti. Qualsiasi forma di controllo in un sistema
        del genere è effimera: gli youtuber con contenuti acchiappa-bambini saranno sempre premiati
        (e con i contenuti generati con l'AI lo saranno sempre di più).</p>
-    <p><b>TuboTV vuole essere un'alternativa consapevole.</b> Niente video consigliati senza criteri di selezione
+    <p><b>Tubotì vuole essere un'alternativa consapevole.</b> Niente video consigliati senza criteri di selezione
        a monte, niente riproduzione automatica: siamo noi genitori a scegliere i canali della loro TV, con calma e senza di loro,
        e poi li guardiamo insieme. Rompere il meccanismo dei suggerimenti e della corsa alle visualizzazioni è
        necessario per fare scelte consapevoli e restituire al tempo passato davanti alla TV, che speriamo sia sempre
        meno, ragioni più nobili: <b>svago e curiosità</b>.</p>
-    <h2 lang="en">Why TuboTV</h2>
-    <p lang="en">YouTube and YouTube Kids choose what to show children with an algorithm built for one precise goal:
-       keeping them in front of the screen as long as possible, maximising views.
-       Video thumbnails, the choice of colours and shapes, autoplay: they are all techniques designed to push the
-       numbers up, not to offer chosen content. Any form of control in a system like this is short-lived: creators
-       with kid-bait content will always be rewarded (and with AI-generated content, increasingly so).</p>
-    <p lang="en"><b>TuboTV aims to be a mindful alternative.</b> No recommended videos without an upstream selection,
-       no autoplay: we parents choose the channels on their TV, calmly and without them around, and then we watch together.
-       Breaking the cycle of suggestions and the race for views is necessary to make mindful choices and give the
-       time spent in front of the TV, which we hope will keep shrinking, nobler reasons: <b>fun and curiosity</b>.</p>
   </section>
   <div>
-    <a class="btn" href="genitore/">Apri TuboTV · Open TuboTV</a>
+    <a class="btn" href="genitore/">Apri Tubotì</a>
     <a class="btn alt" href="https://github.com/carlocal/tubotv#readme">Guida</a>
-    <a class="btn alt" href="https://github.com/carlocal/tubotv/blob/main/README.en.md">Guide</a>
   </div>
   <footer>
     <a href="privacy.html">Privacy</a>

@@ -1,5 +1,5 @@
 /*
- * TuboTV - accesso a YouTube.
+ * Tubotì - accesso a YouTube.
  *  - YouTubeClient: YouTube Data API v3 (serve una chiave API).
  *  - FakeYouTubeClient: dati finti per provare tutto sul computer senza chiave.
  * Le due classi hanno gli stessi metodi, così il resto dell'app non sa quale sta usando.

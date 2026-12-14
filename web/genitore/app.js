@@ -1,5 +1,5 @@
 /*
- * TuboTV Genitori - pagina per il telefono: canali, serie, video, regole, cronologia, collegamento TV.
+ * Tubotì Genitori - pagina per il telefono: canali, serie, video, regole, cronologia, collegamento TV.
  * Ogni modifica viene salvata subito; la TV la vede entro un minuto.
  */
 (function () {
@@ -157,7 +157,7 @@
         this.setupError(e);
       }
       // Il token Google Cloud non viene salvato da nessuna parte e scade da solo entro un'ora.
-      // Non lo "restituiamo" a Google: per Google vorrebbe dire togliere a TuboTV tutto l'accesso,
+      // Non lo "restituiamo" a Google: per Google vorrebbe dire togliere a Tubotì tutto l'accesso,
       // anche quello della TV, che andrebbe ricollegata.
       token = null;
     }

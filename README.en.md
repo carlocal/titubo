@@ -1,11 +1,11 @@
-# TuboTV
+# Tubotì
 
 > 🤖 Developed with **Claude Opus 5.5** by Anthropic: code, TV and phone apps, tests and guide.
 
 **YouTube for kids, with only the channels chosen by parents.**
 🇮🇹 [Guida in italiano](README.md)
 
-<img src="web/common/logo.svg" width="140" alt="TuboTV logo">
+<img src="web/common/logo.svg" width="140" alt="Tubotì logo">
 
 - 📱 On your **smartphone** you choose which channels and videos to watch, and which not.
 - 📺 On the **TV** (Samsung, Android TV, Google TV) kids see only that, **with no unexpected suggestions**: no free search, no recommended videos, no autoplay.
@@ -23,11 +23,11 @@
 
 <img src="web/img/tv-artattack.jpg" width="640" alt="The TV: a simple page with only the Art Attack Italiano channel">
 
-## Why TuboTV
+## Why Tubotì
 
 YouTube and YouTube Kids choose what to show children with an algorithm built for one precise goal: keeping them in front of the screen as long as possible, maximising views. Video thumbnails, the choice of colours and shapes, autoplay: they are all techniques designed to push the numbers up, not to offer chosen content. Any form of control in a system like this is short-lived: creators with kid-bait content will always be rewarded (and with AI-generated content, increasingly so).
 
-**TuboTV aims to be a mindful alternative.** No recommended videos without an upstream selection, no autoplay: we parents choose the channels on their TV, calmly and without them around, and then we watch together. Breaking the cycle of suggestions and the race for views is necessary to make mindful choices and give the time spent in front of the TV, which we hope will keep shrinking, nobler reasons: **fun and curiosity**.
+**Tubotì aims to be a mindful alternative.** No recommended videos without an upstream selection, no autoplay: we parents choose the channels on their TV, calmly and without them around, and then we watch together. Breaking the cycle of suggestions and the race for views is necessary to make mindful choices and give the time spent in front of the TV, which we hope will keep shrinking, nobler reasons: **fun and curiosity**.
 
 ---
 
@@ -36,7 +36,7 @@ YouTube and YouTube Kids choose what to show children with an algorithm built fo
 - A **Google account** (Gmail).
 - A **phone** (Android or iPhone).
 - A **TV**: Android TV / Google TV, or Samsung (on Samsung installing is more technical, see below).
-- **TuboTV isn't verified by Google yet**: Google will show a warning (tap **Continue**, see below) and for now it allows at most 100 families.
+- **Tubotì isn't verified by Google yet**: Google will show a warning (tap **Continue**, see below) and for now it allows at most 100 families.
 
 ---
 
@@ -48,14 +48,14 @@ YouTube and YouTube Kids choose what to show children with an algorithm built fo
    - **iPhone (Safari):** Share button → **Add to Home Screen**.
 3. Choose the **language**.
 4. Tap **Sign in with Google** and pick your account.
-   > ⚠️ Google will show **"Google hasn't verified this app"**. That's normal until Google verifies TuboTV: tap **Continue** (or **Advanced** → **Go to TuboTV**). Then **keep the permissions ticked** and tap **Continue**.
+   > ⚠️ Google will show **"Google hasn't verified this app"**. That's normal until Google verifies Tubotì: tap **Continue** (or **Advanced** → **Go to Tubotì**). Then **keep the permissions ticked** and tap **Continue**.
 5. **Set up YouTube** → tap **Create my key**.
    - Google asks for a Google Cloud permission: again **Continue** and keep it ticked.
-   - If it says *"accept the Google Cloud terms"*: open the link, tap **Agree**, go back to TuboTV and tap **Create my key** again.
-   - In a few seconds TuboTV creates a free YouTube key that is **yours**.
+   - If it says *"accept the Google Cloud terms"*: open the link, tap **Agree**, go back to Tubotì and tap **Create my key** again.
+   - In a few seconds Tubotì creates a free YouTube key that is **yours**.
 6. Add channels: type the channel's **@handle** (e.g. `@artattackitaliano8218`) → **Approve** → **turn on the series** you want to show.
 
-Done! TuboTV created a **"TuboTV"** folder in your Google Drive: **don't delete it**, it holds your choices.
+Done! Tubotì created a **"Tubotì"** folder in your Google Drive: **don't delete it**, it holds your choices.
 
 ---
 
@@ -73,13 +73,13 @@ Done! TuboTV created a **"TuboTV"** folder in your Google Drive: **don't delete 
 5. The TV shows a **code** with a **QR**. With your phone **scan the QR** (or go to **google.com/device**) and type the code.
    Pick **the same Google account** as on the phone.
    > ⚠️ Here too Google will say the app isn't verified: tap **Continue** and allow.
-6. TuboTV is ready. You'll find it among the TV's apps.
+6. Tubotì is ready. You'll find it among the TV's apps.
 
-When a new version comes out, TuboTV asks you by itself: press **Install**.
+When a new version comes out, Tubotì asks you by itself: press **Install**.
 
 ### Samsung TV (Tizen)
 
-Samsung doesn't allow installing apps outside its store without a computer: you need **developer mode** and **Tizen Studio** on a Windows PC. It's for handy people: see the [technical guide](#technical-guide-do-it-yourself) below. Once installed, TuboTV updates by itself.
+Samsung doesn't allow installing apps outside its store without a computer: you need **developer mode** and **Tizen Studio** on a Windows PC. It's for handy people: see the [technical guide](#technical-guide-do-it-yourself) below. Once installed, Tubotì updates by itself.
 
 ---
 
@@ -93,7 +93,7 @@ Samsung doesn't allow installing apps outside its store without a computer: you 
 
 In the **video menu** (▲ ▼): pause, ♥ favourite, **subtitles**, **speed**, exit.
 
-**Ads.** TuboTV uses YouTube's official player, so ads may appear (we don't bypass them: those are YouTube's rules).
+**Ads.** Tubotì uses YouTube's official player, so ads may appear (we don't bypass them: those are YouTube's rules).
 - **Android TV / Google TV:** when **"Skip"** appears, open the video menu → **🖱 Pointer** → move the arrow with the remote's arrows → **OK** to tap *Skip*. **Back** closes the pointer.
 - **Samsung:** plug a **mouse** (USB or Bluetooth) into the TV and click *Skip*.
 
@@ -108,12 +108,12 @@ From the phone:
 
 ## FAQ
 
-- **"Google hasn't verified this app"** → tap **Continue** (or *Advanced* → *Go to TuboTV*). TuboTV is free and Google hasn't verified it yet.
-- **The TV asks for the code again** → this happens if you remove TuboTV's access from your Google account or disconnect the TV from the phone: scan the QR and enter the code again.
-- **What does TuboTV see in my Drive?** Only the files it creates in the "TuboTV" folder. Nothing else.
+- **"Google hasn't verified this app"** → tap **Continue** (or *Advanced* → *Go to Tubotì*). Tubotì is free and Google hasn't verified it yet.
+- **The TV asks for the code again** → this happens if you remove Tubotì's access from your Google account or disconnect the TV from the phone: scan the QR and enter the code again.
+- **What does Tubotì see in my Drive?** Only the files it creates in the "Tubotì" folder. Nothing else.
 - **Does it cost anything?** No. The YouTube key is yours and free (10,000 units a day, more than enough).
-- **There's a "TuboTV" project in my Google Cloud: what is it?** TuboTV created it for **your YouTube key**. **Don't delete it**, or videos stop loading (if that happens: on the phone → **TV** tab → **Change key**).
-- **Privacy:** TuboTV has no server: phone and TV talk directly to Google (Drive and YouTube). Details in the [privacy policy](https://carlocal.github.io/tubotv/privacy.html).
+- **There's a "Tuboti" (or "TuboTV", the old name) project in my Google Cloud: what is it?** Tubotì created it for **your YouTube key**. **Don't delete it**, or videos stop loading (if that happens: on the phone → **TV** tab → **Change key**).
+- **Privacy:** Tubotì has no server: phone and TV talk directly to Google (Drive and YouTube). Details in the [privacy policy](https://carlocal.github.io/tubotv/privacy.html).
 
 ---
 
@@ -131,7 +131,7 @@ From the phone:
 | `tools/` | PowerShell scripts (see below) |
 | `.github/workflows/pages.yml` | Publishes `web/` to GitHub Pages on every change to `main` |
 
-**How it works:** the real app is a web page on GitHub Pages. The TV apps (Samsung and Android) are light "shells" that open it: every published change reaches the TVs the next time they turn on, without reinstalling. Each family's data lives in **its own** Google Drive ("TuboTV" folder, `drive.file` permission); on first run each family creates **its own** YouTube key in **its own** Google Cloud.
+**How it works:** the real app is a web page on GitHub Pages. The TV apps (Samsung and Android) are light "shells" that open it: every published change reaches the TVs the next time they turn on, without reinstalling. Each family's data lives in **its own** Google Drive ("Tubotì" folder, `drive.file` permission); on first run each family creates **its own** YouTube key in **its own** Google Cloud.
 
 ### Scripts in `tools/`
 | Script | What it does |

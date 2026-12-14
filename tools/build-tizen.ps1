@@ -1,6 +1,6 @@
-# TuboTV - crea il pacchetto per Samsung TV (TuboTV.wgt) e, se indichi l'IP, lo installa e lo avvia.
+# Tuboti - crea il pacchetto per Samsung TV (Tuboti.wgt) e, se indichi l'IP, lo installa e lo avvia.
 #
-# Di base crea il "guscio": una pagina minima che apre TuboTV da GitHub Pages. Così la TV si
+# Di base crea il "guscio": una pagina minima che apre Tuboti da GitHub Pages. Così la TV si
 # aggiorna da sola quando il sito cambia; il guscio va reinstallato solo se cambia lui.
 # Con -Full crea invece il pacchetto con tutta l'app dentro (serve tizen\config.tv.js).
 #
@@ -70,6 +70,11 @@ if (-not (Test-Path $tizen)) { throw "Non trovo Tizen Studio in $TizenHome (vedi
 & $tizen package -t wgt -s $CertProfile -- $build
 if ($LASTEXITCODE -ne 0) { throw "Creazione del pacchetto fallita (profilo certificato '$CertProfile' esiste?)." }
 $wgt = Get-ChildItem $build -Filter *.wgt | Select-Object -First 1
+# Il nome del file viene dal nome dell'app (con l'accento): lo rendiamo semplice per sdb.
+if ($wgt.Name -ne "Tuboti.wgt") {
+    Remove-Item (Join-Path $build "Tuboti.wgt") -ErrorAction SilentlyContinue
+    $wgt = Rename-Item $wgt.FullName "Tuboti.wgt" -PassThru
+}
 Write-Output "Pacchetto pronto: $($wgt.FullName)"
 
 # --- 3. Installazione sulla TV --- #
@@ -79,5 +84,5 @@ if ($TvIp) {
     & $tizen install -n $wgt.Name -s $serial -- $build
     if ($LASTEXITCODE -ne 0) { throw "Installazione fallita: la TV è accesa, in modalità sviluppatore e con l'IP del PC giusto?" }
     & $tizen run -p "TuboKids01.Tubo" -s $serial
-    Write-Output "TuboTV installata e avviata sulla TV $TvIp"
+    Write-Output "Tuboti installata e avviata sulla TV $TvIp"
 }

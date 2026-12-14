@@ -1,7 +1,7 @@
 /*
- * TuboTV - archivio condiviso tra telefono (genitore) e TV.
+ * Tubotì - archivio condiviso tra telefono (genitore) e TV.
  *
- * I dati stanno nel Google Drive della famiglia, nella cartella "TuboTV" creata dall'app.
+ * I dati stanno nel Google Drive della famiglia, nella cartella "Tubotì" creata dall'app.
  * Con il permesso drive.file l'app vede solo i file che ha creato lei, non il resto del Drive.
  * (La cartella nascosta "appDataFolder" non si può usare: l'accesso con codice dalla TV non la permette.)
  * Nessun server nostro: telefono e TV parlano direttamente con Google.
@@ -23,8 +23,8 @@
   // drive.file: l'app vede solo i file che ha creato lei (vale per tutti i client dello stesso
   // progetto Google). È anche l'unico permesso Drive ammesso per l'accesso con codice dalla TV.
   var DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file";
-  var FOLDER_NAME = "TuboTV";
-  var OLD_FOLDER_NAME = "Titubo"; // nome precedente dell'app
+  var FOLDER_NAME = "Tubotì";
+  var OLD_FOLDER_NAMES = ["TuboTV", "Titubo"]; // nomi precedenti dell'app
   var FOLDER_MIME = "application/vnd.google-apps.folder";
   var CLOUD_SCOPE = "https://www.googleapis.com/auth/cloud-platform";
   var TOKEN_MARGIN_MS = 60 * 1000;
@@ -167,7 +167,7 @@
 
   /**
    * Esce solo da questo telefono. Non "restituiamo" il permesso a Google: per Google vorrebbe dire
-   * togliere a TuboTV l'accesso a tutto l'account, e anche la TV dovrebbe ricollegarsi.
+   * togliere a Tubotì l'accesso a tutto l'account, e anche la TV dovrebbe ricollegarsi.
    * Chi vuole lo toglie da myaccount.google.com → Sicurezza → App di terze parti.
    */
   WebAuth.prototype.signOut = function () {
@@ -305,16 +305,16 @@
   function quote(s) { return "'" + String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'") + "'"; }
 
   /**
-   * La cartella "TuboTV" nel Drive (creata dall'app; con drive.file l'app vede solo ciò che ha creato).
+   * La cartella "Tubotì" nel Drive (creata dall'app; con drive.file l'app vede solo ciò che ha creato).
    * @param {boolean} create crearla se manca
    * @returns {Promise<string|null>} id della cartella
    */
   AppDataDrive.prototype._folder = async function (create) {
     if (this.folderId) return this.folderId;
-    // Cerca anche la cartella col vecchio nome dell'app ("Titubo"): le famiglie già configurate non perdono nulla.
+    // Cerca anche le cartelle coi vecchi nomi dell'app ("TuboTV", "Titubo"): le famiglie già configurate non perdono nulla.
+    var names = [FOLDER_NAME].concat(OLD_FOLDER_NAMES).map(function (n) { return "name = " + quote(n); }).join(" or ");
     var data = await this._req("GET", DRIVE + "?pageSize=10&orderBy=createdTime&fields=files(id,name)&q=" + encodeURIComponent(
-      "mimeType = '" + FOLDER_MIME + "' and (name = " + quote(FOLDER_NAME) + " or name = " + quote(OLD_FOLDER_NAME) +
-      ") and trashed = false"));
+      "mimeType = '" + FOLDER_MIME + "' and (" + names + ") and trashed = false"));
     var list = (data && data.files) || [];
     var f = list.filter(function (x) { return x.name === FOLDER_NAME; })[0] || list[0];
     if (f) {

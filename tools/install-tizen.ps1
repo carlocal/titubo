@@ -1,4 +1,4 @@
-# TuboTV - installa Tizen Studio 6.1 (con IDE, serve il Certificate Manager) in C:\tizen-studio, senza finestre.
+# Tuboti - installa Tizen Studio 6.1 (con IDE, serve il Certificate Manager) in C:\tizen-studio, senza finestre.
 # Eseguendolo accetti le licenze Tizen SDK e Samsung (opzione --accept-license).
 # Uso: powershell -ExecutionPolicy Bypass -File tools\install-tizen.ps1
 $ErrorActionPreference = "Stop"

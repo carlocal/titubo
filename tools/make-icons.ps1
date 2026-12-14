@@ -1,4 +1,4 @@
-# TuboTV - crea le icone PNG (telefono e TV) da web/common/logo.svg, usando Edge senza finestra.
+# Tuboti - crea le icone PNG (telefono e TV) da web/common/logo.svg, usando Edge senza finestra.
 # Uso: powershell -ExecutionPolicy Bypass -File tools\make-icons.ps1
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
@@ -45,7 +45,7 @@ try {
         (Join-Path $root "android\res\mipmap-xxxhdpi\ic_launcher.png")
     New-Shot 320 180 ("<div style='display:flex;align-items:center;height:180px;padding-left:10px'>" +
         "<img src='$svgUri' style='width:140px;height:140px'>" +
-        "<span style='font:700 40px Segoe UI,Arial,sans-serif;color:#2a2440;margin-left:8px'>TuboTV</span></div>") "android-banner" `
+        "<span style='font:700 40px Segoe UI,Arial,sans-serif;color:#2a2440;margin-left:8px'>Tubot&igrave;</span></div>") "android-banner" `
         (Join-Path $root "android\res\drawable-xhdpi\banner.png")
 } finally {
     Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue

@@ -1,4 +1,4 @@
-# TuboTV - installa Git (MinGit) e GitHub CLI (gh) portatili in %LOCALAPPDATA%\tubo-tools,
+# Tuboti - installa Git (MinGit) e GitHub CLI (gh) portatili in %LOCALAPPDATA%\tubo-tools,
 # senza toccare il sistema. Scarica le ultime versioni ufficiali dalle release GitHub.
 # Uso: powershell -ExecutionPolicy Bypass -File tools\install-git.ps1
 $ErrorActionPreference = "Stop"

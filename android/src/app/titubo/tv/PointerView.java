@@ -8,7 +8,7 @@ import android.graphics.Path;
 import android.view.View;
 
 /**
- * Puntatore da telecomando: una freccia disegnata sopra TuboTV, mossa con le frecce.
+ * Puntatore da telecomando: una freccia disegnata sopra Tuboti, mossa con le frecce.
  * Parte vicino all'angolo in basso a destra, dove YouTube mette di solito il pulsante "Salta".
  */
 public class PointerView extends View {

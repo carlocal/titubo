@@ -1,11 +1,11 @@
-# TuboTV
+# Tubotì
 
 > 🤖 Sviluppato con **Claude Opus 5.5** di Anthropic: codice, app TV e telefono, test e guida.
 
 **YouTube per bambini, solo con i canali scelti dai genitori.**
 🇬🇧 [English guide](README.en.md)
 
-<img src="web/common/logo.svg" width="140" alt="Logo TuboTV">
+<img src="web/common/logo.svg" width="140" alt="Logo Tubotì">
 
 - 📱 Sul tuo **smartphone** scegli quali canali e video vedere, e quali no.
 - 📺 Sulla **TV** (Samsung, Android TV, Google TV) i bambini vedono solo quello, **senza suggerimenti inaspettati**: niente ricerca libera, niente video consigliati, niente riproduzione automatica.
@@ -23,11 +23,11 @@
 
 <img src="web/img/tv-artattack.jpg" width="640" alt="La TV: una pagina semplice con solo il canale Art Attack Italiano">
 
-## Perché TuboTV
+## Perché Tubotì
 
 YouTube e YouTube Kids scelgono cosa mostrare ai bambini con un algoritmo costruito per un obiettivo preciso: tenerli davanti allo schermo il più a lungo possibile, massimizzando le visualizzazioni. Le anteprime dei video, la scelta dei colori e delle forme, la riproduzione automatica: sono tutte tecniche pensate per far crescere i numeri, non per offrire contenuti scelti. Qualsiasi forma di controllo in un sistema del genere è effimera: gli youtuber con contenuti acchiappa-bambini saranno sempre premiati (e con i contenuti generati con l'AI lo saranno sempre di più).
 
-**TuboTV vuole essere un'alternativa consapevole.** Niente video consigliati senza criteri di selezione a monte, niente riproduzione automatica: siamo noi genitori a scegliere i canali della loro TV, con calma e senza di loro, e poi li guardiamo insieme. Rompere il meccanismo dei suggerimenti e della corsa alle visualizzazioni è necessario per fare scelte consapevoli e restituire al tempo passato davanti alla TV, che speriamo sia sempre meno, ragioni più nobili: **svago e curiosità**.
+**Tubotì vuole essere un'alternativa consapevole.** Niente video consigliati senza criteri di selezione a monte, niente riproduzione automatica: siamo noi genitori a scegliere i canali della loro TV, con calma e senza di loro, e poi li guardiamo insieme. Rompere il meccanismo dei suggerimenti e della corsa alle visualizzazioni è necessario per fare scelte consapevoli e restituire al tempo passato davanti alla TV, che speriamo sia sempre meno, ragioni più nobili: **svago e curiosità**.
 
 ---
 
@@ -36,7 +36,7 @@ YouTube e YouTube Kids scelgono cosa mostrare ai bambini con un algoritmo costru
 - Un **account Google** (Gmail).
 - Un **telefono** Android o iPhone.
 - Una **TV**: Android TV / Google TV, oppure Samsung (sulla Samsung l'installazione è più tecnica, vedi sotto).
-- **TuboTV non è ancora verificato da Google**: Google mostrerà un avviso (si supera con **Continua**, vedi sotto) e per ora accetta al massimo 100 famiglie.
+- **Tubotì non è ancora verificato da Google**: Google mostrerà un avviso (si supera con **Continua**, vedi sotto) e per ora accetta al massimo 100 famiglie.
 
 ---
 
@@ -48,14 +48,14 @@ YouTube e YouTube Kids scelgono cosa mostrare ai bambini con un algoritmo costru
    - **iPhone (Safari):** pulsante Condividi → **Aggiungi alla schermata Home**.
 3. Scegli la **lingua**.
 4. Premi **Accedi con Google** e scegli il tuo account.
-   > ⚠️ Google mostrerà **"Google non ha verificato questa app"**. È normale finché Google non ha verificato TuboTV: premi **Continua** (oppure **Avanzate** → **Vai a TuboTV**). Poi **lascia spuntati i permessi** e premi **Continua**.
+   > ⚠️ Google mostrerà **"Google non ha verificato questa app"**. È normale finché Google non ha verificato Tubotì: premi **Continua** (oppure **Avanzate** → **Vai a Tubotì**). Poi **lascia spuntati i permessi** e premi **Continua**.
 5. **Prepara YouTube** → premi **Crea la mia chiave**.
    - Google chiede un permesso su Google Cloud: di nuovo **Continua** e lascia spuntato.
-   - Se compare *"accetta i termini di Google Cloud"*: apri il link, premi **Accetta**, torna su TuboTV e premi di nuovo **Crea la mia chiave**.
-   - In pochi secondi TuboTV crea una chiave YouTube **tua**, gratuita.
+   - Se compare *"accetta i termini di Google Cloud"*: apri il link, premi **Accetta**, torna su Tubotì e premi di nuovo **Crea la mia chiave**.
+   - In pochi secondi Tubotì crea una chiave YouTube **tua**, gratuita.
 6. Aggiungi i canali: scrivi il **@nome** del canale (es. `@artattackitaliano8218`) → **Approva** → **accendi le serie** che vuoi mostrare.
 
-Fatto! TuboTV ha creato nel tuo Google Drive una cartella **"TuboTV"**: **non cancellarla**, contiene le tue scelte.
+Fatto! Tubotì ha creato nel tuo Google Drive una cartella **"Tubotì"**: **non cancellarla**, contiene le tue scelte.
 
 ---
 
@@ -73,13 +73,13 @@ Fatto! TuboTV ha creato nel tuo Google Drive una cartella **"TuboTV"**: **non ca
 5. Sulla TV compare un **codice** con un **QR**. Dal telefono **inquadra il QR** (oppure vai su **google.com/device**) e scrivi il codice.
    Scegli **lo stesso account Google** del telefono.
    > ⚠️ Anche qui Google dirà che l'app non è verificata: premi **Continua** e consenti.
-6. TuboTV è pronto. Lo trovi tra le app della TV.
+6. Tubotì è pronto. Lo trovi tra le app della TV.
 
-Quando esce una versione nuova, TuboTV te lo chiede da solo: premi **Installa**.
+Quando esce una versione nuova, Tubotì te lo chiede da solo: premi **Installa**.
 
 ### Samsung TV (Tizen)
 
-Samsung non permette di installare app fuori dal suo negozio senza un computer: serve la **modalità sviluppatore** e **Tizen Studio** su un PC Windows. È una procedura per persone pratiche: vedi la [guida tecnica](#guida-tecnica-per-chi-installa-da-sé) qui sotto. Una volta installato, TuboTV si aggiorna da solo.
+Samsung non permette di installare app fuori dal suo negozio senza un computer: serve la **modalità sviluppatore** e **Tizen Studio** su un PC Windows. È una procedura per persone pratiche: vedi la [guida tecnica](#guida-tecnica-per-chi-installa-da-sé) qui sotto. Una volta installato, Tubotì si aggiorna da solo.
 
 ---
 
@@ -93,7 +93,7 @@ Samsung non permette di installare app fuori dal suo negozio senza un computer: 
 
 Nel **menu del video** (▲ ▼): pausa, ♥ preferito, **sottotitoli**, **velocità**, esci.
 
-**Pubblicità.** TuboTV usa il lettore ufficiale di YouTube, quindi la pubblicità può comparire (non la aggiriamo: sono le regole di YouTube).
+**Pubblicità.** Tubotì usa il lettore ufficiale di YouTube, quindi la pubblicità può comparire (non la aggiriamo: sono le regole di YouTube).
 - **Android TV / Google TV:** quando compare **"Salta"**, apri il menu del video → **🖱 Puntatore** → sposta la freccia con le frecce del telecomando → **OK** per toccare *Salta*. **Indietro** chiude il puntatore.
 - **Samsung:** collega un **mouse** (USB o Bluetooth) alla TV e clicca *Salta*.
 
@@ -108,12 +108,12 @@ Dal telefono:
 
 ## Domande frequenti
 
-- **"Google non ha verificato questa app"** → premi **Continua** (o *Avanzate* → *Vai a TuboTV*). TuboTV è gratuito e Google non lo ha ancora verificato.
-- **La TV chiede di nuovo il codice** → succede se togli l'accesso a TuboTV dal tuo account Google o se scolleghi la TV dal telefono: inquadra il QR e rifai il codice.
-- **Cosa vede TuboTV del mio Drive?** Solo i file che crea lui nella cartella "TuboTV". Non vede nient'altro.
+- **"Google non ha verificato questa app"** → premi **Continua** (o *Avanzate* → *Vai a Tubotì*). Tubotì è gratuito e Google non lo ha ancora verificato.
+- **La TV chiede di nuovo il codice** → succede se togli l'accesso a Tubotì dal tuo account Google o se scolleghi la TV dal telefono: inquadra il QR e rifai il codice.
+- **Cosa vede Tubotì del mio Drive?** Solo i file che crea lui nella cartella "Tubotì". Non vede nient'altro.
 - **Costa qualcosa?** No. La chiave YouTube è tua e gratuita (10.000 unità al giorno, più che sufficienti).
-- **Nel mio Google Cloud c'è un progetto "TuboTV": cos'è?** L'ha creato TuboTV per la **tua chiave YouTube**. **Non cancellarlo**, altrimenti i video smettono di caricarsi (in quel caso: sul telefono → scheda **TV** → **Cambia chiave**).
-- **Privacy:** TuboTV non ha server: telefono e TV parlano direttamente con Google (Drive e YouTube). Dettagli nell'[informativa privacy](https://carlocal.github.io/tubotv/privacy.html).
+- **Nel mio Google Cloud c'è un progetto "Tuboti" (o "TuboTV", il nome di prima): cos'è?** L'ha creato Tubotì per la **tua chiave YouTube**. **Non cancellarlo**, altrimenti i video smettono di caricarsi (in quel caso: sul telefono → scheda **TV** → **Cambia chiave**).
+- **Privacy:** Tubotì non ha server: telefono e TV parlano direttamente con Google (Drive e YouTube). Dettagli nell'[informativa privacy](https://carlocal.github.io/tubotv/privacy.html).
 
 ---
 
@@ -131,7 +131,7 @@ Dal telefono:
 | `tools/` | Script PowerShell (vedi sotto) |
 | `.github/workflows/pages.yml` | Pubblica `web/` su GitHub Pages a ogni modifica di `main` |
 
-**Come funziona:** l'app vera è una pagina web su GitHub Pages. Le app TV (Samsung e Android) sono "gusci" leggeri che la aprono: ogni modifica pubblicata arriva sulle TV alla prossima accensione, senza reinstallare. I dati di ogni famiglia stanno nel **suo** Google Drive (cartella "TuboTV", permesso `drive.file`); ogni famiglia crea al primo avvio la **sua** chiave YouTube nel **suo** Google Cloud.
+**Come funziona:** l'app vera è una pagina web su GitHub Pages. Le app TV (Samsung e Android) sono "gusci" leggeri che la aprono: ogni modifica pubblicata arriva sulle TV alla prossima accensione, senza reinstallare. I dati di ogni famiglia stanno nel **suo** Google Drive (cartella "Tubotì", permesso `drive.file`); ogni famiglia crea al primo avvio la **sua** chiave YouTube nel **suo** Google Cloud.
 
 ### Script in `tools/`
 | Script | A cosa serve |

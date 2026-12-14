@@ -1,5 +1,5 @@
 /*
- * TuboTV - navigazione col telecomando.
+ * Tubotì - navigazione col telecomando.
  * Gli elementi con classe "focusable" dentro la schermata attiva si raggiungono con le frecce:
  * si sceglie il più vicino nella direzione premuta, in base alla posizione sullo schermo.
  */

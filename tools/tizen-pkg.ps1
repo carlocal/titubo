@@ -1,4 +1,4 @@
-# TuboTV - gestore pacchetti di Tizen Studio da riga di comando, senza privilegi di amministratore
+# Tuboti - gestore pacchetti di Tizen Studio da riga di comando, senza privilegi di amministratore
 # (package-manager-cli.exe li chiede; la versione Java no).
 # Uso: powershell -ExecutionPolicy Bypass -File tools\tizen-pkg.ps1 show-pkgs
 #      powershell -ExecutionPolicy Bypass -File tools\tizen-pkg.ps1 install --accept-license cert-add-on
