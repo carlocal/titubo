@@ -41,6 +41,7 @@
     var out = { id: s.id, title: str(s.title), thumb: img(s.thumb) };
     if (str(s.label)) out.label = str(s.label);
     if (s.home) out.home = true;
+    if (s.all) out.all = true; // "tutti i video del canale"
     if (THEMES.indexOf(s.theme) >= 0) out.theme = s.theme;
     return out;
   }

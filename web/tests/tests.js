@@ -74,6 +74,20 @@
     window.TuboCatalog.SERIES_THEMES.forEach((t) => ok(window.TuboI18n.t("theme." + t) !== "theme." + t, "nome del tema " + t));
   });
 
+  test("approva tutti i video: arriva tutto il canale, ma senza Shorts e senza i nascosti", async () => {
+    const yt = new window.TuboYouTube.FakeYouTubeClient();
+    const ch = await yt.getChannel((await yt.findChannels("animali"))[0].id);
+    const all = await yt.getVideos(await yt.listPlaylistVideoIds(ch.uploads, 200));
+    const hidden = all.find((v) => v.durationSec > 65);
+    const b = new window.TuboCatalog.CatalogBuilder(yt, new window.TuboCatalog.LocalCache(new MemoryStorage(), "t:"), () => 1, 1000);
+    const cat = await b.build({ channels: [{ id: ch.id, title: ch.title, thumb: ch.thumb, uploads: ch.uploads,
+      series: [{ id: ch.uploads, title: "Tutti i video", all: true }], videos: [] }], blocked: [{ id: hidden.id }], shortsMaxSeconds: 65 });
+    const got = cat.channels[0].series[0].videos.map((v) => v.id);
+    const expected = all.filter((v) => v.durationSec > 65 && v.id !== hidden.id).map((v) => v.id);
+    eq(got.slice().sort(), expected.slice().sort());
+    ok(expected.length > 5 && all.length > expected.length, "c'erano Shorts e un nascosto da togliere");
+  });
+
   test("nomi scelti dal genitore per canali e serie arrivano sulla TV", async () => {
     const yt = new window.TuboYouTube.FakeYouTubeClient();
     const ch = (await yt.findChannels("scienza"))[0];

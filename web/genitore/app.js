@@ -425,7 +425,8 @@
         approved.appendChild(h("button", { class: "item", onclick: () => { this.openChannelId = c.id; this.render(); } },
           h("img", { class: "avatar", src: c.thumb, alt: "" }),
           h("div", { class: "grow" }, h("div", { class: "title" }, shownName(c)),
-            h("div", { class: "muted" }, T("p.channelStats", { s: c.series.length, v: c.videos.length }) +
+            h("div", { class: "muted" }, (c.series.some((s) => s.all) ? T("p.allVideosShort") + " · " : "") +
+              T("p.channelStats", { s: c.series.filter((s) => !s.all).length, v: c.videos.length }) +
               (homeCount(c) ? " · " + T("p.inHomeCount", { n: homeCount(c) }) : ""))),
           h("span", { class: "chev" }, "›")));
       });
@@ -652,6 +653,7 @@
         seriesBox,
         h("h3", {}, T("p.singles")),
         h("p", { class: "muted small" }, T("p.singlesHelp")),
+        this.allVideosRow(c),
         singlesBox,
         h("button", { class: "btn", onclick: (ev) => this.loadUploads(c, ev.target) }, T("p.pickUploads")),
         h("div", { id: "uploads" }),
@@ -668,8 +670,22 @@
         return;
       }
       box.innerHTML = "";
-      lists = seriesApprovedFirst(lists, c.series);
+      lists = seriesApprovedFirst(lists, c.series.filter((s) => !s.all));
       if (!lists.length) box.appendChild(h("p", { class: "muted" }, T("p.noSeries")));
+      // "Approva tutte le serie" (o "Spegni tutte", se sono già tutte accese)
+      if (lists.length > 1) {
+        const allOn = lists.every((pl) => c.series.some((s) => s.id === pl.id));
+        box.appendChild(h("button", { class: "btn small all-btn", onclick: () => {
+          if (!allOn && lists.length > 20 && !confirm(T("p.allSeriesConfirm", { n: lists.length }))) return;
+          const keep = c.series.filter((s) => s.all); // "tutti i video" resta com'è
+          c.series = allOn ? keep : keep.concat(lists.map((pl) => {
+            const old = c.series.find((s) => s.id === pl.id);
+            return old || { id: pl.id, title: pl.title, thumb: pl.thumb, home: false };
+          }));
+          this.save(T(allOn ? "p.allSeriesOff" : "p.allSeriesOn", { n: lists.length }));
+          this.loadSeries(c, box);
+        } }, T(allOn ? "p.allSeriesOffBtn" : "p.allSeriesBtn", { n: lists.length })));
+      }
       lists.forEach((pl) => {
         const on = c.series.some((s) => s.id === pl.id);
         const episodes = h("div", { class: "episodes" });
@@ -749,6 +765,30 @@
         h("img", { class: "thumb", src: v.thumb, alt: "" }),
         h("div", { class: "grow" }, h("div", { class: "title small" }, v.title), h("div", { class: "muted small" }, tags.join(" · "))),
         control);
+    }
+
+    /**
+     * "Approva tutti i video": tutto il canale, anche i video che arriveranno. Si salva come una serie
+     * speciale (la playlist "caricamenti" del canale), così sulla TV arrivano da soli i nuovi video.
+     */
+    allVideosRow(c) {
+      const on = c.series.some((s) => s.all);
+      return h("div", { class: "item all-videos" },
+        h("div", { class: "grow" }, h("div", { class: "title" }, T("p.allVideos")), h("div", { class: "muted small" }, T("p.allVideosHelp"))),
+        toggle(on, async (checked) => {
+          c.series = c.series.filter((s) => !s.all);
+          if (checked) {
+            try {
+              const uploads = c.uploads || (await this.yt.getChannel(c.id)).uploads;
+              c.uploads = uploads;
+              c.series.push({ id: uploads, title: T("p.allVideosRow"), thumb: c.thumb, all: true });
+            } catch (e) {
+              this.toast(e.message, true);
+              return this.render();
+            }
+          }
+          this.save(T(checked ? "p.allVideosOn" : "p.allVideosOff", { t: shownName(c) }));
+        }));
     }
 
     renderApprovedSingles(c, box) {

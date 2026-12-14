@@ -174,3 +174,6 @@ input.code { font-size: 1.8rem; letter-spacing: .4rem; text-align: center; }
 .import-box { background: var(--card); border: 2px solid var(--red); border-radius: 18px; padding: .4rem 1rem 1rem; margin: .8rem 0 1.4rem; }
 .import-box .list { margin: .8rem 0; }
 .import-box .row-between { gap: .6rem; }
+/* Approva tutto */
+.all-btn { align-self: flex-start; margin-bottom: .2rem; }
+.item.all-videos { border: 2px dashed var(--line); margin-bottom: .5rem; }
