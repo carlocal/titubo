@@ -83,18 +83,23 @@
       return !!items[0];
     }
     var cur = rectOf(this.current), from = center(cur);
-    var best = null, bestScore = Infinity;
+    var best = null, bestScore = Infinity, near = null, nearScore = Infinity;
     for (var i = 0; i < items.length; i++) {
       var el = items[i];
       if (el === this.current) continue;
       var r = rectOf(el), c = center(r);
       var dx = c.x - from.x, dy = c.y - from.y, score;
       if (dir === "left" || dir === "right") {
-        // In orizzontale restiamo sulla stessa riga.
-        if (Math.abs(dy) > cur.height / 2) continue;
         var px = dir === "right" ? dx : -dx;
         if (px <= 1) continue;
-        score = px;
+        // Di riserva: il più vicino in quella direzione anche su un'altra riga
+        // (es. dalla tastiera della ricerca, con tasti piccoli, ai risultati grandi).
+        var ns = px + 2 * Math.abs(dy);
+        if (ns < nearScore) { nearScore = ns; near = el; }
+        // Prima scelta: restare sulla stessa riga (centro allineato o elementi che si sovrappongono in altezza).
+        var overlap = r.top < cur.top + cur.height && r.top + r.height > cur.top;
+        if (Math.abs(dy) > cur.height / 2 && !overlap) continue;
+        score = px + Math.abs(dy);
       } else {
         // Centri, non bordi: l'elemento col focus è ingrandito e il suo bordo si sposta.
         var py = dir === "down" ? dy : -dy;
@@ -103,6 +108,8 @@
       }
       if (score < bestScore) { bestScore = score; best = el; }
     }
+    // Solo dalla tastiera della ricerca: altrove, a fine riga, il focus resta dov'è.
+    if (!best && (dir === "left" || dir === "right") && this.current.classList.contains("key")) best = near;
     if (best) this.focus(best);
     return !!best;
   };
