@@ -26,6 +26,7 @@
   var start = Math.floor(Number(params.get("start") || 0));
   var ccOn = params.get("cc") === "1";       // sottotitoli scelti dal telecomando
   var ccLang = params.get("hl") || "it";
+  var expectedDur = Number(params.get("dur")) || 0; // durata vera del video, dal catalogo (0 = non nota)
   var DEMO_LENGTH = 20; // i video finti durano 20 secondi, per provare la fine del video
 
   function send(msg) {
@@ -69,12 +70,25 @@
   function startYouTube() {
     window.onYouTubeIframeAPIReady = function () {
       // Lettore ufficiale in "modalità privacy" (youtube-nocookie.com), con il video come playlist
-      // di un solo elemento: è lo stesso modo in cui lo apre yout-ube.com, dove non compare pubblicità.
+      // di un solo elemento e in loop: è lo stesso modo in cui lo apre yout-ube.com, dove non compare
+      // pubblicità. Per via del loop YouTube non segnala mai la fine (riparte da capo, verificato):
+      // la segnaliamo noi, poco prima della fine o appena si accorge che sta ripartendo.
+      var ended = false, lastT = 0, lastD = 0;
+      // Durata del video vero, non di un'eventuale pubblicità in corso.
+      function isVideo(d) { return d > 0 && (!expectedDur || Math.abs(d - expectedDur) <= 3); }
+      function nearEnd(t, d) { return isVideo(d) && t >= d - 3; }
+      function finish() {
+        if (ended) return;
+        ended = true;
+        yt.pauseVideo();
+        var d = yt.getDuration();
+        send({ type: "state", state: "ended", time: d, duration: d });
+      }
       var yt = new YT.Player("player", {
         host: "https://www.youtube-nocookie.com",
         videoId: videoId,
         playerVars: {
-          playlist: videoId,
+          playlist: videoId, loop: 1,
           autoplay: 1, controls: 1, rel: 0, playsinline: 1, fs: 0, iv_load_policy: 3,
           disablekb: 1, start: start, origin: location.origin, enablejsapi: 1, hl: ccLang,
           cc_load_policy: ccOn ? 1 : 0, cc_lang_pref: ccLang
@@ -82,6 +96,9 @@
         events: {
           onReady: function () { yt.playVideo(); send({ type: "ready" }); },
           onStateChange: function (e) {
+            if (ended) return;
+            // 0 = finito (senza loop); -1 subito dopo essere arrivati in fondo = il loop sta ripartendo.
+            if (e.data === 0 || (e.data === -1 && nearEnd(lastT, lastD))) return finish();
             // YouTube a volte riaccende i sottotitoli da solo: riapplichiamo la scelta a ogni avvio.
             if (e.data === 1) applyCaptions();
             send({ type: "state", state: STATES[e.data] || String(e.data), time: yt.getCurrentTime(), duration: yt.getDuration() });
@@ -108,8 +125,14 @@
         } catch (err) { /* lettore non ancora pronto: si riprova al prossimo "playing" */ }
       }
       setInterval(function () {
-        if (!yt.getPlayerState) return;
-        send({ type: "time", state: STATES[yt.getPlayerState()] || "", time: yt.getCurrentTime(), duration: yt.getDuration() });
+        if (!yt.getPlayerState || ended) return;
+        var t = yt.getCurrentTime(), d = yt.getDuration(), st = yt.getPlayerState();
+        // Il loop riparte ~0,6 s prima della durata dichiarata: margine di 1,5 s per non mancarla.
+        if (st === 1 && isVideo(d) && t >= d - 1.5) return finish();
+        // Tornato all'inizio dopo essere arrivato in fondo: il loop è ripartito.
+        if (t < 3 && nearEnd(lastT, lastD)) return finish();
+        if (st === 1) { lastT = t; lastD = d; }
+        send({ type: "time", state: STATES[st] || "", time: t, duration: d });
       }, 500); // spesso, per chiudere il video al secondo giusto prima delle schede finali
     };
     var s = document.createElement("script");
