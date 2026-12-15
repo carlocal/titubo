@@ -534,7 +534,7 @@
     this.player.speed = 1;
     this.updatePlayerOptions();
     $("player-frame").src = this.playerUrl() + "?v=" + encodeURIComponent(video.id) + "&start=" + start +
-      "&cc=" + (this.captionsOn() ? 1 : 0) + "&hl=" + I.lang() + "&dur=" + (video.durationSec || 0) +
+      "&cc=" + (this.captionsOn() ? 1 : 0) + "&hl=" + I.lang() +
       (this.config.build ? "&b=" + encodeURIComponent(this.config.build) : ""); // lettore sempre aggiornato
     this.show("player");
     this.showOverlay(false, 4000);
