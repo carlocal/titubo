@@ -68,13 +68,9 @@
 
   function startYouTube() {
     window.onYouTubeIframeAPIReady = function () {
-      // Lettore ufficiale in "modalità privacy" (youtube-nocookie.com), con il video come playlist
-      // di un solo elemento: è lo stesso modo in cui lo apre yout-ube.com, dove non compare pubblicità.
       var yt = new YT.Player("player", {
-        host: "https://www.youtube-nocookie.com",
         videoId: videoId,
         playerVars: {
-          playlist: videoId,
           autoplay: 1, controls: 1, rel: 0, playsinline: 1, fs: 0, iv_load_policy: 3,
           disablekb: 1, start: start, origin: location.origin, enablejsapi: 1, hl: ccLang,
           cc_load_policy: ccOn ? 1 : 0, cc_lang_pref: ccLang
