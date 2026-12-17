@@ -10,6 +10,8 @@
 </head>
 <body>
 <div id="bg-logo"></div>
+<!-- Solo per le prove del modulo TizenBrew (indirizzo con tbdebug=1) -->
+<div id="tb-debug" class="tb-debug"></div>
 
 <!-- Scelta della lingua (al primo avvio, poi dal tasto 🌐) -->
 <section class="screen" id="s-lang">
@@ -94,6 +96,12 @@
   <iframe id="player-frame" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   <!-- Copre il video negli ultimi secondi, prima che YouTube mostri altri video da guardare -->
   <div class="player-fade" id="player-fade"></div>
+  <!-- Copre la pubblicità (solo Samsung con il modulo TizenBrew, che la riconosce) -->
+  <div class="ad-cover" id="ad-cover">
+    <img class="ad-logo" src="../common/logo.svg" alt="">
+    <div class="ad-text" data-i18n="tv.adWait"></div>
+    <div class="ad-dots"><span></span><span></span><span></span></div>
+  </div>
   <div class="player-overlay" id="player-overlay">
     <div class="player-title" id="player-title"></div>
     <div class="player-progress"><div class="fill" id="player-fill"></div></div>

@@ -1,0 +1,17 @@
+{
+  "name": "tuboti-tizenbrew",
+  "appName": "Tubotì",
+  "version": "0.1.0",
+  "description": "Tubotì per Samsung TV: YouTube per bambini con solo i canali scelti dai genitori. Il modulo gestisce la pubblicità nel lettore.",
+  "packageType": "mods",
+  "websiteURL": "https://carlocal.github.io/tubotv/tv/?shell=tizenbrew&tbdebug=1",
+  "main": "userScript.js",
+  "keys": [
+    "MediaPlayPause",
+    "MediaPlay",
+    "MediaPause",
+    "MediaStop",
+    "MediaFastForward",
+    "MediaRewind"
+  ]
+}

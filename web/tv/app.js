@@ -97,6 +97,7 @@
     this.config = deps.config;
     this.nav = deps.nav;
     this.storage = deps.storage;
+    this.tb = { reached: false, stats: null, covered: 0 }; // modulo TizenBrew (Samsung)
     this.screen = null;
     this.family = null;
     this.familyId = null;
@@ -561,6 +562,10 @@
     var d = e.data;
     if (!d || !d.tubo || !this.player || e.source !== $("player-frame").contentWindow) return;
     var pl = this.player;
+    if (d.type === "tb") return this.onTizenBrew(d);
+    // Durante una pubblicità i tempi del lettore non sono quelli del video: non li usiamo
+    // (niente taglio finale per errore, niente minuti contati).
+    if (pl.ad && d.type !== "error") return;
     if (d.type === "error") {
       this.toast(T("tv.cantPlay"), 4000);
       var self = this;
@@ -588,6 +593,36 @@
       this.closePlayer(true);
       this.showEnd();
     }
+  };
+
+  // --- Samsung con TizenBrew: il modulo (cartella tizenbrew/ del repository) lavora dentro il
+  // lettore di YouTube e avvisa quando c'è una pubblicità. Noi la copriamo con la nostra schermata. --- //
+  var AD_MAX_MS = 3 * 60 * 1000; // per sicurezza: una copertura non resta accesa più di così
+
+  TvApp.prototype.onTizenBrew = function (d) {
+    var pl = this.player, tb = this.tb;
+    tb.reached = true;
+    if (d.stats) tb.stats = d.stats;
+    if (d.kind === "ad" && pl) this.setAdCover(!!d.on);
+    this.renderTbDebug();
+  };
+
+  TvApp.prototype.setAdCover = function (on) {
+    var pl = this.player;
+    if (on && pl && !pl.ad) { pl.adSince = Date.now(); this.tb.covered++; }
+    if (pl) pl.ad = on;
+    $("ad-cover").classList.toggle("on", on);
+  };
+
+  /** Solo per le prove (indirizzo con tbdebug=1): cosa vede il modulo TizenBrew. */
+  TvApp.prototype.renderTbDebug = function () {
+    if (!/[?&]tbdebug=1/.test(window.location.search)) return;
+    var tb = this.tb, s = tb.stats || {}, box = $("tb-debug");
+    box.style.display = "block";
+    box.textContent = "TizenBrew " + (window.TUBOTI_TIZENBREW ? "✓ " + window.TUBOTI_TIZENBREW : "✗") +
+      " · lettore " + (tb.reached ? "✓" : "–") +
+      " · tolte " + (s.stripped || 0) + " · partite " + (s.ads || 0) +
+      " · coperte " + tb.covered + " · salta " + (s.skips || 0);
   };
 
   /**
@@ -625,7 +660,8 @@
 
   /** Ogni secondo: conta il tempo di visione e ferma tutto quando finisce. */
   TvApp.prototype.tick = function () {
-    if (this.screen !== "player" || !this.player || this.player.state !== "playing") return;
+    if (this.player && this.player.ad && Date.now() - this.player.adSince > AD_MAX_MS) this.setAdCover(false);
+    if (this.screen !== "player" || !this.player || this.player.state !== "playing" || this.player.ad) return;
     var day = R.dayKey(new Date());
     this.activity.usage[day] = (this.activity.usage[day] || 0) + 1;
     if (this.activity.history[0]) this.activity.history[0].sec += 1;
@@ -643,6 +679,7 @@
   TvApp.prototype.closePlayer = function (silent) {
     $("player-frame").src = "about:blank";
     resetFade();
+    $("ad-cover").classList.remove("on");
     this.hideOverlay();
     this.player = null;
     this.saveActivity();
@@ -960,6 +997,8 @@
       }
     });
     setInterval(function () { app.tick(); }, 1000);
+    app.renderTbDebug();
+    setInterval(function () { app.renderTbDebug(); }, 2000); // il modulo può arrivare dopo l'avvio
     setInterval(function () { app.periodicCheck(); }, Math.min(SAVE_EVERY_MS, LIMIT_CHECK_MS));
     setInterval(function () { app.pollConfig(); }, (cfg.configPollSeconds || 60) * 1000);
     setInterval(function () { app.needsRebuild = true; if (app.screen === "home") app.refreshAfterChange(); },

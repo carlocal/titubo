@@ -115,6 +115,11 @@
 
   // Comandi dal telecomando, solo dalla pagina che ci contiene.
   window.addEventListener("message", function (e) {
+    // Avvisi del modulo TizenBrew dal lettore di YouTube (pubblicità): li passiamo all'app TV.
+    if (e.data && e.data.tubotiTB && e.source !== window.parent) {
+      send({ type: "tb", kind: String(e.data.type || ""), on: !!e.data.on, stats: e.data.stats || null });
+      return;
+    }
     if (e.source !== window.parent || !e.data || !e.data.tubo || !api) return;
     if (e.data.cmd === "toggle") api.toggle();
     else if (e.data.cmd === "seek") api.seek(Number(e.data.delta) || 0);

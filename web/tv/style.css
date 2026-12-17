@@ -112,6 +112,21 @@ h1 { font-size: 4.5rem; margin: 1rem 0; }
 .player-fade { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg);
   opacity: 0; transition: opacity 2.5s linear; pointer-events: none; }
 .player-fade.on { opacity: 1; pointer-events: auto; }
+/* Copertura della pubblicità (Samsung + TizenBrew): il bambino vede solo questa */
+.ad-cover { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg);
+  display: none; flex-direction: column; align-items: center; justify-content: center; }
+.ad-cover.on { display: flex; }
+.ad-logo { width: 22rem; height: 22rem; animation: ad-bob 1.6s ease-in-out infinite; }
+.ad-text { font-size: 3.4rem; font-weight: 700; color: var(--ink); margin-top: 2.5rem; text-align: center; }
+.ad-dots { margin-top: 2rem; }
+.ad-dots span { display: inline-block; width: 1.6rem; height: 1.6rem; margin: 0 .6rem; border-radius: 50%;
+  background: var(--red); animation: ad-dot 1.2s ease-in-out infinite; }
+.ad-dots span:nth-child(2) { animation-delay: .2s; }
+.ad-dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes ad-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-1.5rem) rotate(3deg); } }
+@keyframes ad-dot { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
+.tb-debug { display: none; position: fixed; top: .6rem; left: .6rem; z-index: 50; padding: .4rem 1rem;
+  background: rgba(0,0,0,.75); color: #fff; font: 1.4rem monospace; border-radius: .6rem; pointer-events: none; }
 .player-overlay {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 3rem 4rem 2.5rem; color: #fff;
   background: linear-gradient(transparent, rgba(0,0,0,.85)); opacity: 0; transition: opacity .2s; pointer-events: none;
