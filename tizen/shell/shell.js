@@ -59,19 +59,25 @@
   });
 
   /**
-   * Con TizenBrew installato lasciamo fare a lui: l'icona Tubotì apre TizenBrew, che (impostazione
-   * "Avvio automatico" = Tubotì) carica la lista dei moduli e apre da solo il modulo Tubotì.
-   * Nota: chiedere a TizenBrew di aprire il modulo con un "app control" dà errore al primo avvio
-   * (la lista dei moduli non è ancora pronta) e da qui non si può accendere il suo servizio.
-   * Se TizenBrew non c'è, Tubotì si apre qui come sempre.
+   * Con TizenBrew installato lasciamo fare a lui: TizenBrew permette alle altre app di aprire
+   * direttamente un suo modulo ("app control" con i dati "module"). Se TizenBrew non c'è, Tubotì si
+   * apre qui come sempre.
+   * Nota: TizenBrew 2.0.5 ufficiale ha un bug per cui la prima apertura dopo l'accensione fallisce;
+   * tools\tizenbrew-patch.js lo corregge (vedi README, Samsung con TizenBrew).
    */
   var TIZENBREW_APP = "xvvl3S1bvH.TizenBrewStandalone";
 
   function openWithTizenBrew() {
-    if (!/^(gh|npm)\//.test(window.TITUBO_TIZENBREW_MODULE || "") || !window.tizen || !tizen.application) return false;
+    var mod = window.TITUBO_TIZENBREW_MODULE || "";
+    if (!/^(gh|npm)\//.test(mod) || !window.tizen || !tizen.application || !tizen.ApplicationControl) return false;
     try { tizen.application.getAppInfo(TIZENBREW_APP); } catch (e) { return false; } // non installato
     try {
-      tizen.application.launch(TIZENBREW_APP,
+      var slash = mod.indexOf("/");
+      var data = new tizen.ApplicationControlData("module", [JSON.stringify({
+        moduleType: mod.slice(0, slash), moduleName: mod.slice(slash + 1), args: "from=tuboti"
+      })]);
+      var ctrl = new tizen.ApplicationControl("http://tizen.org/appcontrol/operation/view", null, null, null, [data]);
+      tizen.application.launchAppControl(ctrl, TIZENBREW_APP,
         function () { try { tizen.application.getCurrentApplication().exit(); } catch (e) { /* nulla */ } },
         function () { load(); });
       return true;
