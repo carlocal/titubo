@@ -3,4 +3,6 @@
 <resources>
     <string name="app_url" translatable="false">__APP_URL__</string>
     <string name="github_repo" translatable="false">__GITHUB_REPO__</string>
+    <!-- Script della pubblicità: lo stesso del modulo TizenBrew (cartella tizenbrew/ del repository). -->
+    <string name="module_url" translatable="false">__MODULE_URL__</string>
 </resources>

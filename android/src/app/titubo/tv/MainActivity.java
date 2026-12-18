@@ -24,6 +24,7 @@ import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -48,7 +49,9 @@ import java.net.URL;
  *  - un puntatore da telecomando (PointerView): le frecce lo muovono e OK manda un tocco vero
  *    al WebView, che arriva anche dentro il lettore di YouTube (es. sul pulsante "Salta").
  *    A premere è sempre la persona col telecomando: l'app non tocca nulla da sola;
- *  - il controllo degli aggiornamenti dell'app nelle Releases di GitHub.
+ *  - il controllo degli aggiornamenti dell'app nelle Releases di GitHub;
+ *  - la gestione della pubblicità nel lettore di YouTube, con lo stesso script del modulo
+ *    TizenBrew delle Samsung (vedi AdModule).
  */
 public class MainActivity extends Activity {
     private static final long POINTER_IDLE_MS = 30000;   // il puntatore si chiude da solo dopo 30 s fermo
@@ -60,10 +63,13 @@ public class MainActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable hidePointer = new Runnable() { public void run() { setPointer(false); } };
     private long downloadId = -1;
+    private AdModule ads;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        ads = new AdModule(this, getString(R.string.module_url), appUrl());
+        ads.load();
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.rgb(255, 246, 233));
@@ -88,6 +94,20 @@ public class MainActivity extends Activity {
             @Override
             public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
                 if (req.isForMainFrame()) showOffline();
+            }
+
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
+                return ads.intercept(req); // solo la pagina del lettore di YouTube, il resto passa com'è
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                // Per il riquadro di prova dell'app TV: il modulo pubblicità è presente.
+                String v = ads.version();
+                if (v != null && url.startsWith(appUrl())) {
+                    view.evaluateJavascript("window.TUBOTI_TIZENBREW='Android " + v.replaceAll("[^\\w.]", "") + "'", null);
+                }
             }
         });
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
@@ -115,7 +135,8 @@ public class MainActivity extends Activity {
     private void loadApp() {
         offline.setVisibility(View.GONE);
         // "t=" sempre diverso: la pagina si riscarica a ogni avvio, così gli aggiornamenti arrivano subito.
-        web.loadUrl(appUrl() + "tv/?shell=android&t=" + System.currentTimeMillis());
+        // tbdebug=1: riquadro di prova della pubblicità in alto a sinistra (per i primi test con le famiglie).
+        web.loadUrl(appUrl() + "tv/?shell=android&tbdebug=1&t=" + System.currentTimeMillis());
         web.requestFocus();
     }
 

@@ -50,7 +50,8 @@ if (Test-Path $build) { Remove-Item -Recurse -Force $build }
 New-Item -ItemType Directory -Force $build, "$build\gen", "$build\classes", "$build\dex" | Out-Null
 Copy-Item -Recurse (Join-Path $src "res") (Join-Path $build "res")
 $cfg = Join-Path $build "res\values\config.xml"
-[IO.File]::WriteAllText($cfg, [IO.File]::ReadAllText($cfg).Replace("__APP_URL__", $AppUrl).Replace("__GITHUB_REPO__", $Repo), $utf8)
+$moduleUrl = "https://cdn.jsdelivr.net/gh/$Repo@main/tizenbrew/userScript.js"   # stesso script del modulo TizenBrew
+[IO.File]::WriteAllText($cfg, [IO.File]::ReadAllText($cfg).Replace("__APP_URL__", $AppUrl).Replace("__GITHUB_REPO__", $Repo).Replace("__MODULE_URL__", $moduleUrl), $utf8)
 $manifest = Join-Path $build "AndroidManifest.xml"
 $mtext = [IO.File]::ReadAllText((Join-Path $src "AndroidManifest.xml")).Replace("__VERSION_CODE__", "$versionCode").Replace("__VERSION_NAME__", $version)
 if ($AllowHttp) { $mtext = $mtext.Replace('android:usesCleartextTraffic="false"', 'android:usesCleartextTraffic="true"'); Write-Warning "Versione di PROVA con http: non pubblicarla." }

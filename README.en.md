@@ -31,19 +31,24 @@ YouTube and YouTube Kids choose what to show children with an algorithm built fo
 
 ---
 
-## What you need
+## Installation
 
-- A **Google account** (Gmail).
-- A **phone** (Android or iPhone).
-- A **TV**: Android TV / Google TV. **Samsung: for now only for people comfortable with computers** (you need a PC and a personal Samsung certificate, see below).
+👉 **Step-by-step guide, with QR codes: [carlocal.github.io/tubotv/en/install](https://carlocal.github.io/tubotv/en/install/)**
+
+<img src="web/img/qr/install-en.svg" width="130" alt="QR of the installation guide">
+
+You need: a **Google account** (Gmail), a **phone** (Android or iPhone) and a **TV**: Android TV / Google TV, or Samsung (2017 or newer; needs a PC once).
+
 - **Tubotì isn't verified by Google yet**: Google will show a warning (tap **Continue**, see below) and for now it allows at most 100 families.
   > 👪 **Families: 1 / 100** — counts those who created the automatic YouTube key; the number comes from the Google Cloud Console and is updated by hand (last check: 14 Dec 2026).
 
 ---
 
-## 1. On the phone (5 minutes)
+## 1. On the phone (3 minutes)
 
-1. Open **https://carlocal.github.io/tubotv/genitore/**
+<img src="web/img/qr/genitore.svg" width="130" alt="QR to open Tubotì on the phone">
+
+1. Scan the QR or open **https://carlocal.github.io/tubotv/genitore/**
 2. Install the page as an app:
    - **Android (Chrome):** menu ⋮ → **Install app** (or *Add to Home screen*).
    - **iPhone (Safari):** Share button → **Add to Home Screen**.
@@ -67,27 +72,30 @@ Done! Tubotì created a **"Tubotì"** folder in your Google Drive: **don't delet
 
 ## 2. On the TV
 
-### Android TV / Google TV (Sony Bravia, Philips, TCL, Chromecast with Google TV…)
+### Android TV / Google TV (Sony, Philips, TCL, Hisense, Chromecast with Google TV, Android boxes)
 
-1. **Turn on developer options** (once):
-   Settings → System → About → press **Build** (or *Android TV OS build*) **7 times**.
-2. From the TV's Play Store install the **Downloader** app (by AFTVnews).
-3. Settings → Apps → Security & restrictions → **Unknown sources** → allow **Downloader**.
-4. Open Downloader and type this address:
-   **`https://github.com/carlocal/tubotv/releases/latest/download/tubotv-androidtv.apk`**
-   → download → **Install** → **Open**.
-5. The TV shows a **code** with a **QR**. With your phone **scan the QR** (or go to **google.com/device**) and type the code.
-   Pick **the same Google account** as on the phone.
-   > ⚠️ Here too Google will say the app isn't verified: tap **Continue** and allow.
-6. Tubotì is ready. You'll find it among the TV's apps.
+<img src="web/img/qr/downloader.svg" width="130" alt="QR for the Downloader app on Play Store">
 
-When a new version comes out, Tubotì asks you by itself: press **Install**.
+1. Scan the QR with your phone: the **Downloader** app opens on Play Store → arrow next to **Install** → pick your **TV**.
+2. On the TV: **Settings → Apps → Security & restrictions → Unknown sources** → turn on **Downloader**.
+3. Open Downloader and type **`carlocal.github.io/tubotv/tv.apk`** → **Install** → **Open**.
+4. A **QR** appears on the TV: scan it with your phone and choose **the same Google account**.
 
-### Samsung TV (Tizen)
+Updates arrive by themselves (Tubotì asks: press **Install**). Can't type the address? The [guide](https://carlocal.github.io/tubotv/en/install/#android) also has the phone method with *Send files to TV*.
+Other TVs (LG, etc.): plug in a **Google TV** stick and follow these steps.
 
-> ⚠️ **For now Samsung is only for people comfortable with computers.** Tubotì isn't in the Samsung app store, and Samsung doesn't allow installing outside apps in a simple way.
+### Samsung TV (2017 or newer, with TizenBrew)
 
-You need a Windows PC with **Tizen Studio**, the TV in **developer mode** and a **personal Samsung certificate** tied to your own TV (each family must create its own: one made for another TV won't work). See the [technical guide](#technical-guide-do-it-yourself) below. Once installed, Tubotì updates by itself.
+Samsung doesn't allow installing outside apps simply: we use **[TizenBrew](https://github.com/reisxd/TizenBrew)**, a free app that opens Tubotì and removes ads. You need a **PC once**, on the same Wi-Fi as the TV.
+
+1. On the PC: `ipconfig` (Windows) → note the **IPv4 Address**.
+2. TV: **Apps** → type `12345` → **Developer mode: On** → **Host PC IP** = the PC's address → OK → restart the TV.
+3. PC: download and open **[TizenBrew Installer](https://github.com/reisxd/TizenBrewInstaller/releases/latest)** → **Install TizenBrew** (recent TVs ask for your Samsung account).
+4. TV: **Apps** → `12345` → **Host PC IP** = `127.0.0.1` → OK → restart.
+5. Open **TizenBrew** → **📦** icon at the top → **Add GitHub module** → type **`carlocal/tubotv@main/tizenbrew`**.
+6. **⚙️** icon → **Autolaunch** → **Tubotì**. Open TizenBrew again: Tubotì starts; scan the QR on the TV.
+
+> ⚠️ On the first start TizenBrew sometimes says *"Launch Service failed"*: close it and open it again. TizenBrew also comes with **TizenTube** (full YouTube): if it's the kids' TV, remove it from the Module Manager (📦).
 
 ---
 
@@ -101,9 +109,8 @@ You need a Windows PC with **Tizen Studio**, the TV in **developer mode** and a 
 
 In the **video menu** (▲ ▼): pause, ♥ favourite, **subtitles**, **speed**, exit.
 
-**Ads.** Tubotì uses YouTube's official player, so ads may appear (we don't bypass them: those are YouTube's rules).
-- **Android TV / Google TV:** when **"Skip"** appears, open the video menu → **🖱 Pointer** → move the arrow with the remote's arrows → **OK** to tap *Skip*. **Back** closes the pointer.
-- **Samsung:** plug a **mouse** (USB or Bluetooth) into the TV and click *Skip*.
+**Ads.** On **Android TV / Google TV** and on **Samsung with TizenBrew**, Tubotì removes YouTube ads. If one starts anyway, it mutes it, jumps to its end and covers it with the pigeon *"Just a moment… your video is coming!"*: your child doesn't see it and those seconds don't count toward their minutes.
+> 🧪 For now there's a small test box at the top left of the TV (*Modulo ✓ · lettore ✓ · tolte · partite · coperte…*): if something doesn't work, send us a photo.
 
 From the phone:
 - **Channels:** approve channels and turn series on; new episodes arrive by themselves. Tap a series to **hide** single episodes.
@@ -134,8 +141,9 @@ From the phone:
 | Folder | Contents |
 |---|---|
 | `web/` | The app: `genitore/` (phone), `tv/` (TV), `player.html` (YouTube player), `common/` (shared code), `tests/` (automatic tests) |
-| `tizen/` | Samsung: `config.xml` and `shell/` (the "shell" that opens the app from GitHub Pages) |
-| `android/` | Android TV / Google TV: minimal Java app with WebView and pointer |
+| `tizen/` | Samsung: `config.xml` and `shell/` (the "shell" that opens the app from GitHub Pages; if TizenBrew is installed it opens the module) |
+| `tizenbrew/` | TizenBrew module (`package.json`, `userScript.js`): handles ads in the YouTube player. The Android app uses the same script |
+| `android/` | Android TV / Google TV: minimal Java app with WebView, pointer and the ad script (`AdModule.java`) |
 | `tools/` | PowerShell scripts (see below) |
 | `.github/workflows/pages.yml` | Publishes `web/` to GitHub Pages on every change to `main` |
 
@@ -152,6 +160,8 @@ From the phone:
 | `build-android.ps1` | Signed Android TV APK (`-AllowHttp` only for tests with a local server) |
 | `run-emulator.ps1` | Starts the Google TV emulator |
 | `make-icons.ps1` | Icons and banner from the logo (`web/common/logo.svg`) |
+| `make-qr.js` | QR codes for the guides (`web/img/qr/`) |
+| `tizenbrew-patch.js` | Fixes two TizenBrew 2.0.5 bugs (autolaunch, launch from another app) |
 
 ### Publishing your own copy
 1. **Fork** the repository and turn on **GitHub Pages** (Settings → Pages → *GitHub Actions*).
@@ -173,12 +183,16 @@ The Google IDs are **not** in the code: `web/common/config.js` and `tizen/config
 3. Certificate Manager: **Samsung → TV** profile named `Tubo` (with the TV's DUID).
 4. `powershell -ExecutionPolicy Bypass -File tools\build-tizen.ps1 -TvIp <TV IP>`
    Builds the **shell** that opens the app from GitHub Pages (address taken from the linked repository, or `-AppUrl`). With `-Full` it puts the whole app in the package instead.
+   If **TizenBrew** is on the TV, the Tubotì icon opens the module `gh/<user>/<repo>@main/tizenbrew` directly (`-NoTizenBrew` to disable).
+5. **Fixed TizenBrew** (optional): download `TizenBrewStandalone-Old.wgt` from the [TizenBrew releases](https://github.com/reisxd/TizenBrew/releases), extract it, run `node tools\tizenbrew-patch.js <folder>`, remove `author-signature.xml` and `signature1.xml`, then `tizen package -t wgt -s Tubo -- <folder>` and `tizen install`. It fixes the lost autolaunch and the first-launch error from the Tubotì icon.
+6. Module: after changing `tizenbrew/`, purge the jsDelivr cache (`https://purge.jsdelivr.net/gh/<user>/<repo>@main/tizenbrew/userScript.js`) and reopen TizenBrew.
 
 ### Android TV / Google TV
 1. `tools\install-android.ps1` (portable Java 17 + Android SDK; accepts the Android SDK license).
 2. `tools\build-android.ps1` → `android\build\tubotv-androidtv-<version>.apk` (version in `android\version.txt`).
    The first time it creates the signing key in `android\signing\` (excluded from git: **keep it**, it's needed for updates).
-3. Publish the APK in **Releases** with the fixed name `tubotv-androidtv.apk`: the app checks for new versions by itself.
+3. Publish the APK in **Releases** with the fixed name `tubotv-androidtv.apk` (the app checks for new versions by itself) and copy it to `web/tv.apk` (the short address to type in Downloader).
+4. Ads: the app injects `tizenbrew/userScript.js` (downloaded from jsDelivr, with a copy saved in the app) into the YouTube player page. Test: `build-android.ps1 -AppUrl https://<user>.github.io/<repo>/tests/` opens `web/tests/tv/`, which shows what the script reports.
 
 ### Testing on a computer
 `python -m http.server 8080 --directory web` → http://localhost:8080/tv/ , /genitore/ , /tests/

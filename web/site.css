@@ -28,3 +28,28 @@ li { margin-bottom: .6em; }
 @media (max-width: 600px) { .step { flex-direction: column; text-align: center; } .step .shot.tv { width: 100%; } }
 .step .note { font-size: .9rem; margin-top: .5em; } .step .note a { color: var(--red); }
 footer { margin-top: 2.5em; font-size: .9rem; } footer a { color: var(--muted); margin: 0 .6em; }
+
+/* Guida d'installazione (installa/, en/install/) */
+.guide { text-align: left; } .guide h1 { text-align: center; }
+.guide h2 { font-size: 1.45rem; margin: 1.6em 0 .4em; color: var(--ink); }
+.guide h3 { font-size: 1.15rem; margin: 1.2em 0 .3em; color: var(--ink); }
+.guide .lead { text-align: center; }
+.box { background: var(--card); border-radius: 20px; padding: 18px 20px; margin: 14px 0; }
+.box.flex { display: flex; gap: 20px; align-items: center; }
+@media (max-width: 600px) { .box.flex { flex-direction: column; text-align: center; } }
+.qr { flex: none; width: 150px; text-align: center; font-size: .8rem; color: var(--muted); }
+.qr img { width: 150px; height: 150px; background: #fff; border-radius: 12px; padding: 6px; box-sizing: border-box; }
+.qrs { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; margin: 12px 0; }
+ol.big { counter-reset: s; list-style: none; padding: 0; margin: .6em 0; display: block; text-align: left; }
+ol.big > li { counter-increment: s; position: relative; padding: 4px 0 10px 46px; margin: 0; }
+ol.big > li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--red); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.guide code, .typeit { background: var(--bg); border: 2px dashed var(--muted); border-radius: 8px; padding: 1px 8px;
+  font: 600 1rem ui-monospace, Consolas, monospace; color: var(--ink); white-space: nowrap; }
+.guide .note { font-size: .92rem; color: var(--muted); }
+.guide .warn { border-left: 4px solid var(--red); padding-left: 12px; }
+.tvs { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+.tvs a { text-decoration: none; }
+.guide a { color: var(--red); }
+.guide .btn { color: #fff; } .guide .btn.alt { color: var(--ink); }
+details.more { margin: .6em 0; } details.more summary { cursor: pointer; color: var(--ink); font-weight: 600; }

@@ -9,6 +9,8 @@ tizen/build/
 android/build/
 *.wgt
 *.apk
+# ...tranne l'app Android TV pubblicata sul sito (indirizzo corto per Downloader)
+!web/tv.apk
 *.jks
 *.keystore
 # Impostazioni locali degli strumenti

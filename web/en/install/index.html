@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Tubotì – phone and TV</title>
+<meta name="description" content="How to install Tubotì on your phone and TV (Android TV, Google TV, Samsung), step by step, with QR codes.">
+<link rel="icon" href="../../common/logo.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="it" href="https://carlocal.github.io/tubotv/installa/">
+<link rel="alternate" hreflang="en" href="https://carlocal.github.io/tubotv/en/install/">
+<link rel="stylesheet" href="../../site.css?v=4">
+</head>
+<body>
+<main class="guide">
+  <nav class="langs">
+    <a href="../../installa/" lang="it"><img src="../../common/flag-it.svg" alt="">Italiano</a>
+    <a class="on" href="./" lang="en"><img src="../../common/flag-gb.svg" alt="">English</a>
+  </nav>
+  <a href="../"><img class="logo" src="../../common/logo.svg" alt="Tubotì" style="width:120px;display:block;margin:0 auto"></a>
+  <h1>Install Tubotì</h1>
+  <p class="lead">Two parts: first the <b>phone</b> (where you choose the content), then the <b>TV</b> (where you watch it together).</p>
+
+  <!-- ============ PHONE ============ -->
+  <h2>📱 1. On your phone <span class="note">(3 minutes)</span></h2>
+  <div class="box flex">
+    <div class="qr"><img src="../../img/qr/genitore.svg" alt="QR to open Tubotì on your phone">Scan with your phone</div>
+    <ol class="big">
+      <li>Scan the QR, or open <b>carlocal.github.io/tubotv/genitore</b></li>
+      <li>Tap <b>Sign in with Google</b>. If Google says <i>"hasn't verified this app"</i>, tap <b>Continue</b> (Tubotì is free and not verified by Google yet).</li>
+      <li>Tap <b>Create my key</b> and <b>Continue</b> again: Tubotì sets up your free YouTube key by itself.</li>
+      <li>Type a channel, for example <code>@artattackitaliano8218</code> → <b>Approve</b> → turn on the series you like.</li>
+    </ol>
+  </div>
+  <p class="note">💡 Add Tubotì to your Home screen: Android ⋮ → <i>Install app</i>; iPhone Share → <i>Add to Home Screen</i>. It also works on a PC, same address.</p>
+
+  <!-- ============ TV ============ -->
+  <h2>📺 2. On the TV</h2>
+  <p>Which TV do you have?</p>
+  <div class="tvs">
+    <a class="btn" href="#android">Android TV / Google TV</a>
+    <a class="btn alt" href="#samsung">Samsung</a>
+  </div>
+  <p class="note">Android TV / Google TV: Sony, Philips, TCL, Hisense with Google TV, Chromecast with Google TV, Android boxes.
+     Other brands (LG, etc.): plug a <b>Google TV</b> stick into the TV and follow the Android guide.</p>
+
+  <!-- Android -->
+  <h3 id="android">Android TV / Google TV <span class="note">(5 minutes)</span></h3>
+  <div class="box">
+    <div class="qrs">
+      <div class="qr"><img src="../../img/qr/downloader.svg" alt="QR for the Downloader app on Play Store"><b>Downloader</b> app</div>
+    </div>
+    <ol class="big">
+      <li>Scan the <b>Downloader</b> QR with your phone: Play Store opens. Tap the arrow next to <b>Install</b> and pick your <b>TV</b>: it installs by itself. <span class="note">(Or search for it in the TV's Play Store.)</span></li>
+      <li>On the TV open <b>Settings → Apps → Security &amp; restrictions</b> (or <i>Special app access</i>) → <b>Unknown sources / Install unknown apps</b> → turn on <b>Downloader</b>.</li>
+      <li>Open <b>Downloader</b> and type: <span class="typeit">carlocal.github.io/tubotv/tv.apk</span> → <b>Go</b> → <b>Install</b> → <b>Open</b>.</li>
+      <li>A <b>QR</b> appears on the TV: scan it with your phone and choose <b>the same Google account</b>. Done!</li>
+    </ol>
+    <p class="note">Updates arrive by themselves: when Tubotì asks, press <b>Install</b>.</p>
+    <details class="more"><summary>Can't type the address? Send it from your phone</summary>
+      <div class="qrs">
+        <div class="qr"><img src="../../img/qr/sendfiles.svg" alt="QR for the Send files to TV app"><b>Send files to TV</b> app</div>
+        <div class="qr"><img src="../../img/qr/apk.svg" alt="QR to download Tubotì for TV on your phone">Tubotì for TV</div>
+      </div>
+      <ol class="big">
+        <li>Install <b>Send files to TV</b> on both the phone and the TV (left QR, then "Install" on the TV).</li>
+        <li>On the phone scan the <b>Tubotì for TV</b> QR: it downloads the file.</li>
+        <li>Open <i>Send files to TV</i> on both devices (same Wi-Fi): phone → <b>Send</b> → pick the file → pick the TV.</li>
+        <li>On the TV open the received file → <b>Install</b> (the first time, allow <i>Send files to TV</i> to install apps).</li>
+      </ol>
+    </details>
+  </div>
+
+  <!-- Samsung -->
+  <h3 id="samsung">Samsung <span class="note">(2017 TVs or newer · 15 minutes · needs a PC once)</span></h3>
+  <div class="box">
+    <p class="note warn">Samsung doesn't let you install outside apps easily: we use <b>TizenBrew</b>, a free app that opens Tubotì and removes ads. TV and PC must be on the <b>same Wi-Fi</b>.</p>
+    <ol class="big">
+      <li><b>Find the PC's address</b>: on Windows open <i>Command Prompt</i> and type <code>ipconfig</code> → read <i>IPv4 Address</i> (like <code>192.168.1.20</code>).</li>
+      <li><b>On the TV</b> open <b>Apps</b>, type <code>12345</code> with the remote → <b>Developer mode: On</b> → in <b>Host PC IP</b> type the PC's address → <b>OK</b> → turn the TV off and on.</li>
+      <li><b>On the PC</b> download <a href="https://github.com/reisxd/TizenBrewInstaller/releases/latest">TizenBrew Installer</a> (the file for your system), open it and press <b>Install TizenBrew</b>. Recent TVs ask you to sign in to your Samsung account: follow the steps.</li>
+      <li><b>On the TV</b> again <b>Apps</b> → <code>12345</code> → in <b>Host PC IP</b> type <code>127.0.0.1</code> → <b>OK</b> → turn the TV off and on.</li>
+      <li>Open <b>TizenBrew</b>. Top right, go to the <b>📦</b> icon (Module Manager) → <b>Add GitHub module</b> → type <span class="typeit">carlocal/tubotv@main/tizenbrew</span> → OK.</li>
+      <li>At the top go to the <b>⚙️</b> icon → <b>Autolaunch</b> → choose <b>Tubotì</b>: from now on TizenBrew opens Tubotì by itself.</li>
+      <li>Open <b>TizenBrew</b> again: Tubotì starts. Scan the <b>QR</b> on the TV with your phone and choose the same Google account.</li>
+    </ol>
+    <p class="note">⚠️ On the first start TizenBrew sometimes says <i>"Launch Service failed"</i>: close it and open it again. If it stays on the module list, pick <b>Tubotì</b> yourself.</p>
+    <p class="note">👶 TizenBrew also comes with <b>TizenTube</b> (full YouTube). If it's the kids' TV, remove it: 📦 icon → select TizenTube → confirm.</p>
+  </div>
+
+  <!-- ============ ADS ============ -->
+  <h2>🐦 Ads</h2>
+  <div class="box">
+    <p>On <b>Android TV / Google TV</b> and on <b>Samsung with TizenBrew</b>, Tubotì removes YouTube ads. If one starts anyway, your child sees Tubotì's pigeon with <i>"Just a moment… your video is coming!"</i>, without sound, until the video starts again.</p>
+    <p class="note">🧪 For now there's a small test box at the top left of the TV (<i>Modulo ✓ · lettore ✓ · tolte · partite…</i>): if something doesn't work, send us a photo.</p>
+  </div>
+
+  <h2>❓ Problems?</h2>
+  <div class="box">
+    <ul style="margin:0">
+      <li><b>"Google hasn't verified this app"</b> → tap <b>Continue</b>.</li>
+      <li><b>The TV asks for the code again</b> → scan the QR on the TV again.</li>
+      <li>Anything else? Write to <a href="mailto:tuboappfamily@gmail.com">tuboappfamily@gmail.com</a>.</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center">
+    <a class="btn" href="../../genitore/">Open Tubotì</a>
+    <a class="btn alt" href="../">What is Tubotì</a>
+  </div>
+  <footer style="text-align:center">
+    <a href="../../privacy.html">Privacy</a>
+    <a href="https://github.com/carlocal/tubotv">GitHub</a>
+  </footer>
+</main>
+</body>
+</html>
