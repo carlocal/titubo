@@ -622,7 +622,7 @@
     box.textContent = "TizenBrew " + (window.TUBOTI_TIZENBREW ? "✓ " + window.TUBOTI_TIZENBREW : "✗") +
       " · lettore " + (tb.reached ? "✓" : "–") +
       " · tolte " + (s.stripped || 0) + " · partite " + (s.ads || 0) +
-      " · coperte " + tb.covered + " · salta " + (s.skips || 0);
+      " · coperte " + tb.covered + " · avanti " + (s.jumps || 0) + " · salta " + (s.skips || 0);
   };
 
   /**

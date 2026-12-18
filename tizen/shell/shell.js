@@ -58,11 +58,33 @@
     focusApp();
   });
 
+  /**
+   * Con TizenBrew installato (e il modulo Tubotì aggiunto) lasciamo fare a lui: TizenBrew permette
+   * alle altre app di aprire direttamente un suo modulo. Se non c'è, Tubotì si apre qui come sempre.
+   */
+  var TIZENBREW_APP = "xvvl3S1bvH.TizenBrewStandalone";
+  function openWithTizenBrew() {
+    var mod = window.TITUBO_TIZENBREW_MODULE || "";
+    if (!/^(gh|npm)\//.test(mod) || !window.tizen || !tizen.application || !tizen.ApplicationControl) return false;
+    try { tizen.application.getAppInfo(TIZENBREW_APP); } catch (e) { return false; } // non installato
+    try {
+      var slash = mod.indexOf("/");
+      var data = new tizen.ApplicationControlData("module", [JSON.stringify({
+        moduleType: mod.slice(0, slash), moduleName: mod.slice(slash + 1), args: "from=tuboti"
+      })]);
+      var ctrl = new tizen.ApplicationControl("http://tizen.org/appcontrol/operation/view", null, null, null, [data]);
+      tizen.application.launchAppControl(ctrl, TIZENBREW_APP,
+        function () { try { tizen.application.getCurrentApplication().exit(); } catch (e) { /* nulla */ } },
+        function () { load(); });
+      return true;
+    } catch (e) { return false; }
+  }
+
   frame.addEventListener("load", focusApp);
   document.addEventListener("visibilitychange", function () {
     if (frame.contentWindow) frame.contentWindow.postMessage({ titubo: document.hidden ? "hidden" : "visible" }, "*");
     if (!document.hidden) focusApp();
   });
 
-  load();
+  if (!openWithTizenBrew()) load();
 })();

@@ -9,13 +9,14 @@
  *
  * Pubblicità, due livelli:
  *  1. toglie le pubblicità dai dati che YouTube manda al lettore (se arriviamo in tempo);
- *  2. se una pubblicità parte comunque: la silenzia, la velocizza, preme "Salta" appena compare.
+ *  2. se una pubblicità parte comunque: la silenzia, salta alla sua fine (o la velocizza molto)
+ *     e prova a premere "Salta".
  *
  * Scritto da zero per Tubotì. JavaScript prudente (ES5): le Samsung hanno browser vecchi.
  */
 (function () {
   "use strict";
-  var VERSION = "0.1.0";
+  var VERSION = "0.2.0";
   if (window.__tubotiTB) return; // già eseguito in questo contesto
   window.__tubotiTB = VERSION;
 
@@ -29,14 +30,15 @@
   }
   if (location.pathname.indexOf("/embed/") !== 0) return; // solo il lettore dentro Tubotì
 
-  var AD_RATE = 2;            // velocità della pubblicità che parte comunque
+  var AD_RATE = 8;            // velocità di riserva (tanto è coperta e senza audio)
   var CHECK_MS = 300;
   var AD_KEYS = ["adPlacements", "playerAds", "adSlots", "adBreakHeartbeatParams"];
   var SKIP_SELECTORS = [
     ".ytp-ad-skip-button", ".ytp-ad-skip-button-modern", ".ytp-skip-ad-button",
     ".ytp-ad-skip-button-slot button", "button[class*='skip']"
   ];
-  var stats = { stripped: 0, ads: 0, skips: 0 };
+  // stripped = tolte prima di partire; ads = partite comunque; jumps = saltate alla fine; skips = "Salta" premuto
+  var stats = { stripped: 0, ads: 0, jumps: 0, skips: 0 };
 
   function toParent(msg) {
     msg.tubotiTB = VERSION;
@@ -73,16 +75,26 @@
   });
 
   // --- 2. Pubblicità che parte comunque --- //
-  var inAd = false, saved = null;
+  var inAd = false, saved = null, jumped = false, clicked = false;
 
+  // Ogni pubblicità si conta una volta sola (il controllo gira ogni 0,3 s).
   function clickSkip(player) {
     for (var i = 0; i < SKIP_SELECTORS.length; i++) {
       var b = player.querySelector(SKIP_SELECTORS[i]);
       if (b && b.offsetParent !== null) {
-        try { b.click(); stats.skips++; toParent({ type: "stats", stats: stats }); } catch (e) { /* niente */ }
+        try { b.click(); } catch (e) { /* niente */ }
+        if (!clicked) { clicked = true; stats.skips++; toParent({ type: "stats", stats: stats }); }
         return;
       }
     }
+  }
+
+  // Porta la pubblicità al suo ultimo istante: YouTube la considera finita e passa al video.
+  function jumpToEnd(video) {
+    var d = video.duration;
+    if (!d || !isFinite(d) || video.currentTime >= d - 0.3) return;
+    try { video.currentTime = d - 0.1; } catch (e) { return; }
+    if (!jumped) { jumped = true; stats.jumps++; toParent({ type: "stats", stats: stats }); }
   }
 
   setInterval(function () {
@@ -93,6 +105,8 @@
     if (ad) {
       if (!inAd) {
         inAd = true;
+        jumped = false;
+        clicked = false;
         stats.ads++;
         saved = video ? { muted: video.muted, rate: video.playbackRate || 1 } : null;
         toParent({ type: "ad", on: true, stats: stats });
@@ -100,6 +114,7 @@
       if (video) {
         video.muted = true;
         if (video.playbackRate !== AD_RATE) { try { video.playbackRate = AD_RATE; } catch (e) { /* niente */ } }
+        jumpToEnd(video);
       }
       clickSkip(player);
     } else if (inAd) {

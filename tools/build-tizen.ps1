@@ -13,6 +13,8 @@ param(
     [string]$TvIp = "",
     [string]$AppUrl = "",
     [switch]$Full,
+    [string]$TizenBrewModule = "",   # di base: il modulo tizenbrew/ dello stesso repository
+    [switch]$NoTizenBrew,            # il guscio non passa mai a TizenBrew
     [string]$CertProfile = "Tubo",
     [string]$TizenHome = "C:\tizen-studio"
 )
@@ -39,10 +41,16 @@ if (-not $Full) {
         else { throw "Indica l'indirizzo dell'app con -AppUrl (es. https://utente.github.io/titubo/)." }
     }
     if (-not $AppUrl.EndsWith("/")) { $AppUrl += "/" }
+    # Modulo TizenBrew dello stesso repository: https://<utente>.github.io/<repo>/ -> gh/<utente>/<repo>@main/tizenbrew
+    if (-not $TizenBrewModule -and -not $NoTizenBrew -and $AppUrl -match "^https://([^.]+)\.github\.io/([^/]+)/") {
+        $TizenBrewModule = "gh/$($Matches[1])/$($Matches[2])@main/tizenbrew"
+    }
+    if ($NoTizenBrew) { $TizenBrewModule = "" }
     Copy-Item (Join-Path $root "tizen\shell\*") $build
     $cfgPath = Join-Path $build "shell-config.js"
-    [IO.File]::WriteAllText($cfgPath, [IO.File]::ReadAllText($cfgPath).Replace("__APP_URL__", $AppUrl), $utf8)
+    [IO.File]::WriteAllText($cfgPath, [IO.File]::ReadAllText($cfgPath).Replace("__APP_URL__", $AppUrl).Replace("__TB_MODULE__", $TizenBrewModule), $utf8)
     Write-Output "Guscio che apre: ${AppUrl}tv/"
+    if ($TizenBrewModule) { Write-Output "Con TizenBrew installato apre invece il modulo: $TizenBrewModule" }
 } else {
     # --- 1b. App completa dentro il pacchetto --- #
     New-Item -ItemType Directory -Force (Join-Path $build "common") | Out-Null
