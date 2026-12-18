@@ -619,7 +619,7 @@
     if (!/[?&]tbdebug=1/.test(window.location.search)) return;
     var tb = this.tb, s = tb.stats || {}, box = $("tb-debug");
     box.style.display = "block";
-    box.textContent = "TizenBrew " + (window.TUBOTI_TIZENBREW ? "✓ " + window.TUBOTI_TIZENBREW : "✗") +
+    box.textContent = "Modulo " + (window.TUBOTI_TIZENBREW ? "✓ " + window.TUBOTI_TIZENBREW : "✗") +
       " · lettore " + (tb.reached ? "✓" : "–") +
       " · tolte " + (s.stripped || 0) + " · partite " + (s.ads || 0) +
       " · coperte " + tb.covered + " · avanti " + (s.jumps || 0) + " · salta " + (s.skips || 0);

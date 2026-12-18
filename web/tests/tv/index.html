@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tubotì - prova pubblicità</title>
+<!--
+  Pagina di prova per le app TV (Android e TizenBrew): apre il lettore vero con un video YouTube e
+  mostra cosa riporta lo script della pubblicità. Si apre con -AppUrl .../tests/ in build-android.ps1.
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #111; color: #fff; font: 22px sans-serif; overflow: hidden; }
+  iframe { position: absolute; left: 0; top: 0; width: 70%; height: 100%; border: 0; }
+  #log { position: absolute; right: 0; top: 0; width: 30%; height: 100%; padding: 16px; box-sizing: border-box; overflow: hidden; }
+  #sum { font-size: 30px; font-weight: bold; margin-bottom: 12px; color: #7f7; }
+</style>
+</head>
+<body>
+<iframe id="p" allow="autoplay; encrypted-media"></iframe>
+<div id="log"><div id="sum">…</div><div id="lines"></div></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var v = q.get("v") || "dQw4w9WgXcQ";
+  var frame = document.getElementById("p");
+  frame.src = "../../player.html?v=" + encodeURIComponent(v) + "&start=" + (q.get("start") || "5") + "&t=" + Date.now();
+  var reached = false, last = {}, n = 0;
+  function line(t) {
+    var d = document.createElement("div");
+    d.textContent = new Date().toTimeString().slice(0, 8) + " " + t;
+    var box = document.getElementById("lines");
+    box.insertBefore(d, box.firstChild);
+    while (box.children.length > 18) box.removeChild(box.lastChild);
+  }
+  function sum() {
+    var s = last.stats || {};
+    document.getElementById("sum").textContent = "Modulo " + (window.TUBOTI_TIZENBREW || "✗") +
+      " · lettore " + (reached ? "✓" : "–") + " · tolte " + (s.stripped || 0) + " · partite " + (s.ads || 0) +
+      " · avanti " + (s.jumps || 0) + " · salta " + (s.skips || 0);
+  }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || !d.tubo) return;
+    if (d.type === "tb") { reached = true; last = d; line("modulo: " + d.kind + (d.kind === "ad" ? (d.on ? " ON" : " OFF") : "")); }
+    else if (d.type === "state" || d.type === "error") line(d.type + ": " + (d.state || d.code || "") + " " + Math.round(d.time || 0) + "s");
+    else if (d.type === "time" && ++n % 10 === 0) line("tempo " + Math.round(d.time || 0) + "/" + Math.round(d.duration || 0));
+    sum();
+  });
+  setInterval(sum, 1000);
+})();
+</script>
+</body>
+</html>
